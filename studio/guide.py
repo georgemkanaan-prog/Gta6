@@ -216,11 +216,12 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "Sunny est un personnage virtuel : avatar et voix générés par IA.",
               "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. Aucune image du jeu : studio et cartes dessinés.",
               "🔔 Abonne-toi : un guide GTA 6 par jour, en français !", "#GTA6 #GTAVI #GTA6Fr", "```", "",
-              "**Tags**", "```", G["tags"], "```", ""]
+              "**Tags**", "```", G["tags"], "```", "",
+              "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
             h = heures_shorts[n_short % len(heures_shorts)]; n_short += 1
             L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}", "**Titre**", "```", sh["titre_yt"], "```",
-                  "**Description**", "```", sh["description"].strip(),
+                  "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »",
                   "Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
                   "#GTA6 #shorts", "```", ""]
     (LIVRAISON / f"publication_{date}.md").write_text("\n".join(L))

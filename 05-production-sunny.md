@@ -125,3 +125,10 @@ script.md
 - YouTube Studio → **« Contenu modifié ou synthétique : Oui »** sur chaque vidéo (avatar + voix IA réalistes).
 - Garder les preuves de licence (abonnements, conditions d'usage commercial) des outils utilisés.
 - Mention en description : « Sunny est un personnage virtuel ; voix et avatar générés par IA. »
+
+## Règles de viralité (validées par Michelle, 29/11)
+1. **Shorts** : accroche dans les 2 premières secondes — on ouvre directement sur l'image choc ou la promesse, zéro intro.
+2. **Réactivité** : priorité aux découvertes récentes des joueurs (glitch, voiture rare, secret), sorties en français en moins de 24 h.
+3. **Titres et miniatures « curiosité »** (ex. « Personne n'a vu ce détail dans GTA 6 »), sans jamais mentir.
+4. **Engagement** : Sunny termine par une question aux spectateurs ; un commentaire à épingler est prévu dans `publication_JJMM.md` (champ `commentaire` du guide) ; chaque Short renvoie vers le guide complet. Les répétitions de sujets entre vidéos sont acceptables.
+5. **Vicky** revient de temps en temps en co-présentatrice, avec la voix de Micha (Michelle) une fois clonée.
