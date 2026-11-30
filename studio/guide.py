@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Chaîne « guide » de Leonida Live : un fichier guide (texte de Sunny + cartes) -> vidéo longue + Shorts.
 
-Studio Vice City (décor dessiné), grand écran à cartes, bandeau de chapitre en bas, aucun clip extérieur.
+Studio Vice City (décor dessiné), grand écran : cartes courtes + vraies images du jeu (extraits TikTok de 5-10 s,
+recadrés/zoomés, créateur cité à l'écran et dans la description), bandeau de chapitre en bas.
+Segment : "extraits": [("createur", debut, fin), ...] ; GUIDE["clips"] = {"createur": ("chemin.mp4", y_recadrage)}.
 
     python studio/guide.py guides/2611_argent.py          # voix + montage + Shorts
     python studio/guide.py --publier 0112 guides/a.py guides/b.py   # livraison/publication_0112.md
@@ -99,6 +101,58 @@ def chapitres(G):
     return ordre
 
 
+CARTE_D = 3.0     # durée d'affichage d'une carte avant de passer aux vraies images
+
+
+def morceau_extrait(G, nom, a, b, sortie):
+    """Extrait d'un clip vertical TikTok -> 1280x720 : bande 16:9 sous les sous-titres incrustés, zoom ~6 %, crédit."""
+    from PIL import Image, ImageDraw, ImageFont
+    chemin, y0, y1, flou = G["clips"][nom]
+    cred = sortie.with_suffix(".png")
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", 26)
+    txt = f"Images : @{nom} (TikTok)"
+    im = Image.new("RGBA", (int(f.getlength(txt)) + 28, 44), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, 43), 12, fill=(10, 6, 30, 190))
+    ImageDraw.Draw(im).text((14, 22), txt, font=f, fill=(255, 255, 255), anchor="lm"); im.save(cred)
+    h = y1 - y0
+    zone = f"crop=1080:{h}:0:{y0}"
+    if flou:                                   # sous-titres incrustés du créateur (anglais) : bande floutée
+        b0, b1 = flou[0] - y0, flou[1] - y0
+        zone += f",split[z][zb];[zb]crop=1080:{b1 - b0}:0:{b0},boxblur=24:3[bb];[z][bb]overlay=0:{b0}"
+    fc = (f"[0:v]{zone},setsar=1,fps=25,split[a][b];"
+          f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
+          f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14")
+    m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", RACINE / chemin, "-i", cred,
+            "-filter_complex", fc, "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", sortie])
+    return sortie
+
+
+def ecran(G, cartes, extraits, D, sortie):
+    """Vidéo du grand écran : cartes [(t, png)] affichées CARTE_D s, le reste rempli par les extraits (en boucle)."""
+    tmp = S / "ecran" / sortie.stem; tmp.mkdir(parents=True, exist_ok=True)
+    pieces, t, k, e = [], 0.0, 0, 0
+    cartes = sorted(cartes)
+    while t < D - 0.05:
+        if k < len(cartes) and cartes[k][0] <= t + 0.5:
+            fin = min(D, t + CARTE_D)
+            if k + 1 < len(cartes): fin = min(fin, max(t + 1.0, cartes[k + 1][0]))
+            if D - fin < 1.2: fin = D
+            p = tmp / f"c{len(pieces)}.mp4"
+            m2.run(["ffmpeg", "-v", "error", "-y", "-loop", 1, "-t", f"{fin - t:.2f}", "-i", cartes[k][1], "-vf",
+                    "scale=1280:720,setsar=1,fps=25", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", p])
+            pieces.append(p); t = fin; k += 1; continue
+        nom, a, b = extraits[e % len(extraits)]; e += 1
+        fin = min(D, t + (b - a))
+        if k < len(cartes): fin = min(fin, cartes[k][0])
+        if D - fin < 1.2: fin = D
+        if fin - t > b - a:                       # dernier morceau plus long que l'extrait : on prolonge l'extrait
+            a = max(0.0, b - (fin - t))
+        pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"e{len(pieces)}.mp4")); t = fin
+    liste = tmp / "liste.txt"; liste.write_text("".join(f"file '{p}'\n" for p in pieces))
+    m2.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", liste, "-c", "copy", sortie])
+    return sortie
+
+
 def montage(G):
     V = RACINE / G["dossier"]
     m2.V, m2.C, m2.OUT = V, V / "cartes", V / "parties"
@@ -119,7 +173,12 @@ def montage(G):
             bandeau = G["titre"]
         else:
             bandeau = f"Chapitre {contenu.index(s['chapitre']) + 1}/{len(contenu)} · {s['chapitre']}"
-        parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], cartes=cartes))
+        if s.get("extraits") and not (m2.OUT / f"{sid}.mp4").exists():
+            D = d + s.get("pause", 1.2) + 0.6
+            ev = ecran(G, [(t, m2.C / p) for t, p in cartes], s["extraits"], D, S / "ecran" / f"{sid}.mp4")
+            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], clip=ev, son=0))
+        else:
+            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], cartes=cartes))
         if i == 0:
             parts.append(m2.generique(m2.OUT / "g00_generique.mp4", jingle=RACINE / "studio/assets/jingle_synthwave.wav"))
     parts.append(m2.ecran_fin(m2.OUT / "zz_fin_ecran.mp4"))
@@ -169,10 +228,18 @@ def miniature(G, sortie):
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
     import demo_reaction as dr
     from cartes_guide import icone, COULEURS, NUIT
-    dec = Image.open(m2.DECOR).convert("RGB").resize((1280, 720)).filter(ImageFilter.GaussianBlur(3))
-    from cartes_guide import fond as fond_carte
-    ecran = fond_carte().resize((640, 360))                      # remplit l'écran noir du décor
-    dec.paste(ecran, (547, 100))
+    if G.get("miniature_image"):                                   # vraie image du jeu en plein cadre
+        nom, t = G["miniature_image"]; chemin, y = G["clips"][nom][0], G["miniature_y"]
+        img = S / f"mini_{nom}.png"
+        m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", RACINE / chemin, "-frames:v", 1, "-vf",
+                f"crop=1080:608:0:{y},scale=1280:720", img])
+        from PIL import ImageEnhance
+        dec = ImageEnhance.Brightness(Image.open(img).convert("RGB")).enhance(0.8)
+    else:
+        dec = Image.open(m2.DECOR).convert("RGB").resize((1280, 720)).filter(ImageFilter.GaussianBlur(3))
+        from cartes_guide import fond as fond_carte
+        ecran = fond_carte().resize((640, 360))                      # remplit l'écran noir du décor
+        dec.paste(ecran, (547, 100))
     s = Image.open(RACINE / "studio/avatar/sunny_taille.png").convert("RGB")
     m = dr.detourer(s, None); m = m if isinstance(m, Image.Image) else Image.fromarray(np.asarray(m).astype("uint8"))
     hs = 700; ws = int(896 * hs / 1120)
@@ -211,6 +278,9 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               f"Miniature : `{prefixe}_miniature.png` · durée {hms(info['duree'])}", "", "**Titre**", "```", G["titre"], "```",
               "", "**Description**", "```", G["description"].strip(), "", "⏱️ Chapitres"]
         L += [f"{hms(t)} {c}" for t, c in info["chapitres"]]
+        if G.get("clips"):
+            L += ["", "🎮 Images du jeu : extraits courts et commentés de " + ", ".join(f"@{c}" for c in G["clips"])
+                  + " (TikTok) — merci à eux, allez voir leurs comptes !"]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
               "Sunny est un personnage virtuel : avatar et voix générés par IA.",
