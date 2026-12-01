@@ -71,7 +71,14 @@ def verifier(texte, wav):
     return ratio >= 0.62 and not trop_long, ratio, len(b) / max(1, len(a))
 
 
+def verifier_abonnement(G):
+    segs = G["segments"]; debut = " ".join(s["texte"] for s in segs[:6]).lower(); fin = segs[-1]["texte"].lower()
+    if "abonne" not in debut or "abonne" not in fin:
+        print("ATTENTION abonnement : une phrase courte après le 1er conseil (~1 min) et un rappel à la fin", flush=True)
+
+
 def voix(G):
+    verifier_abonnement(G)
     D = RACINE / G["dossier"] / "voix"; D.mkdir(parents=True, exist_ok=True)
     for sgt in G["segments"]:
         txt, wav = D / f"{sgt['id']}.txt", D / f"{sgt['id']}.wav"
@@ -280,6 +287,34 @@ def montage(G):
     return final
 
 
+ABONNE_TXT = RACINE / "studio/assets/voix_abonne_short.txt"
+ABONNE_WAV = RACINE / "studio/assets/voix_abonne_short.wav"
+ABONNE_TEXTE = "Abonne-toi si ça t'aide, ça nous motive à continuer !"
+
+
+def fin_abonne_short(G):
+    """Petite partie de fin des Shorts : Sunny demande l'abonnement (voix générée une fois, gardée dans assets)."""
+    if not ABONNE_WAV.exists():
+        ABONNE_TXT.write_text(ABONNE_TEXTE + "\n")
+        for graine in (1, 7, 13, 21):
+            subprocess.run([PY_CB, VOIX, "--texte", ABONNE_TXT, "--voix", "sunny", "--prises", "1", "--graine", str(graine),
+                            "--sortie", ABONNE_WAV], cwd=S, env={**os.environ, "HF_HOME": str(S / "hf")},
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if ABONNE_WAV.exists() and verifier(ABONNE_TEXTE, ABONNE_WAV)[0]:
+                break
+    if not ABONNE_WAV.exists():
+        return None
+    sortie = m2.OUT / "zz_abonne_short.mp4"
+    if sortie.exists():
+        return sortie
+    clip = None
+    if G.get("clips"):
+        clip = ecran(G, [], extraits_auto(G, 50, n=1), m2.duree(ABONNE_WAV) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}.mp4")
+    if clip:
+        return m2.partie("zz_abonne_short", ABONNE_WAV, "Abonne-toi si ça t'aide !", gaps=[(99, 0.8)], clip=clip, son=0)
+    return m2.partie("zz_abonne_short", ABONNE_WAV, "Abonne-toi si ça t'aide !", gaps=[(99, 0.8)], cartes=[(0, "fin.png")])
+
+
 def shorts(G, prefixe):
     V = RACINE / G["dossier"]; sortis = []
     for sh in G.get("shorts", []):
@@ -290,6 +325,9 @@ def shorts(G, prefixe):
         for sid in sh["segments"]:
             p = V / "parties" / f"{sid}.mp4"
             args += ["--passage", f"{p}:0:{m2.duree(p)}", "--texte", V / "voix" / f"{sid}.txt"]
+        fin = fin_abonne_short(G)
+        if fin:                                    # consigne Michelle : « Abonne-toi si ça t'aide… » à la fin du Short
+            args += ["--passage", f"{fin}:0:{m2.duree(fin)}", "--texte", ABONNE_TXT]
         subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf"),
                        "DISPOSITION": G.get("disposition", "grand")}, check=True, stdout=subprocess.DEVNULL)
         if G.get("musique", True) and pistes_musique():
@@ -360,8 +398,8 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
               "Sunny est un personnage virtuel : avatar et voix générés par IA.",
-              "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. Aucune image du jeu : studio et cartes dessinés.",
-              "🔔 Abonne-toi : un guide GTA 6 par jour, en français !", G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
+              "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. " + ("Studio et cartes dessinés ; images du jeu : extraits crédités ci-dessus." if G.get("clips") else "Aucune image du jeu : studio et cartes dessinés."),
+              "👍 Si ce guide t'aide, abonne-toi : ça nous motive à continuer ! Un guide GTA 6 par jour, en français.", G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
               "**Tags**", "```", G["tags"], "```", "",
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
@@ -374,6 +412,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
                 v = G["clips"]
                 L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 and v[n][4] else n}" for n in noms if n in v)) + " (TikTok), merci à eux !"]
             L += ["Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
+                  "👍 Abonne-toi si ça t'aide, ça nous motive à continuer !",
                   (G.get("hashtags", "#GTA6") + " #shorts"), "```", ""]
     (LIVRAISON / f"publication_{date}.md").write_text("\n".join(L))
     print(LIVRAISON / f"publication_{date}.md")
