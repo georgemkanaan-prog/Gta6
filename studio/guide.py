@@ -292,8 +292,13 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
         for sh in G.get("shorts", []):
             h = heures_shorts[n_short % len(heures_shorts)]; n_short += 1
             L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}", "**Titre**", "```", sh["titre_yt"], "```",
-                  "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »",
-                  "Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
+                  "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »"]
+            segs = {s["id"]: s for s in G["segments"]}
+            noms = [n for sid in sh["segments"] for e in segs[sid].get("extraits", []) for n in [e[0] if isinstance(e, (list, tuple)) else e]]
+            if noms:
+                v = G["clips"]
+                L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 else n}" for n in noms if n in v)) + " (TikTok), merci à eux !"]
+            L += ["Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
                   "#GTA6 #shorts", "```", ""]
     (LIVRAISON / f"publication_{date}.md").write_text("\n".join(L))
     print(LIVRAISON / f"publication_{date}.md")

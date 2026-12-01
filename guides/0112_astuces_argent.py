@@ -127,7 +127,7 @@ GUIDE = {
          "extraits": [("mislead", 0, 5), ("mrgunsenburner", 57, 62), ("mislead_crabe", 46, 52)],
          "texte": "Petit récap. Le sac qui double : vu chez plusieurs joueurs, jusqu'à environ cent trente mille dollars par sac, mais il peut être corrigé. La boucle du fourgon : un seul joueur. Le Kamacho blindé : deux joueurs, code neuf, deux, cinq, six. Le crabe Karkinos : plus de vingt mille dollars, sans risque. Le perroquet : quatre mille dollars dès le début. Et le million en cinq minutes : aucune preuve.",
          "cartes": [(None, "Récap", "5 ASTUCES|+ 2 RUMEURS", "Vrai, risqué ou pas prouvé", "dollar", "jaune")]},
-        {"id": "a19", "chapitre": "Récap", "pause": 1.5,
+        {"id": "a19", "chapitre": "Récap", "pause": 4.0,
          "extraits": [("mislead", 104, 110), ("mislead_perroquet", 88, 94)],
          "texte": "Et toi, laquelle de ces astuces marche encore dans ton jeu ? Dis-le-moi en commentaire, avec combien tu as gagné. Abonne-toi pour un guide GTA 6 par jour, en français. À demain sur Leonida Live, bisous !",
          "cartes": [(None, "Question du jour", "ELLE MARCHE|CHEZ TOI ?", "Dis-le-moi en commentaire", "dollar", "rose"),
