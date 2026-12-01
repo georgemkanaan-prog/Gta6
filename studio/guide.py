@@ -383,8 +383,11 @@ def main():
     if sys.argv[1] == "--publier":
         date = sys.argv[2]; reste = sys.argv[3:]
         jour = reste.pop(0) if reste and re.fullmatch(r"\d{4}", reste[0]) else None
+        hs = None
+        if "--shorts" in reste:                       # créneaux des Shorts, ex. --shorts 12:00,14:00,20:00,21:00
+            k = reste.index("--shorts"); hs = tuple(reste[k + 1].split(",")); del reste[k:k + 2]
         guides = [(charger(c), Path(c).stem) for c in reste]
-        publier(date, guides, jour); return
+        publier(date, guides, jour, **({"heures_shorts": hs} if hs else {})); return
     G = charger(sys.argv[1]); prefixe = Path(sys.argv[1]).stem
     LIVRAISON.mkdir(exist_ok=True)
     voix(G)
