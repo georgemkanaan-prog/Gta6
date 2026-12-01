@@ -170,7 +170,12 @@ def main():
     X_SUNNY = 140
     if a.disposition == "grand":                               # mascotte en bas à droite, devant le bord de l'écran
         hS = 640; wS = int(896 * hS / a.bas); X_SUNNY = W - wS
+        cote = decor.crop((0, 0, W - 1508, H)).transpose(Image.FLIP_LEFT_RIGHT)   # cache l'ancien écran du décor
+        decor.paste(cote, (1508, 0))
         dn = ImageDraw.Draw(decor)
+        dn.rectangle((0, TV[1] + TV[3] + 6, 1508, H - 110), fill=(30, 10, 54))         # sous l'écran : bande sobre
+        dn.text((TV[0] + 8, TV[1] + TV[3] + 22), "LEONIDA LIVE  ·  GTA 6 en français", font=ImageFont.truetype(FONT, 40),
+                fill=(255, 62, 154))
         for k, c in enumerate([(255, 62, 154), (180, 40, 120), (90, 20, 70)]):
             dn.rounded_rectangle((TV[0] - 6 - 4 * k, TV[1] - 6 - 4 * k, TV[0] + TV[2] + 5 + 4 * k, TV[1] + TV[3] + 5 + 4 * k), 16, outline=c, width=4)
     cadre_tv = decor.crop((TV[0] - 28, TV[1] - 28, TV[0] + TV[2] + 28, TV[1] + TV[3] + 28))
