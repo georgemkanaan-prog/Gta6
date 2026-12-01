@@ -107,10 +107,11 @@ CARTE_D = 3.0     # durée d'affichage d'une carte avant de passer aux vraies im
 def morceau_extrait(G, nom, a, b, sortie):
     """Extrait d'un clip vertical TikTok -> 1280x720 : bande 16:9 sous les sous-titres incrustés, zoom ~6 %, crédit."""
     from PIL import Image, ImageDraw, ImageFont
-    chemin, y0, y1, flou = G["clips"][nom]
+    chemin, y0, y1, flou = G["clips"][nom][:4]
+    pseudo = G["clips"][nom][4] if len(G["clips"][nom]) > 4 else nom     # 5e champ : pseudo si plusieurs clips du même créateur
     cred = sortie.with_suffix(".png")
     f = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", 26)
-    txt = f"Images : @{nom} (TikTok)"
+    txt = f"Images : @{pseudo} (TikTok)"
     im = Image.new("RGBA", (int(f.getlength(txt)) + 28, 44), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, 43), 12, fill=(10, 6, 30, 190))
     ImageDraw.Draw(im).text((14, 22), txt, font=f, fill=(255, 255, 255), anchor="lm"); im.save(cred)
@@ -119,7 +120,7 @@ def morceau_extrait(G, nom, a, b, sortie):
     if flou:                                   # sous-titres incrustés du créateur (anglais) : bande floutée
         b0, b1 = flou[0] - y0, flou[1] - y0
         zone += f",split[z][zb];[zb]crop=1080:{b1 - b0}:0:{b0},boxblur=24:3[bb];[z][bb]overlay=0:{b0}"
-    fc = (f"[0:v]{zone},setsar=1,fps=25,split[a][b];"
+    fc = (f"[0:v]scale=1080:1920,{zone},setsar=1,fps=25,split[a][b];"
           f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
           f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14")
     m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", RACINE / chemin, "-i", cred,
@@ -232,7 +233,7 @@ def miniature(G, sortie):
         nom, t = G["miniature_image"]; chemin, y = G["clips"][nom][0], G["miniature_y"]
         img = S / f"mini_{nom}.png"
         m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", RACINE / chemin, "-frames:v", 1, "-vf",
-                f"crop=1080:608:0:{y},scale=1280:720", img])
+                f"scale=1080:1920,crop=1080:608:0:{y},scale=1280:720", img])
         from PIL import ImageEnhance
         dec = ImageEnhance.Brightness(Image.open(img).convert("RGB")).enhance(0.8)
     else:
@@ -279,7 +280,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "", "**Description**", "```", G["description"].strip(), "", "⏱️ Chapitres"]
         L += [f"{hms(t)} {c}" for t, c in info["chapitres"]]
         if G.get("clips"):
-            L += ["", "🎮 Images du jeu : extraits courts et commentés de " + ", ".join(f"@{c}" for c in G["clips"])
+            L += ["", "🎮 Images du jeu : extraits courts et commentés de " + ", ".join(dict.fromkeys(f"@{v[4] if len(v) > 4 else c}" for c, v in G["clips"].items()))
                   + " (TikTok) — merci à eux, allez voir leurs comptes !"]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",

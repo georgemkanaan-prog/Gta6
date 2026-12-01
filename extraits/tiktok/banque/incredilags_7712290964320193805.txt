@@ -1,0 +1,265 @@
+langue=en
+[  0.0-  1.6] In this video, we're going to break down
+[  1.6-  3.5] how to rob banks and GTA 6
+[  3.5-  6.6] and make over $100,000 every single time.
+[  6.6-  8.5] I spent the last day learning ins and outs
+[  8.5- 10.2] of robbing banks around Vice City,
+[ 10.2- 13.1] so I wanna break down every single mechanic in this video.
+[ 13.1- 16.1] First things first, and this is a non-negotiable for me
+[ 16.1- 17.8] at least when I'm doing bank runs.
+[ 17.8- 20.2] Make sure you have a silencer on your weapon.
+[ 20.2- 22.5] I'm gonna be honest, it's not really a best weapon
+[ 22.5- 24.0] you can use when robbing banks.
+[ 24.0- 26.2] All the weapons are actually really fun to use
+[ 26.2- 28.0] in this game, so you pretty much use
+[ 28.0- 29.5] whatever you feel most comfortable with
+[ 29.5- 31.5] or whatever you have the most fun using.
+[ 31.5- 33.3] Just make sure it has a silencer.
+[ 33.3- 35.8] These silencers in this game completely change
+[ 35.8- 38.6] the way you do any type of robberies or a crime.
+[ 38.6- 40.9] It just makes them all easier all around.
+[ 40.9- 42.2] Like not even just robbing banks,
+[ 42.2- 45.4] literally any crime in this game is so much easier
+[ 45.4- 47.4] if you have a silencer on your weapon.
+[ 47.4- 48.7] Also at these gun stores,
+[ 48.7- 50.0] you can buy a couple of different things
+[ 50.0- 51.5] that'll help you on these heists.
+[ 51.5- 53.9] Obviously, body armor is really important.
+[ 53.9- 56.2] You can not only buy some to put on your character,
+[ 56.2- 58.6] but you can also buy some to store in the trunk
+[ 58.6- 60.5] just in case you run out of body armor later.
+[ 60.5- 63.2] Also, you can buy sticky bombs, which are not required,
+[ 63.2- 64.8] but if for some reason you don't have time
+[ 64.8- 67.0] to get the safe code, when you're robbing certain banks,
+[ 67.0- 69.6] sticky bombs will allow you to blow open the door
+[ 69.6- 70.4] to the safe.
+[ 70.4- 73.1] Also, masks are sold at every gun store in the game,
+[ 73.1- 75.0] whether it's a mask or a bandana.
+[ 75.0- 77.0] These are pretty important to doing crime,
+[ 77.0- 79.2] like robbing payday loans and jewelry stores,
+[ 79.2- 81.6] even banks, which obviously I'm gonna show you guys
+[ 81.6- 82.4] in this video.
+[ 82.4- 83.8] After you have all of your equipment,
+[ 83.8- 85.9] I would recommend going back to your apartment,
+[ 85.9- 88.8] at least going to sleep once so you can refill
+[ 88.8- 91.1] and max out your stamina and focus.
+[ 91.1- 93.3] Also, head to the closet and do two things.
+[ 93.3- 95.7] First, make sure you have a mask actually equipped
+[ 95.7- 97.5] to your character or at least stored
+[ 97.5- 98.8] in the trunk of your vehicle
+[ 98.8-100.7] and choose a couple of different outfits
+[100.7-102.6] to also add to your trunk.
+[102.6-105.4] This will allow you to change clothes really fast.
+[105.4-107.0] One of the elements of the brand new
+[107.0-109.6] Wanted System in GTA VI is that the cops
+[109.6-110.9] actually know what you're wearing
+[110.9-112.7] when you're hitting the big bank vaults.
+[112.7-114.6] There's no way to actually deactivate
+[114.6-116.4] these security cameras, so the cops
+[116.4-118.3] are always going to see your outfit.
+[118.3-120.0] But if you have an outfit in your trunk
+[120.0-121.4] and you're trying to make it away from
+[121.4-122.8] the bigger banks in the game,
+[122.8-124.9] it makes it significantly easier.
+[124.9-126.9] In this game, there are two different type of banks
+[126.9-128.2] you can rob.
+[128.2-130.4] There's basically just big and small.
+[130.4-131.9] You can kind of tell which one's big
+[131.9-133.9] and which one's small by the side objectives
+[133.9-137.0] that they list when you hover over the bank on the map.
+[137.0-139.4] If it's a big bank, it's going to have a vault.
+[139.4-141.3] If it's a small bank, it's just gonna have
+[141.3-143.9] the cash registers and also a safe.
+[143.9-145.5] The vaults will get to a little bit later.
+[145.5-147.6] Those actually require an extra step.
+[147.6-148.9] If you want to loot those,
+[148.9-151.0] that's where your big money is going to come from.
+[151.0-153.2] But if you just want to get comfortable with robbing banks
+[153.2-155.1] and kind of have some practice runs
+[155.1-156.6] for how the bank mechanics work,
+[156.6-159.0] I'd recommend hitting some of these small banks first.
+[159.0-161.1] The first thing you want to do when robbing any bank
+[161.1-163.6] is put all of your weapons in the trunk of your vehicle.
+[163.6-165.6] Obviously park your vehicle somewhere safe
+[165.6-168.1] and then go inside and use the focus mode.
+[168.1-169.9] This is going to allow you to see all the different
+[169.9-171.9] elements you have working against you
+[171.9-174.0] when you start actually robbing the bank,
+[174.0-175.4] including employees.
+[175.4-177.5] One of the employees is going to be highlighted.
+[177.5-179.4] This is the person with the safe code.
+[179.4-180.5] So you'll have to remember that
+[180.5-181.9] when you actually go to rob the bank.
+[181.9-184.4] Also, it'll show you any of the cash deposit boxes
+[184.4-186.3] in the room and cameras,
+[186.3-189.1] which might be the second most important parts.
+[189.1-190.3] So you have all that information
+[190.3-191.7] and you're ready to rob the bank.
+[191.7-193.8] Park your car in a safe location.
+[193.8-196.0] A lot of banks around the map have a back door
+[196.0-197.3] that you're gonna end up going to
+[197.3-199.2] if you start from the front of the bank.
+[199.2-201.2] So parking your vehicle in the back of the bank
+[201.2-202.4] and then starting at the front.
+[202.4-205.0] It's always a good idea for escaping the police.
+[205.0-206.8] To get inside, obviously aim your weapon
+[206.8-208.1] at the security guard.
+[208.1-209.4] Threatening the security guard
+[209.4-211.6] is going to have him drop his weapon.
+[211.6-213.4] You want to immediately start looking
+[213.4-215.0] at all of the employees,
+[215.0-217.5] having them getting the money out of the cash registers.
+[217.5-220.0] I will say the cash registers at the front of the bank
+[220.0-221.8] and pretty much every bank in the game
+[221.8-224.0] give you very low amounts of money.
+[224.0-225.3] Like I wouldn't expect anything more
+[225.3-226.8] than a couple hundred dollars.
+[226.8-229.1] This is obviously not what we're here for.
+[229.1-230.6] Also make sure you aim at the employee
+[230.6-232.5] that was highlighted while you're in focus mode
+[232.5-234.2] to get the code to the safe.
+[234.2-237.4] The safe really only matters at the smaller banks.
+[237.4-239.8] Once you start hitting the vaults at the bigger banks,
+[239.8-241.2] you're gonna be making so much money.
+[241.2-243.0] The safes and the cash registers
+[243.0-244.3] really aren't even worth it.
+[244.3-245.8] Once you have all of that information
+[245.8-248.2] and everybody is under control in the front of the bank,
+[248.2-249.7] make your way through the bank.
+[249.7-251.5] Obviously the only two things you need to do
+[251.5-253.0] to actually complete the bank
+[253.0-255.2] as far as like 100% completion
+[255.2-258.1] is loading the cash registers in the front of the bank.
+[258.1-260.2] And the safe that is obviously somewhere
+[260.2-261.5] in the back of the bank.
+[261.5-263.6] If for some reason you couldn't get the safe code,
+[263.6-265.5] that's what the sticky bombs are for.
+[265.5-268.2] You could put a sticky bomb on the safe, detonate it.
+[268.2-269.6] This will open the safe allowing you
+[269.6-271.6] to take a couple thousand dollars.
+[271.6-273.7] These smaller banks aren't the best for money.
+[273.7-274.8] I'm not gonna lie to you guys.
+[274.8-276.4] I would never really expect to make
+[276.4-278.7] more than like 10 to 15,000.
+[278.7-281.3] I mean, 10 to 15,000 is actually really good
+[281.3-282.4] from these smaller banks.
+[282.4-285.2] I've seen like nine to 12 to 13.
+[285.2-287.0] You really never make too much money.
+[287.0-287.9] But like I said earlier,
+[287.9-289.2] if you wanna get some practice
+[289.2-291.0] and get ready for the bigger banks,
+[291.0-292.7] I'd really recommend doing these smaller banks
+[292.7-294.4] just to kinda learn the mechanics
+[294.4-295.9] and how everything works.
+[295.9-297.0] Now for the big banks,
+[297.0-299.4] this is where you're going to make most of your money.
+[299.4-301.6] Once you feel confident and to be honest with you,
+[301.6-303.4] you probably don't even need to practice.
+[303.4-305.7] I'm gonna show you guys just the vault portion
+[305.7-308.5] of these big banks because I've just been hitting vaults
+[308.5-312.1] making 100 to $150,000 every single time.
+[312.1-313.6] At some point in chapter three,
+[313.6-315.2] maybe the beginning of chapter four,
+[315.2-317.3] you're gonna meet this guy named Yasmani.
+[317.3-319.9] He's gonna introduce you to like robbing jewelry stores
+[319.9-322.2] and payday loan places and stuff like that.
+[322.2-324.1] Once you do all of the Yasmani quests,
+[324.1-326.1] you will not be able to either go to Yasmani
+[326.1-330.4] or call him and get locations for security trucks
+[330.4-331.8] that drive to these banks.
+[331.8-332.7] I wouldn't even call him
+[332.7-334.8] unless you're actually ready to rob the bank
+[334.8-338.0] because once he gives you location of the security truck,
+[338.0-339.7] it's going to already be driving
+[339.7-341.8] to one of the bigger banks around the map
+[341.8-342.9] and it's a limited time.
+[342.9-344.0] Once it makes it to the bank
+[344.0-345.9] and they go on the vault and do their thing,
+[345.9-349.3] it goes away and you lose the $10,000 you paid
+[349.3-350.7] for the location of the truck.
+[350.7-352.9] Once you know for sure the armored truck is parked
+[352.9-354.1] and the guy is inside,
+[354.1-356.6] you don't want to break into the back of the bank.
+[356.6-358.4] You can use focus in the big banks
+[358.4-360.8] and kind of see the elements that you're working against
+[360.8-363.2] but it's pretty much going to be just like this
+[363.2-364.0] every single time.
+[364.0-365.7] You'll break in the back of the bank,
+[365.7-367.4] take out a couple of employees.
+[367.4-369.7] That's why we have the silencer
+[369.7-372.4] and eventually you will see the vault doors open
+[372.4-375.0] only because the armored truck is outside
+[375.0-377.9] and they're actually working to refill the money in the bank.
+[377.9-380.6] These bigger banks do have the cash registers out front
+[380.6-383.5] and a safe but if you're doing the vaults,
+[383.5-386.0] I wouldn't even worry about any of the other elements
+[386.0-386.8] of the bank.
+[386.8-388.4] I would just hit the vault and try to make it away
+[388.4-389.2] with the money.
+[389.2-391.0] The amount of money you're going to get from the vault
+[391.0-393.8] is way bigger than any amount of money you would see
+[393.8-395.6] from the safe or the cash registers
+[395.6-396.7] in the front of the bank.
+[396.7-398.3] As soon as you step inside the vault,
+[398.3-399.6] the alarms are going to go off.
+[399.6-401.2] There's no way to avoid this.
+[401.2-402.6] The police are going to be there
+[402.6-404.2] and the alarms will be sounding.
+[404.2-406.0] Pretty sure you get an immediate four star
+[406.0-407.2] one and level as well.
+[407.2-409.3] Basically you want to take all of the marked bills
+[409.3-410.2] out of the vault.
+[410.2-414.2] This is going to give you 100 to $150,000.
+[414.2-416.5] Once you fill up a bag of two bags,
+[416.5-418.8] make sure to hand them off to whoever you're playing with.
+[418.8-422.2] Obviously you do want either Jason or Lucia to be with you
+[422.2-424.8] especially whenever you're doing the bigger banks.
+[424.8-426.8] If you've emptied out all of the marked bills
+[426.8-429.2] from the vault and you still have more space in your bags
+[429.2-431.1] or you can still hold another bag,
+[431.1-432.9] make sure to use the focus mode
+[432.9-435.8] and look around the vault at the different security boxes.
+[435.8-437.8] There are certain boxes that are highlighted
+[437.8-439.0] which you could shoot and open
+[439.0-441.9] for cash, jewelry, even more marked bills
+[441.9-443.2] which is insane.
+[443.2-445.1] This allows you to make even more money
+[445.1-446.2] but this run specifically,
+[446.2-448.5] I didn't even take anything out of the safe boxes
+[448.5-450.4] because I had so many marked bills
+[450.4-455.3] and Jason and I ended up getting away with $140,000.
+[455.3-456.6] Once you have four bags full,
+[456.6-457.8] I would recommend leaving the bank.
+[457.8-460.2] I mean, there's no reason to stay and find cash.
+[460.2-462.2] You most likely have over $100,000
+[462.2-463.4] if you have four bags.
+[463.4-465.6] Get out of the bank as soon as possible.
+[465.6-468.3] At this point, you want to split up with whoever you're with
+[468.3-470.3] so I'm playing as Lucia.
+[470.3-473.1] I open the character menu and split up from Jason
+[473.1-476.2] so he runs somewhere else with his bags of cash.
+[476.2-477.8] They will always get away.
+[477.8-481.0] If you split up from your partner,
+[481.0-482.5] they will get away every single time.
+[482.5-484.3] They will never get caught by the police.
+[484.3-486.6] Obviously you now want to take off your mask,
+[486.6-489.0] switch vehicles as soon as possible
+[489.0-490.6] and get out of the area.
+[490.6-492.6] I promise if you do all of these things,
+[492.6-494.5] you will make it away every single time.
+[494.5-495.8] Once you are away from the police,
+[495.8-497.7] I would recommend going to any of your garages
+[497.7-500.2] around the map, dropping off the marked bills,
+[500.2-502.3] also texting whoever your partner is,
+[502.3-503.8] whether it's Jason or Lucia,
+[503.8-505.8] to go sell the bags that they have.
+[505.8-507.2] And as you guys can see right here,
+[507.2-510.6] that five minute heist we just did on the big bank,
+[510.6-514.8] we made all $141,000, which is crazy.
+[514.8-516.9] That's how you rob banks in GTA 6.
+[516.9-519.3] If there's anything that I missed in this video,
+[519.3-520.8] definitely let us know if you have found
+[520.8-523.2] any other cool tips in the comments below.
+[523.2-525.0] Subscribe to the channel if this video helped you out
+[525.0-526.8] and make sure to share this video with a friend
+[526.8-528.3] if you haven't already.

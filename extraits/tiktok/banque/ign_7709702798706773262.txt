@@ -1,0 +1,9 @@
+langue=en
+[  0.0-  4.3] It won't be easy to hit six stars in GTA VI, and there's a reason you might not want to,
+[  4.3-  9.0] either. You'll never go higher than five stars during the main story, so getting six requires
+[  9.0- 13.2] you to go pretty far. Breaking into an airport and hijacking a plane isn't enough, either.
+[ 13.2- 17.1] You'll basically have to engage with police and take down a lot of them in order to get
+[ 17.1- 21.1] that final star to pop. But once you do, there's no going back.
+[ 21.1- 25.5] The only way to get it to reset at this point is to die, as the hunt will never let up,
+[ 25.5- 28.7] and even with a fully stocked arsenal, staying alive won't be easy.
+[ 28.7- 33.5] So get ready to see gamers post their best runs to see who can last the longest as a six-star criminal.

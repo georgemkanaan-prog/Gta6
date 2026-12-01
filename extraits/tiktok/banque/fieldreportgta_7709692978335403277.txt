@@ -1,0 +1,7 @@
+langue=en
+[  0.1-  4.1] In GTA VI, you can break into almost any car's trunk.
+[  4.1-  7.1] Find the sweet spot on the lock, pop it, and loot it.
+[  7.1- 11.1] Weapons, ammo, cash, hats, sunglasses?
+[ 11.1- 13.1] People leave everything in there.
+[ 13.1- 17.1] One reviewer spent half an hour going through every car in a single parking lot.
+[ 17.1- 20.1] And if you're careful, you won't even get a wanted level.
