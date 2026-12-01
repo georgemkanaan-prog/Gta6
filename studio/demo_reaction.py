@@ -166,6 +166,10 @@ def main():
             return trame(int(r0 * FPS + k / 2))
         return trame(max(0, int((t - a.clip_debut) * FPS)))
     f = ImageFont.truetype(FONT, 46); grand = ImageFont.truetype(FONT, 150)
+    for taille in range(46, 26, -2):                           # titre long : police réduite pour tenir dans le bandeau
+        f = ImageFont.truetype(FONT, taille)
+        if f.getlength(a.titre) <= W - 90:
+            break
     hS = 820; wS = int(896 * hS / a.bas)                       # Sunny dans le studio (coupée sous le short)
     X_SUNNY = 140
     if a.disposition == "grand":                               # mascotte en bas à droite, devant le bord de l'écran
