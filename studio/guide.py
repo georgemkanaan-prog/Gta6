@@ -27,6 +27,7 @@ import unicodedata
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).parent))
 import monter_video2 as m2  # noqa: E402
@@ -104,7 +105,7 @@ def chapitres(G):
 CARTE_D = 3.0     # durée d'affichage d'une carte avant de passer aux vraies images
 
 
-def morceau_extrait(G, nom, a, b, sortie):
+def morceau_extrait(G, nom, a, b, sortie, carte=None):
     """Extrait d'un clip vertical TikTok -> 1280x720 : bande 16:9 sous les sous-titres incrustés, zoom ~6 %, crédit."""
     from PIL import Image, ImageDraw, ImageFont
     chemin, y0, y1, flou = G["clips"][nom][:4]
@@ -123,25 +124,77 @@ def morceau_extrait(G, nom, a, b, sortie):
     fc = (f"[0:v]scale=1080:1920,{zone},setsar=1,fps=25,split[a][b];"
           f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
           f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14")
+    entree_carte = []
+    if carte:                                  # la carte se pose sur les images du jeu (jamais d'écran sans jeu)
+        fc += "[w];[2:v]scale=600:-2,format=rgba,colorchannelmixer=aa=0.94[c];[w][c]overlay=22:22"
+        entree_carte = ["-i", carte]
     m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", RACINE / chemin, "-i", cred,
-            "-filter_complex", fc, "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", sortie])
+            *entree_carte, "-filter_complex", fc, "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", sortie])
     return sortie
 
 
-def ecran(G, cartes, extraits, D, sortie):
+def duree_clip(G, nom):
+    if not hasattr(duree_clip, "c"):
+        duree_clip.c = {}
+    if nom not in duree_clip.c:
+        duree_clip.c[nom] = m2.duree(RACINE / G["clips"][nom][0])
+    return duree_clip.c[nom]
+
+
+def extraits_auto(G, i, n=2, longueur=6.0):
+    """Segment sans extraits choisis : on prend les clips du guide à tour de rôle (jamais d'écran sans jeu)."""
+    noms = [c for c in G["clips"] if duree_clip(G, c) > longueur + 1] or list(G["clips"])
+    out = []
+    for k in range(n):
+        nom = noms[(i * n + k) % len(noms)]; dc = duree_clip(G, nom)
+        a = ((i * 7 + k * 13) % max(1, int(dc - longueur - 0.5))) if dc > longueur + 1 else 0.0
+        out.append((nom, float(a), float(min(dc - 0.2, a + longueur))))
+    return out
+
+
+MUSIQUES = RACINE / "studio/assets/musiques"            # morceaux maison ; ceux de Michelle (Drive) passent devant
+MUSIQUES_DRIVE = RACINE / "studio/assets/musiques_drive"
+
+
+def pistes_musique():
+    drive = sorted(p for p in MUSIQUES_DRIVE.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".ogg"))
+    return drive or sorted(MUSIQUES.glob("*.m4a"))
+
+
+def ajouter_musique(video, plages, sortie, volume=0.30):
+    """Musique de fond : une piste par plage [(debut, fin, piste)], fondus de 1,5 s, baissée sous la voix."""
+    morceaux = []
+    for d0, d1, p in plages:
+        brut = subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", p, "-t", f"{d1 - d0:.3f}", "-ac", "2",
+                               "-ar", str(m2.SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(brut, np.float32).reshape(-1, 2).copy()
+        nf = min(len(x) // 2, int(1.5 * int(m2.SR)))
+        x[:nf] *= np.linspace(0, 1, nf)[:, None]; x[len(x) - nf:] *= np.linspace(1, 0, nf)[:, None]
+        morceaux.append(x)
+    wav = S / f"musique_{Path(sortie).stem}.wav"
+    sf.write(wav, np.concatenate(morceaux), int(m2.SR))
+    fc = (f"[1:a]volume={volume}[m];[0:a]asplit[v][sc];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=30:"
+          f"release=500[md];[v][md]amix=inputs=2:normalize=0:duration=first[a]")
+    m2.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", wav, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", sortie])
+    wav.unlink()
+    return sortie
+
+
+def ecran(G, cartes, extraits, D, sortie, carte_d=None):
     """Vidéo du grand écran : cartes [(t, png)] affichées CARTE_D s, le reste rempli par les extraits (en boucle)."""
     tmp = S / "ecran" / sortie.stem; tmp.mkdir(parents=True, exist_ok=True)
     pieces, t, k, e = [], 0.0, 0, 0
     cartes = sorted(cartes)
     while t < D - 0.05:
         if k < len(cartes) and cartes[k][0] <= t + 0.5:
-            fin = min(D, t + CARTE_D)
+            fin = min(D, t + (carte_d or CARTE_D))
             if k + 1 < len(cartes): fin = min(fin, max(t + 1.0, cartes[k + 1][0]))
             if D - fin < 1.2: fin = D
-            p = tmp / f"c{len(pieces)}.mp4"
-            m2.run(["ffmpeg", "-v", "error", "-y", "-loop", 1, "-t", f"{fin - t:.2f}", "-i", cartes[k][1], "-vf",
-                    "scale=1280:720,setsar=1,fps=25", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", p])
-            pieces.append(p); t = fin; k += 1; continue
+            nom, a, b = extraits[e % len(extraits)]; e += 1
+            a = max(0.0, min(a, b - (fin - t))) if fin - t > b - a else a
+            pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"c{len(pieces)}.mp4", carte=cartes[k][1]))
+            t = fin; k += 1; continue
         nom, a, b = extraits[e % len(extraits)]; e += 1
         fin = min(D, t + (b - a))
         if k < len(cartes): fin = min(fin, cartes[k][0])
@@ -157,6 +210,7 @@ def ecran(G, cartes, extraits, D, sortie):
 def montage(G):
     V = RACINE / G["dossier"]
     m2.V, m2.C, m2.OUT = V, V / "cartes", V / "parties"
+    m2.DISPOSITION = G.get("disposition", "grand")
     m2.OUT.mkdir(parents=True, exist_ok=True); m2.C.mkdir(exist_ok=True)
     m3.VX = V / "voix"; m3.CACHE = V / "voix/mots.json"
     chap = chapitres(G); contenu = [c for c in chap if c != "Intro"]
@@ -174,6 +228,8 @@ def montage(G):
             bandeau = G["titre"]
         else:
             bandeau = f"Chapitre {contenu.index(s['chapitre']) + 1}/{len(contenu)} · {s['chapitre']}"
+        if not s.get("extraits") and G.get("clips"):
+            s["extraits"] = extraits_auto(G, i)
         if s.get("extraits") and not (m2.OUT / f"{sid}.mp4").exists():
             D = d + s.get("pause", 1.2) + 0.6
             ev = ecran(G, [(t, m2.C / p) for t, p in cartes], s["extraits"], D, S / "ecran" / f"{sid}.mp4")
@@ -182,7 +238,13 @@ def montage(G):
             parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], cartes=cartes))
         if i == 0:
             parts.append(m2.generique(m2.OUT / "g00_generique.mp4", jingle=RACINE / "studio/assets/jingle_synthwave.wav"))
-    parts.append(m2.ecran_fin(m2.OUT / "zz_fin_ecran.mp4"))
+    if G.get("clips") and not (m2.OUT / "zz_fin_ecran.mp4").exists():
+        sil = S / "parties/silence.wav"; (S / "parties").mkdir(exist_ok=True)
+        sf.write(sil, np.zeros(int(25 * m2.SR), np.float32) + 1e-5, m2.SR)
+        ev = ecran(G, [(0.0, m2.C / "fin.png")], extraits_auto(G, 99, n=4), 25.6, S / "ecran" / "zz_fin.mp4", carte_d=25.6)
+        parts.append(m2.partie("zz_fin_ecran", sil, "Abonne-toi • nouvelle vidéo tous les jours", clip=ev, son=0))
+    else:
+        parts.append(m2.ecran_fin(m2.OUT / "zz_fin_ecran.mp4"))
     normes = []
     for p in parts:
         n = m2.OUT / f"norm_{p.name}"
@@ -204,6 +266,12 @@ def montage(G):
             debuts[seg["chapitre"]] = 0.0 if not debuts else t
         t += m2.duree(n)
     ch = [(debuts[c], c if c != "Intro" else "Introduction") for c in chap]
+    if G.get("musique", True) and pistes_musique():
+        pistes = pistes_musique(); dec = sum(map(ord, G["dossier"])) % len(pistes)
+        bornes = [debuts[c] for c in chap] + [t]
+        plages = [(bornes[k], bornes[k + 1], pistes[(dec + k) % len(pistes)]) for k in range(len(chap))]
+        avec = V / "video_musique.mp4"
+        ajouter_musique(final, plages, avec); avec.replace(final)
     (V / "chapitres.json").write_text(json.dumps({"duree": t, "chapitres": ch}, ensure_ascii=False))
     print(final, f"{t / 60:.2f} min", f"{final.stat().st_size / 1e6:.0f} Mo", flush=True)
     return final
@@ -219,8 +287,12 @@ def shorts(G, prefixe):
         for sid in sh["segments"]:
             p = V / "parties" / f"{sid}.mp4"
             args += ["--passage", f"{p}:0:{m2.duree(p)}", "--texte", V / "voix" / f"{sid}.txt"]
-        subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf")},
-                       check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf"),
+                       "DISPOSITION": G.get("disposition", "grand")}, check=True, stdout=subprocess.DEVNULL)
+        if G.get("musique", True) and pistes_musique():
+            pistes = pistes_musique(); p = pistes[(sum(map(ord, sh["nom"]))) % len(pistes)]
+            tmpm = out.with_name(out.stem + "_m.mp4")
+            ajouter_musique(out, [(0.0, m2.duree(out), p)], tmpm, volume=0.25); tmpm.replace(out)
         sortis.append(out); print("short", out, f"{m2.duree(out):.1f} s", flush=True)
     return sortis
 
@@ -286,7 +358,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
               "Sunny est un personnage virtuel : avatar et voix générés par IA.",
               "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. Aucune image du jeu : studio et cartes dessinés.",
-              "🔔 Abonne-toi : un guide GTA 6 par jour, en français !", "#GTA6 #GTAVI #GTA6Fr", "```", "",
+              "🔔 Abonne-toi : un guide GTA 6 par jour, en français !", G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
               "**Tags**", "```", G["tags"], "```", "",
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
@@ -299,7 +371,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
                 v = G["clips"]
                 L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 else n}" for n in noms if n in v)) + " (TikTok), merci à eux !"]
             L += ["Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
-                  "#GTA6 #shorts", "```", ""]
+                  (G.get("hashtags", "#GTA6") + " #shorts"), "```", ""]
     (LIVRAISON / f"publication_{date}.md").write_text("\n".join(L))
     print(LIVRAISON / f"publication_{date}.md")
 

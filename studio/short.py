@@ -9,6 +9,7 @@ La télé et Sunny sont découpées dans la MÊME image du montage : son, lèvre
         --passage parties/01_accroche.mp4:0:9.7 --passage parties/14_bugs.mp4:55:64
 """
 import argparse
+import os
 import subprocess
 import tempfile
 import unicodedata
@@ -18,6 +19,8 @@ import numpy as np
 
 TV = (820, 150, 960, 540)                 # télé dans l'image studio 1920x1080
 SUNNY = (140, 150, 656, 640)              # buste de Sunny (x, y, l, h)
+if os.environ.get("DISPOSITION") == "grand":       # grand écran + mascotte en bas à droite
+    TV = (36, 36, 1472, 828); SUNNY = (1408, 330, 512, 500)
 
 
 def ass_temps(s):

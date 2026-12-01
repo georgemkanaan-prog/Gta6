@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 FPS = 25
 W, H = 1920, 1080
 TV = (820, 150, 960, 540)
+TV_GRAND = (36, 36, 1472, 828)                  # ~59 % de l'image
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 ECH, DX, DY = 0.612, 173, 0                     # visage du portrait -> plan taille
 OVALE = (365, 120, 535, 340)
@@ -73,7 +74,11 @@ def main():
     ap.add_argument("--son-clip", type=float, default=0.12, help="volume du son du clip en fond (0 = coupé)")
     ap.add_argument("--texte2", default="UN ALLIGATOR ?!")
     ap.add_argument("--titre", default="N°1 — Un alligator dans la piscine ?!")
+    ap.add_argument("--disposition", default="classique", help="« grand » : grand écran ~60 %% de l'image, Sunny mascotte en bas à droite")
     a = ap.parse_args()
+    global TV
+    if a.disposition == "grand":
+        TV = TV_GRAND
 
     # visage animé lu image par image (le charger en entier coûte plusieurs Go)
     vw, vh = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -163,6 +168,11 @@ def main():
     f = ImageFont.truetype(FONT, 46); grand = ImageFont.truetype(FONT, 150)
     hS = 820; wS = int(896 * hS / a.bas)                       # Sunny dans le studio (coupée sous le short)
     X_SUNNY = 140
+    if a.disposition == "grand":                               # mascotte en bas à droite, devant le bord de l'écran
+        hS = 640; wS = int(896 * hS / a.bas); X_SUNNY = W - wS
+        dn = ImageDraw.Draw(decor)
+        for k, c in enumerate([(255, 62, 154), (180, 40, 120), (90, 20, 70)]):
+            dn.rounded_rectangle((TV[0] - 6 - 4 * k, TV[1] - 6 - 4 * k, TV[0] + TV[2] + 5 + 4 * k, TV[1] + TV[3] + 5 + 4 * k), 16, outline=c, width=4)
     cadre_tv = decor.crop((TV[0] - 28, TV[1] - 28, TV[0] + TV[2] + 28, TV[1] + TV[3] + 28))
     masque_tv = Image.new("L", cadre_tv.size, 0)
     ImageDraw.Draw(masque_tv).rounded_rectangle((0, 0, cadre_tv.width - 1, cadre_tv.height - 1), 22, fill=255)
@@ -204,8 +214,11 @@ def main():
             u = t - a.surprise
             sursaut = -int(28 * math.exp(-6 * u) * abs(math.sin(14 * u)))
         # bas de l'image (short) posé sur le bandeau titre ; la respiration étire vers le haut
+        if a.disposition == "grand":
+            cadre.paste(tv, TV[:2])
         cadre.paste(s_img, (int(X_SUNNY + dx), H - 110 - s_img.height + sursaut), s_m)
-        cadre.paste(tv, TV[:2])
+        if a.disposition != "grand":
+            cadre.paste(tv, TV[:2])
         # crédit discret : petit, semi-transparent, 3 premières secondes de l'extrait seulement
         debut_clip = plan[0][0] if plan else a.clip_debut
         if a.credit and clip is not None and debut_clip <= t < debut_clip + 3:

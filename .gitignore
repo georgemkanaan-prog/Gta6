@@ -38,3 +38,4 @@ videos/guides/*/voix/*.wav
 # extraits TikTok (téléchargés, non versionnés)
 extraits/**/*.mp4
 extraits/**/*.wav
+studio/assets/musiques_drive/
