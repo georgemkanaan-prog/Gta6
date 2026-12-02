@@ -1,0 +1,8 @@
+langue=en
+[  0.0-  2.9] Even using cheat codes is a pain in GTA 6.
+[  2.9-  6.6] In GTA 5, you could use almost any cheat right from the start of the game.
+[  6.6-  8.3] You didn't even need to do a single mission.
+[  8.3- 11.8] You could spawn a car, skydive from the sky, or just turn on invincibility.
+[ 11.8- 15.5] But in GTA 6, you have to beat the whole story before you can use any cheats.
+[ 15.5- 19.2] Until then, if you want a helicopter, you'll have to go all the way across the map to get one.
+[ 19.2- 21.6] And they even removed the cheat to get rid of the cops.

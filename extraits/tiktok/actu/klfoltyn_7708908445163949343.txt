@@ -1,0 +1,3 @@
+langue=en
+[  0.0-  4.6] Guys Rockstar took us to a secret location look at this a Lamborghini police
+[  4.6- 10.6] car and look at all these cars right here and then you got steak

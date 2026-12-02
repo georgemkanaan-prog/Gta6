@@ -1,0 +1,39 @@
+langue=en
+[  0.0-  2.8] You can take out an NPC by throwing a lizard at them.
+[  2.8-  4.2] I threw it right in his face.
+[  4.2-  5.7] He fell, got back up and ran off.
+[  5.7-  6.2] False.
+[  6.2-  8.6] If you shove an NPC holding stuff, they drop it.
+[  8.6- 10.5] I shoved three guys carrying beers.
+[ 10.5- 12.2] They dropped them and some even shattered.
+[ 12.2- 12.7] Confirmed.
+[ 12.7- 14.1] You can break an air conditioner.
+[ 14.1- 16.9] I don't think Rockstar ever imagined anyone would try this,
+[ 16.9- 18.1] so nothing happens to it.
+[ 18.1- 18.6] False.
+[ 18.6- 20.7] If you drift in the mud, Jason gets dirty.
+[ 20.7- 22.7] A little mud does nothing, but with enough of it,
+[ 22.7- 24.0] Jason and the bike get covered.
+[ 24.0- 24.6] Confirmed.
+[ 24.6- 25.9] You can rob a clothing store.
+[ 25.9- 27.5] The clerk stayed totally chill,
+[ 27.5- 28.7] but he still handed me the cash.
+[ 28.7- 29.5] Confirmed.
+[ 29.5- 33.4] Which GTA 5 businesses offer the most perks beyond just
+[ 33.4- 34.2] making money.
+[ 34.2- 37.1] First, when Franklin buys the downtown cab company,
+[ 37.1- 39.1] he gets free taxi rides for life.
+[ 39.1- 41.3] He can also complete private fare missions
+[ 41.3- 43.2] and even unlock a special girlfriend.
+[ 43.2- 46.0] Next, buying Los Santos Customs allows Franklin
+[ 46.0- 49.5] to upgrade and customize his vehicles completely free of charge.
+[ 49.5- 52.0] The Los Santos Golf Club is another great purchase.
+[ 52.0- 54.2] Once Michael owns it, he can play golf without paying
+[ 54.2- 56.1] the usual $100 entry fee.
+[ 56.1- 58.6] Now, when Michael buys the Sonar Collections Dock,
+[ 58.6- 61.2] he unlocks a special Strangers and Freaks mission
+[ 61.2- 63.3] after collecting all the submarine parts.
+[ 63.3- 65.5] And finally, Trevor's Mackenzie Field Hangar
+[ 65.5- 67.9] comes with a Cuban 800 plane and a buggy,
+[ 67.9- 69.9] allowing him to complete special air and ground
+[ 69.9- 72.1] smuggling missions.

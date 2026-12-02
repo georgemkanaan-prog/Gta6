@@ -1,0 +1,30 @@
+langue=en
+[  0.0-  2.4] Throwing a ball at a cop gives you wanted stars.
+[  2.4-  4.8] I didn't even hit him, and he already took it as a threat.
+[  4.8-  5.3] Confirm.
+[  5.3-  7.0] You can't go inside the porta-potties.
+[  7.0-  9.4] I don't know how I did it, but just by walking up to one,
+[  9.4- 11.3] I managed to open the door and get inside.
+[ 11.3- 11.8] False.
+[ 11.8- 13.9] An excavator can move the abandoned boats.
+[ 13.9- 14.4] Nope.
+[ 14.4- 16.3] They're just decoration, basically like rocks.
+[ 16.3- 16.8] False.
+[ 16.8- 18.8] If you run a lot, Jason ends up sweating.
+[ 18.8- 21.0] It took a while, but after running for some time,
+[ 21.0- 23.0] his whole body was completely sweaty.
+[ 23.0- 23.5] Confirm.
+[ 23.5- 26.3] If you attack someone walking a dog, the dog attacks you.
+[ 26.3- 28.6] The first dog didn't seem to care much about its owner,
+[ 28.6- 31.7] but the second one definitely attacks me and got pretty aggressive.
+[ 31.7- 32.2] Confirm.
+[ 32.2- 37.2] Did you know you can find some seriously unique vehicles at hidden locations in GTA 5?
+[ 37.2- 39.4] First, head to this location to find an Audi.
+[ 39.4- 41.0] But don't let its looks fool you.
+[ 41.0- 42.5] This thing is packed with power,
+[ 42.5- 45.2] and keeping it under control is harder than you might expect.
+[ 45.2- 48.4] Next, visit this spot to find a car with a crazy ability.
+[ 48.4- 52.4] You can jump over other vehicles and even use boosters to launch itself forward.
+[ 52.4- 55.6] And finally, head to this location to find a powerful truck.
+[ 55.6- 57.8] It might look like an ordinary heavy vehicle,
+[ 57.8- 60.8] but it's perfect for climbing steep mountains with ease.

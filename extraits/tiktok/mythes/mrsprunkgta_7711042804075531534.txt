@@ -1,0 +1,35 @@
+langue=en
+[  0.0-  2.6] If you throw a ball at a cop car, they'll chase you.
+[  2.6-  6.4] I hit the car door, the cop got mad instantly, and I even got a wanted star.
+[  6.4-  6.9] Confirmed.
+[  6.9-  8.7] If you shoot a jacuzzi, it drains.
+[  8.7- 11.4] I shot a wooden one, and absolutely nothing happened.
+[ 11.4- 11.9] False.
+[ 11.9- 14.3] If you push an NPC on their phone, they drop it.
+[ 14.3- 18.6] I shoved a guy sitting on his phone, the phone ended up on the ground, and he didn't even pick it up.
+[ 18.6- 19.1] Confirmed.
+[ 19.1- 21.1] Can you unhook an NPC's trailer?
+[ 21.1- 24.0] Well, looks like someone's gonna need a new kayak because of me.
+[ 24.0- 24.6] Confirmed.
+[ 24.6- 26.3] A kayak full of holes will sink.
+[ 26.3- 29.9] After the first shots, water was leaking through the holes, and it held up for a while,
+[ 29.9- 31.9] but I kept shooting, and it ended up sinking.
+[ 31.9- 32.6] Confirmed.
+[ 32.6- 32.9] Here.
+[ 32.9- 33.8] I told you.
+[ 33.8- 34.7] Right there.
+[ 34.7- 35.7] Hey, get down.
+[ 35.7- 36.5] That's illegal.
+[ 36.5- 39.3] Oh my gosh.
+[ 39.3- 39.8] All right.
+[ 39.8- 41.5] Uh, myth confirmed.
+[ 41.5- 44.4] Hey guys, while we're up here, this is actually perfect for the next myth.
+[ 44.4- 48.0] Uh, if you jump off a high building, you get a parachute.
+[ 48.0- 49.2] So let's test this out.
+[ 49.2- 49.9] Here we go.
+[ 49.9- 51.7] We're jumping in!
+[ 51.7- 53.0] Uh-oh, uh-oh.
+[ 53.0- 53.8] Wait, where's my parachute?
+[ 53.8- 57.1] Where's my parachute?
+[ 57.1- 59.6] Yeah, Jason, we do not get a parachute.
+[ 59.6- 60.9] Whoa!

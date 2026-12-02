@@ -1,0 +1,2 @@
+langue=en
+[  0.0- 10.0] Damn, look at this! A fully wrecked submarine. That is incredible. It kind of blended right in.

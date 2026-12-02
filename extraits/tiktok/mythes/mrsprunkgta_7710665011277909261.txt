@@ -1,0 +1,7 @@
+langue=en
+[  0.0-  2.7] Can a Crash Cushion really save your life in GTA VI?
+[  2.7-  7.3] They existed in GTA VII, and they crushed in a satisfying way and reduced the damage.
+[  7.3- 12.0] In GTA VI, when you crash into a regular barrier, you almost always fly out of the car.
+[ 12.0- 17.0] Smoke starts coming out of the car and the next time you crash into anything, the car ends up completely totaled.
+[ 17.0- 21.1] But if you hit a Crash Cushion, it squishes and soaks up the hit, just like an airbag.
+[ 21.1- 24.6] You never fly out of the car, and sometimes the car doesn't even get a scratch.

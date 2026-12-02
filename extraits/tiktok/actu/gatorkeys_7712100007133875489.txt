@@ -1,0 +1,5 @@
+langue=en
+[  0.0-  4.3] A lot of people have been asking about my last video, so here are the details.
+[  4.3-  8.9] This is the exact location of the ghost, but it will only be there once you've completed
+[  8.9- 13.9] the serial killer side quest. And it won't appear immediately, you will have to let a couple of
+[ 13.9- 15.9] days pass first.

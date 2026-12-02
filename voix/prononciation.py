@@ -2,6 +2,20 @@
 import re
 
 PRONONCIATION = {
+    r"\bmrsprunkgta\b": "Mister Sprunk G T A",
+    r"\bgatorkeys\b": "Gaitor Kiz",
+    r"\bmislead\b": "Misslide",
+    r"\bKenton\b": "Kenntonne",
+    r"\bBerg Industries\b": "Beurg Inndoustriz",
+    r"\bMile Zero\b": "Maïle Ziro",
+    r"\bPay and Spray\b": "Pé ènd Sprè",
+    r"\bMarcus Fielding\b": "Markeusse Fildinng",
+    r"\bTallaloko\b": "Talaloko",
+    r"\bCorsair Key\b": "Corsère Ki",
+    r"\bFrampton Island\b": "Frammptonne Aïlannde",
+    r"\bPoppers\b": "Popeurz",
+    r"\bQR code\b": "QR code",
+    r"\bKaren\b": "Karène",
     r"\bRideout Customs\b": "Raïdaoute Kostomz",
     r"\bOne-Eyed Willie's\b": "Ouane-Aïde Ouilliz",
     r"\bLittle Morgan\b": "Littel Morgane",

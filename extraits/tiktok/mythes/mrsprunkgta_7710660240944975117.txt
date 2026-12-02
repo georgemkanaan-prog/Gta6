@@ -1,0 +1,28 @@
+langue=en
+[  0.0-  2.4] Can you take out a crocodile with your bare fists?
+[  2.4-  4.8] Well, if you don't want to lose an arm, better not try it.
+[  4.8-  5.3] False.
+[  5.3-  6.6] Can you rob a tattoo shop?
+[  6.6-  8.4] This wasn't a thing in GTA 5.
+[  8.4- 11.0] And even though they don't give you much cash, it's still nice.
+[ 11.0- 11.5] Confirm.
+[ 11.5- 13.6] Throwing stuff at a car breaks the windows.
+[ 13.6- 16.8] I threw a pack of beers at the window in the windshield and nothing happened.
+[ 16.8- 17.3] False.
+[ 17.3- 19.4] If you shoot beach inflatables, they deflate.
+[ 19.4- 20.9] The crocodile deflated a little.
+[ 20.9- 23.3] Same thing happened to the donut and the beach balls popped.
+[ 23.3- 23.8] Confirm.
+[ 23.8- 26.8] Hitting someone with a ball knocks them off their motorcycle or bike.
+[ 26.8- 30.6] First, I tried it on this lady in this vehicle and it bounced off her like a wall.
+[ 30.6- 33.4] And then on a cyclist and I actually knocked him off his bike.
+[ 33.4- 34.1] Confirm.
+[ 34.1- 38.8] Did you know there are some insane hidden vehicles waiting to be discovered in GTA 5?
+[ 38.8- 42.7] First, head to this location and open the garage to find a police supercar.
+[ 42.7- 46.8] It's built for high-speed chases and its sirens will make traffic move out of your web.
+[ 46.8- 49.4] Next, visit this spot to find a sleek sports car.
+[ 49.4- 53.9] With its aggressive design and incredible speed, it's perfect for tearing through the streets.
+[ 53.9- 58.5] Then, head to this location to discover a vintage car with some unbelievable upgrades.
+[ 58.5- 64.5] It comes equipped with deadly missiles, powerful boosters and can even transform into a mini submarine with the push of a button.
+[ 64.5- 67.9] And finally, visit this spot to find a crazy armored vehicle.
+[ 67.9- 71.5] Looks like someone built it for the apocalypse and then completely forgot about it.

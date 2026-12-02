@@ -1,0 +1,29 @@
+langue=en
+[  0.0-  2.2] Can you take out a crocodile just by kicking it?
+[  2.2-  5.2] Yep, I even made the crocodile run away from me, but it had nowhere to go.
+[  5.2-  5.8] Confirmed.
+[  5.8-  7.0] Trash bags can break.
+[  7.0-  9.4] Kicking them or shooting them, the big ones won't break.
+[  9.4- 10.5] Only the small ones do.
+[ 10.5- 11.0] False.
+[ 11.0- 12.4] You can rob a gun store.
+[ 12.4- 15.2] Inside, you can't aim or shoot, and the clerk doesn't even react.
+[ 15.2- 15.7] False.
+[ 15.7- 17.4] You can get inside a trash can.
+[ 17.4- 20.6] I jumped into one and stayed in there, but it's clearly not made for this, huh?
+[ 20.6- 21.2] Confirmed.
+[ 21.2- 23.0] Hitting an animal with a ball knocks it out.
+[ 23.0- 25.2] I hit a dog, it got aggressive and attacked me.
+[ 25.2- 26.5] Oh, I guess I deserve that.
+[ 26.5- 27.1] False.
+[ 27.2- 31.9] Something strange is hiding in the woods of GTA 6, and it might be Bigfoot.
+[ 31.9- 35.4] At this location, a strange creature can be heard screaming.
+[ 35.4- 39.3] When you get closer, there's Bigfoot eating what looks like an animal.
+[ 39.3- 42.0] But the moment it notices you, it takes off running.
+[ 42.0- 46.0] Even shooting at it doesn't seem to do anything, so the chase continues deeper
+[ 46.0- 46.9] into the woods.
+[ 46.9- 50.2] But then, something even creepier appears near a tree.
+[ 50.2- 55.1] It looks like some kind of strange wooden figure, and suddenly, Jason starts fainting.
+[ 55.1- 58.9] Bigfoot comes right up to him, but the only thing visible is its legs.
+[ 58.9- 62.9] And just like that, Jason wakes up near the boat, as if nothing ever happened.
+[ 62.9- 65.9] But what exactly happened to Jason in those woods?

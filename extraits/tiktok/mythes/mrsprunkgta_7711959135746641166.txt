@@ -1,0 +1,29 @@
+langue=en
+[  0.0-  2.4] If you steal a cop car, they can't identify you.
+[  2.4-  5.5] I stole it without anyone seeing me, and they still identified me.
+[  5.5-  8.3] But how do they know my face and my clothes if they never even saw me?
+[  8.3-  8.8] False.
+[  8.8- 10.8] A basketball can break a car window.
+[ 10.8- 12.6] I threw it at the window, and it shattered.
+[ 12.6- 13.8] Good thing it wasn't my car.
+[ 13.8- 14.4] Confirmed.
+[ 14.4- 15.8] The boys float in the water.
+[ 15.8- 18.7] As you can see, it took me forever to push them into the water.
+[ 18.7- 20.1] But, yep, nice physics, Rockstar.
+[ 20.1- 20.6] Confirmed.
+[ 20.6- 22.8] If you shoot a car's radio, it stops working.
+[ 22.8- 26.4] I put a bunch of bullets into the screen, and the radio still works perfectly.
+[ 26.4- 26.9] False.
+[ 26.9- 28.3] Propane tanks explode.
+[ 28.3- 32.1] I shot one I found next to a barbecue, and, yeah, they're definitely dangerous.
+[ 32.1- 32.7] Confirmed.
+[ 32.7- 36.6] Did you know what happens when you cross the map boundaries in GTA VI?
+[ 36.6- 41.2] In GTA V, if you tried escaping the map using a boat, it eventually reached the edge,
+[ 41.2- 43.9] where your boat would sink and a shark would come and eat you.
+[ 43.9- 47.6] And if you tried using a jet or any other aircraft, the engine would start smoking
+[ 47.6- 49.6] before you eventually crashed into the ocean.
+[ 49.6- 53.4] But in GTA VI, if you try escaping the map boundaries in a boat while enjoying
+[ 53.4- 56.9] the beautiful Vice City sunset, it'll take a really long time to reach the edge.
+[ 56.9- 60.6] Eventually, the boat's engine will automatically shut down, and Jason will die.
+[ 60.6- 64.4] And if you try escaping using a jet or any other aircraft, the engine will eventually
+[ 64.4- 67.5] fail, causing you to crash into the ocean where Jason will die.

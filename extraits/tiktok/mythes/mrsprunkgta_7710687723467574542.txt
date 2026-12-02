@@ -1,0 +1,10 @@
+langue=en
+[  0.0-  2.9] GTA 6 finally got rid of unstoppable trains.
+[  2.9-  6.1] In GTA 5, there was no way to stop a train no matter what you did.
+[  6.1- 10.3] They were basically an unstoppable force, but in GTA 6 that's changed and you don't even
+[ 10.3- 11.3] need a tank.
+[ 11.3- 13.1] Trains now stop as soon as they see you.
+[ 13.1- 16.2] You might think it's only the Metro trains, but the big mainline trains stop too the
+[ 16.2- 17.9] second you step onto the tracks.
+[ 17.9- 20.9] Just don't stand there too long, because if you don't move, they'll run Jason
+[ 20.9- 21.4] right over.

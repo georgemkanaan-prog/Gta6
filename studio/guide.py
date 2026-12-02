@@ -131,7 +131,7 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None):
     if G.get("disposition", "grand") == "grand" and h > 810:   # grand écran : bande 4:3 centrée, plus large à l'écran
         c0 = (h - 810) // 2 if len(G["clips"][nom]) < 6 else max(0, min(h - 810, G["clips"][nom][5] - y0))
         zone += f",crop=1080:810:0:{c0}"
-    fc = (f"[0:v]scale=1080:1920,{zone},setsar=1,fps=25,split[a][b];"
+    fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,{zone},setsar=1,fps=25,split[a][b];"
           f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
           f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14")
     entree_carte = []
@@ -346,7 +346,7 @@ def miniature(G, sortie):
         nom, t = G["miniature_image"]; chemin, y = G["clips"][nom][0], G["miniature_y"]
         img = S / f"mini_{nom}.png"
         m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", RACINE / chemin, "-frames:v", 1, "-vf",
-                f"scale=1080:1920,crop=1080:608:0:{y},scale=1280:720", img])
+                f"scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,crop=1080:608:0:{y},scale=1280:720", img])
         from PIL import ImageEnhance
         dec = ImageEnhance.Brightness(Image.open(img).convert("RGB")).enhance(0.8)
     else:
