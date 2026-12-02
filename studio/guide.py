@@ -435,6 +435,11 @@ def main():
     if final.stat().st_size > 95e6:
         m2.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
                 "-c:a", "copy", "-movflags", "+faststart", dest])
+        if dest.stat().st_size > 95e6:              # grand écran plein d'images : débit cible pour rester < 95 Mo
+            kbps = int(88e6 * 8 / m2.duree(final) / 1000) - 170
+            m2.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-b:v", f"{kbps}k", "-maxrate",
+                    f"{int(kbps * 1.4)}k", "-bufsize", f"{kbps * 2}k", "-preset", "medium", "-c:a", "copy",
+                    "-movflags", "+faststart", dest])
     else:
         dest.write_bytes(final.read_bytes())
     miniature(G, LIVRAISON / f"{prefixe}_miniature.png")
