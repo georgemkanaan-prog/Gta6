@@ -193,7 +193,7 @@ def main():
                 fill=(255, 62, 154))
         if a.nom:                                              # qui parle (duo Sunny / Vicky)
             fn = ImageFont.truetype(FONT, 34); tw_ = dn.textlength(a.nom, font=fn)
-            x1 = TV[0] + TV[2] - 4; y0 = TV[1] + TV[3] + 18
+            x1 = 1390; y0 = TV[1] + TV[3] + 18                  # à gauche de la présentatrice
             dn.rounded_rectangle((x1 - tw_ - 36, y0, x1, y0 + 52), 12, fill=(255, 62, 154))
             dn.text((x1 - tw_ - 18, y0 + 7), a.nom, font=fn, fill=(255, 255, 255))
         for k, c in enumerate([(255, 62, 154), (180, 40, 120), (90, 20, 70)]):
