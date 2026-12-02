@@ -70,8 +70,17 @@ DISPOSITION = "classique"   # « grand » : grand écran + mascotte (fiche modè
 DECOR = None   # None : studio d'origine ; sinon chemin du décor (ex. studio/assets/studio_vc.png)
 
 
+BIB = RACINE / "studio/avatar/bibliotheque"
+PRESENTATRICES = {   # visage animé (bibliothèque SadTalker + son audio), posture, ligne de coupe, placement du visage
+    "sunny": {"biblio": BIB / "sunny_portrait_01.mp4", "audio": BIB / "sunny_portrait_01.wav",
+              "posture": RACINE / "studio/avatar/sunny_taille.png", "bas": 1120, "place": []},
+    "vicky": {"biblio": BIB / "vicky_portrait_01.mp4", "audio": BIB / "vicky_portrait_01.wav",
+              "posture": RACINE / "studio/avatar/vicky.png", "bas": 1152, "place": ["--ech", 1, "--dx", 0, "--dy", 0]},
+}
+
+
 def partie(nom, voix, titre, gaps=(), clip=None, plan=(), cartes=None, surprise=None, texte2="QUOI ?!",
-           credit=None, son=0.15, zoom=1.0):
+           credit=None, son=0.15, zoom=1.0, presentatrice="sunny", etiquette=None):
     sortie = OUT / f"{nom}.mp4"
     if sortie.exists():
         return sortie
@@ -86,14 +95,15 @@ def partie(nom, voix, titre, gaps=(), clip=None, plan=(), cartes=None, surprise=
     norm, w16, vis = tmp / f"{nom}_n.wav", tmp / f"{nom}_16.wav", tmp / f"{nom}_visage.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", "loudnorm=I=-14:TP=-1", "-ar", SR, norm])
     run(["ffmpeg", "-v", "error", "-y", "-i", w, "-ar", 16000, "-ac", 1, w16])
-    run([PY_CB, RACINE / "studio/reutiliser_levres.py", "--biblio", RACINE / "studio/avatar/bibliotheque/sunny_portrait_01.mp4",
-         "--biblio-audio", RACINE / "studio/avatar/bibliotheque/sunny_portrait_01.wav", "--audio", w16, "--sortie", vis])
+    P = PRESENTATRICES[presentatrice]
+    run([PY_CB, RACINE / "studio/reutiliser_levres.py", "--biblio", P["biblio"],
+         "--biblio-audio", P["audio"], "--audio", w16, "--sortie", vis])
     provisoire = sortie.with_name(sortie.stem + "_encours.mp4")   # renommé seulement si le rendu va au bout
     args = [PY_IMG, RACINE / "studio/demo_reaction.py", "--visage", vis, "--audio", norm, "--sortie", provisoire,
-            "--postures", f"0:{RACINE / 'studio/avatar/sunny_taille.png'}", "--bas", 1120, "--titre", titre,
+            "--postures", f"0:{P['posture']}", "--bas", P["bas"], *P["place"], "--titre", titre,
             "--decor", DECOR or RACINE / "studio/assets/studio.png",
             "--surprise", conv(surprise) if surprise is not None else 9999, "--surprise-duree", 2.6, "--texte2", texte2,
-            "--disposition", DISPOSITION]
+            "--disposition", DISPOSITION] + (["--nom", etiquette] if etiquette else [])
     if cartes:
         cv = tmp / f"{nom}_cartes.mp4"
         video_cartes([(conv(t), C / p) for t, p in cartes], d, cv)

@@ -131,4 +131,4 @@ script.md
 2. **Réactivité** : priorité aux découvertes récentes des joueurs (glitch, voiture rare, secret), sorties en français en moins de 24 h.
 3. **Titres et miniatures « curiosité »** (ex. « Personne n'a vu ce détail dans GTA 6 »), sans jamais mentir.
 4. **Engagement** : Sunny termine par une question aux spectateurs ; un commentaire à épingler est prévu dans `publication_JJMM.md` (champ `commentaire` du guide) ; chaque Short renvoie vers le guide complet. Les répétitions de sujets entre vidéos sont acceptables.
-5. **Vicky** revient de temps en temps en co-présentatrice, avec la voix de Micha (Michelle) une fois clonée.
+5. **Vicky** (02/12) co-présente au moins un guide sur deux et les Shorts débat (Sunny contre Vicky) : voix de synthèse française (préréglage `vicky`), visage animé `studio/avatar/bibliotheque/vicky_portrait_01.mp4`. Dans un guide : `"voix": "vicky"` sur ses segments ; l'étiquette « SUNNY » / « VICKY · reporter terrain » s'affiche alors sous l'écran.

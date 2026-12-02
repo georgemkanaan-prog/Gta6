@@ -75,6 +75,9 @@ def main():
     ap.add_argument("--texte2", default="UN ALLIGATOR ?!")
     ap.add_argument("--titre", default="N°1 — Un alligator dans la piscine ?!")
     ap.add_argument("--disposition", default="classique", help="« grand » : grand écran ~60 %% de l'image, Sunny mascotte en bas à droite")
+    ap.add_argument("--ech", type=float, default=ECH, help="visage du portrait -> posture : échelle (1 = posture = portrait)")
+    ap.add_argument("--dx", type=int, default=DX); ap.add_argument("--dy", type=int, default=DY)
+    ap.add_argument("--nom", help="étiquette de la présentatrice sous l'écran (ex. « VICKY · reporter terrain »)")
     a = ap.parse_args()
     global TV
     if a.disposition == "grand":
@@ -98,8 +101,16 @@ def main():
     N = int(duree * FPS)
 
     # postures : image + masque de détourage + ovale du visage
-    ovale = Image.new("L", (896, 1344), 0); ImageDraw.Draw(ovale).ellipse(OVALE, fill=255)
-    ovale = (np.asarray(ovale.filter(ImageFilter.GaussianBlur(14)), np.float32) / 255)[..., None]
+    # ovale du visage : défini pour (ECH, DX, DY), recalculé pour l'échelle demandée
+    ov = [(OVALE[0] - DX) / ECH * a.ech + a.dx, (OVALE[1] - DY) / ECH * a.ech + a.dy,
+          (OVALE[2] - DX) / ECH * a.ech + a.dx, (OVALE[3] - DY) / ECH * a.ech + a.dy]
+    ovales = {}
+
+    def ovale_pour(h, w):
+        if (h, w) not in ovales:
+            o = Image.new("L", (w, h), 0); ImageDraw.Draw(o).ellipse(ov, fill=255)
+            ovales[(h, w)] = (np.asarray(o.filter(ImageFilter.GaussianBlur(14 * a.ech / ECH)), np.float32) / 255)[..., None]
+        return ovales[(h, w)]
     postures = []
     for item in a.postures.split(","):
         t, chemin = item.split(":", 1)
@@ -180,6 +191,11 @@ def main():
         dn.rectangle((0, TV[1] + TV[3] + 6, 1508, H - 110), fill=(30, 10, 54))         # sous l'écran : bande sobre
         dn.text((TV[0] + 8, TV[1] + TV[3] + 22), "LEONIDA LIVE  ·  GTA 6 en français", font=ImageFont.truetype(FONT, 40),
                 fill=(255, 62, 154))
+        if a.nom:                                              # qui parle (duo Sunny / Vicky)
+            fn = ImageFont.truetype(FONT, 34); tw_ = dn.textlength(a.nom, font=fn)
+            x1 = TV[0] + TV[2] - 4; y0 = TV[1] + TV[3] + 18
+            dn.rounded_rectangle((x1 - tw_ - 36, y0, x1, y0 + 52), 12, fill=(255, 62, 154))
+            dn.text((x1 - tw_ - 18, y0 + 7), a.nom, font=fn, fill=(255, 255, 255))
         for k, c in enumerate([(255, 62, 154), (180, 40, 120), (90, 20, 70)]):
             dn.rounded_rectangle((TV[0] - 6 - 4 * k, TV[1] - 6 - 4 * k, TV[0] + TV[2] + 5 + 4 * k, TV[1] + TV[3] + 5 + 4 * k), 16, outline=c, width=4)
     cadre_tv = decor.crop((TV[0] - 28, TV[1] - 28, TV[0] + TV[2] + 28, TV[1] + TV[3] + 28))
@@ -205,10 +221,13 @@ def main():
         t = i / FPS
         _, img, msk = [p for p in postures if p[0] <= t][-1]
         # visage animé
-        v = Image.fromarray(image_visage()).resize((round(vw * ECH), round(vh * ECH)), Image.LANCZOS)
+        v = Image.fromarray(image_visage())
+        if a.ech != 1:
+            v = v.resize((round(vw * a.ech), round(vh * a.ech)), Image.LANCZOS)
         calque = img.copy(); va = np.asarray(v, np.float32)
-        hh, ww = min(1344 - DY, va.shape[0]), min(896 - DX, va.shape[1])
-        calque[DY:DY + hh, DX:DX + ww] = va[:hh, :ww]
+        hh, ww = min(img.shape[0] - a.dy, va.shape[0]), min(img.shape[1] - a.dx, va.shape[1])
+        calque[a.dy:a.dy + hh, a.dx:a.dx + ww] = va[:hh, :ww]
+        ovale = ovale_pour(*img.shape[:2])
         sunny = img * (1 - ovale) + calque * ovale
         tv = image_tele(t)
         cadre = decor.copy()

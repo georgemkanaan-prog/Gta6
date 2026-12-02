@@ -71,6 +71,15 @@ def verifier(texte, wav):
     return ratio >= 0.62 and not trop_long, ratio, len(b) / max(1, len(a))
 
 
+def PERSOS(G):
+    if any(s.get("voix", "sunny") != "sunny" for s in G["segments"]):
+        return "Sunny et Vicky sont des personnages virtuels"
+    return "Sunny est un personnage virtuel"
+
+
+ETIQUETTES = {"sunny": "SUNNY", "vicky": "VICKY · reporter terrain"}
+
+
 def verifier_abonnement(G):
     segs = G["segments"]; debut = " ".join(s["texte"] for s in segs[:6]).lower(); fin = segs[-1]["texte"].lower()
     if "abonne" not in debut or "abonne" not in fin:
@@ -82,12 +91,16 @@ def voix(G):
     D = RACINE / G["dossier"] / "voix"; D.mkdir(parents=True, exist_ok=True)
     for sgt in G["segments"]:
         txt, wav = D / f"{sgt['id']}.txt", D / f"{sgt['id']}.wav"
-        if not txt.exists() or txt.read_text().strip() != sgt["texte"].strip():
+        qui = sgt.get("voix", "sunny"); marque = D / f"{sgt['id']}.voix"          # présentatrice : sunny ou vicky
+        if (not txt.exists() or txt.read_text().strip() != sgt["texte"].strip()
+                or (marque.read_text().strip() if marque.exists() else "sunny") != qui):
             txt.write_text(sgt["texte"].strip() + "\n"); wav.unlink(missing_ok=True)
+            (marque.write_text(qui + "\n") if qui != "sunny" else marque.unlink(missing_ok=True))
+            (RACINE / G["dossier"] / "parties" / f"{sgt['id']}.mp4").unlink(missing_ok=True)   # partie à refaire
         if wav.exists():
             continue
         for graine in (1, 7, 13):
-            subprocess.run([PY_CB, VOIX, "--texte", txt, "--voix", "sunny", "--prises", "1", "--graine", str(graine),
+            subprocess.run([PY_CB, VOIX, "--texte", txt, "--voix", qui, "--prises", "1", "--graine", str(graine),
                             "--sortie", wav], cwd=S, env={**os.environ, "HF_HOME": str(S / "hf")},
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             ok, r, l = verifier(sgt["texte"], wav)
@@ -226,8 +239,11 @@ def montage(G):
     chap = chapitres(G); contenu = [c for c in chap if c != "Intro"]
     carte(m2.C / "fin.png", "Abonne-toi", "UN GUIDE|PAR JOUR", "Leonida Live · GTA 6 en français", "ok", "rose")
     parts = []
+    duo = any(s.get("voix", "sunny") != "sunny" for s in G["segments"])     # duo : étiquette de qui parle
     for i, s in enumerate(G["segments"]):
         sid = s["id"]; wav = m3.VX / f"{sid}.wav"; d = m2.duree(wav)
+        p_ = s.get("voix", "sunny")
+        qui = {"presentatrice": p_, "etiquette": ETIQUETTES[p_] if duo else None}
         cartes = []
         for k, (ancre, partie, gros, sous, ico, coul) in enumerate(s["cartes"]):
             png = m2.C / f"{sid}_{k}.png"
@@ -243,9 +259,9 @@ def montage(G):
         if s.get("extraits") and not (m2.OUT / f"{sid}.mp4").exists():
             D = d + s.get("pause", 1.2) + 0.6
             ev = ecran(G, [(t, m2.C / p) for t, p in cartes], s["extraits"], D, S / "ecran" / f"{sid}.mp4")
-            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], clip=ev, son=0))
+            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], clip=ev, son=0, **qui))
         else:
-            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], cartes=cartes))
+            parts.append(m2.partie(f"{sid}", wav, bandeau, gaps=[(99, s.get("pause", 1.2))], cartes=cartes, **qui))
         if i == 0:
             parts.append(m2.generique(m2.OUT / "g00_generique.mp4", jingle=RACINE / "studio/assets/jingle_synthwave.wav"))
     if G.get("clips") and not (m2.OUT / "zz_fin_ecran.mp4").exists():
@@ -397,7 +413,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
                   + " (TikTok) — merci à eux, allez voir leurs comptes !"]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
-              "Sunny est un personnage virtuel : avatar et voix générés par IA.",
+              PERSOS(G) + " : avatar et voix générés par IA.",
               "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. " + ("Studio et cartes dessinés ; images du jeu : extraits crédités ci-dessus." if G.get("clips") else "Aucune image du jeu : studio et cartes dessinés."),
               "👍 Si ce guide t'aide, abonne-toi : ça nous motive à continuer ! Un guide GTA 6 par jour, en français.", G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
               "**Tags**", "```", G["tags"], "```", "",
@@ -411,7 +427,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
             if noms:
                 v = G["clips"]
                 L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 and v[n][4] else n}" for n in noms if n in v)) + " (TikTok), merci à eux !"]
-            L += ["Sunny est un personnage virtuel (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
+            L += [PERSOS(G) + " (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
                   "👍 Abonne-toi si ça t'aide, ça nous motive à continuer !",
                   (G.get("hashtags", "#GTA6") + " #shorts"), "```", ""]
     (LIVRAISON / f"publication_{date}.md").write_text("\n".join(L))
