@@ -1,0 +1,1 @@
+Et je te rappelle la règle de la chaîne : tous ces tests viennent d'un seul joueur. Si chez toi le résultat est différent, ce n'est pas impossible : une mise à jour peut changer la physique, ou le comportement des passants et de la police. Dans ce cas, raconte-le-moi en commentaire, avec ce que tu as testé.

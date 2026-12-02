@@ -1,0 +1,1 @@
+Mythe onze : lancer un objet sur une voiture casse la vitre. Ça dépend de l'objet ! Un pack de bières sur le pare-brise : rien du tout. Mais un ballon de basket sur une vitre latérale : elle vole en éclats. Donc mythe onze : faux pour les bières, mythe douze : vrai pour le ballon de basket.
