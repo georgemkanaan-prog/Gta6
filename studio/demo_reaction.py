@@ -20,6 +20,7 @@ FPS = 25
 W, H = 1920, 1080
 TV = (820, 150, 960, 540)
 TV_GRAND = (36, 36, 1472, 828)                  # ~59 % de l'image
+TV_GRAND_G = (412, 36, 1472, 828)               # variante « grand_gauche » : présentatrice à gauche, écran à droite
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 ECH, DX, DY = 0.612, 173, 0                     # visage du portrait -> plan taille
 OVALE = (365, 120, 535, 340)
@@ -80,8 +81,8 @@ def main():
     ap.add_argument("--nom", help="étiquette de la présentatrice sous l'écran (ex. « VICKY · reporter terrain »)")
     a = ap.parse_args()
     global TV
-    if a.disposition == "grand":
-        TV = TV_GRAND
+    if a.disposition.startswith("grand"):
+        TV = TV_GRAND if a.disposition == "grand" else TV_GRAND_G
 
     # visage animé lu image par image (le charger en entier coûte plusieurs Go)
     vw, vh = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -183,17 +184,19 @@ def main():
             break
     hS = 820; wS = int(896 * hS / a.bas)                       # Sunny dans le studio (coupée sous le short)
     X_SUNNY = 140
-    if a.disposition == "grand":                               # mascotte en bas à droite, devant le bord de l'écran
-        hS = 640; wS = int(896 * hS / a.bas); X_SUNNY = W - wS
-        cote = decor.crop((0, 0, W - 1508, H)).transpose(Image.FLIP_LEFT_RIGHT)   # cache l'ancien écran du décor
-        decor.paste(cote, (1508, 0))
+    gauche = a.disposition == "grand_gauche"
+    if a.disposition.startswith("grand"):                      # mascotte en bas à droite (ou à gauche), devant le bord de l'écran
+        hS = 640; wS = int(896 * hS / a.bas); X_SUNNY = 0 if gauche else W - wS
+        if not gauche:
+            cote = decor.crop((0, 0, W - 1508, H)).transpose(Image.FLIP_LEFT_RIGHT)   # cache l'ancien écran du décor
+            decor.paste(cote, (1508, 0))
         dn = ImageDraw.Draw(decor)
-        dn.rectangle((0, TV[1] + TV[3] + 6, 1508, H - 110), fill=(30, 10, 54))         # sous l'écran : bande sobre
+        dn.rectangle((412 if gauche else 0, TV[1] + TV[3] + 6, W if gauche else 1508, H - 110), fill=(30, 10, 54))   # sous l'écran : bande sobre
         dn.text((TV[0] + 8, TV[1] + TV[3] + 22), "LEONIDA LIVE  ·  GTA 6 en français", font=ImageFont.truetype(FONT, 40),
                 fill=(255, 62, 154))
         if a.nom:                                              # qui parle (duo Sunny / Vicky)
             fn = ImageFont.truetype(FONT, 34); tw_ = dn.textlength(a.nom, font=fn)
-            x1 = 1390; y0 = TV[1] + TV[3] + 18                  # à gauche de la présentatrice
+            x1 = (TV[0] + TV[2] - 4) if gauche else 1390; y0 = TV[1] + TV[3] + 18   # jamais derrière la présentatrice
             dn.rounded_rectangle((x1 - tw_ - 36, y0, x1, y0 + 52), 12, fill=(255, 62, 154))
             dn.text((x1 - tw_ - 18, y0 + 7), a.nom, font=fn, fill=(255, 255, 255))
         for k, c in enumerate([(255, 62, 154), (180, 40, 120), (90, 20, 70)]):
@@ -242,10 +245,10 @@ def main():
             u = t - a.surprise
             sursaut = -int(28 * math.exp(-6 * u) * abs(math.sin(14 * u)))
         # bas de l'image (short) posé sur le bandeau titre ; la respiration étire vers le haut
-        if a.disposition == "grand":
+        if a.disposition.startswith("grand"):
             cadre.paste(tv, TV[:2])
         cadre.paste(s_img, (int(X_SUNNY + dx), H - 110 - s_img.height + sursaut), s_m)
-        if a.disposition != "grand":
+        if not a.disposition.startswith("grand"):
             cadre.paste(tv, TV[:2])
         # crédit discret : petit, semi-transparent, 3 premières secondes de l'extrait seulement
         debut_clip = plan[0][0] if plan else a.clip_debut

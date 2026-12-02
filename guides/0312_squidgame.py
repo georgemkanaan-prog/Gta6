@@ -1,0 +1,90 @@
+"""Guide court (~5 min) : GTA 6 — l'easter egg « Squid Game » d'Hyde Island (Manhunt / Saw) : comment le lancer, survivre
+au Chasseur et repartir avec l'argent et le sniper légendaire. Présenté par VICKY (Sunny en contrepoint).
+
+Sources croisées : diez.gg (container, homme à la télé, pistolet à 2 balles, ~30 000 $, 10-20 min), mislead (Lucia seule,
+collier explosif, côte ouest, 20 000 $ + sniper lourd légendaire, fusil à pompe), guides écrits (bateau depuis les quais
+de la Moreau River, chien César à abattre d'abord, hangar à bateaux à l'ouest, Island Poacher FF-50 + couteau du Chasseur,
+récompense de 10 000 à 30 000 $ selon les guides, autre déclencheur possible : une femme qui demande de l'aide à Vice City).
+"""
+
+T = "extraits/tiktok/0312/"
+
+GUIDE = {
+    "titre": "GTA 6 : l'easter egg SQUID GAME qui rapporte 20 000 $ (comment survivre au Chasseur)",
+    "dossier": "videos/guides/0312_squidgame",
+    "miniature": ("SURVIS|= 20 000 $", "alerte"),
+    "miniature_image": ("hyde", 8.0),
+    "miniature_y": 650,
+    "clips": {
+        "squid": (T + "diez.gg_7714803238821842198.mp4", 0, 1920, None, "diez.gg"),
+        "hyde": (T + "mislead_7710345621995031822.mp4", 0, 1920, None, "mislead"),
+    },
+    "sources_noms": ["vidéos TikTok de diez.gg et mislead", "guides écrits sur l'easter egg d'Hyde Island (Manhunt / Saw)"],
+    "hashtags": "#GTA6 #GTA6EasterEgg",
+    "commentaire": "Tu as survécu au Chasseur du premier coup ? Combien tu as touché à la fin : 20 000 ou 30 000 $ ? 👇",
+    "tags": "GTA 6, GTA 6 Squid Game, GTA 6 easter egg, GTA 6 Hyde Island, GTA 6 Manhunt, GTA 6 Saw, GTA 6 chasseur, "
+            "GTA 6 sniper légendaire, GTA 6 argent, GTA 6 secret, GTA 6 français, Leonida Live, Vicky, Sunny",
+    "description": """Tu t'es réveillé dans un container, un collier explosif autour du cou, et tu ne sais pas comment t'en sortir ? Voici comment lancer l'easter egg « Squid Game » d'Hyde Island, survivre au Chasseur et récupérer l'argent (entre 20 000 et 30 000 $ selon les joueurs) et le sniper légendaire.
+
+Les montants varient d'une vidéo à l'autre : on te le dit. Rien n'est confirmé par Rockstar, et une mise à jour peut tout changer.""",
+    "segments": [
+        {"id": "q01", "chapitre": "Intro", "pause": 0.6, "voix": "vicky",
+         "extraits": [("hyde", 0.1, 6.4), ("squid", 5.0, 9.0)],
+         "texte": "Endormie avec une fléchette, réveillée dans un container, un collier explosif autour du cou. Et dehors, quelqu'un qui te chasse. Bienvenue dans le Squid Game de GTA 6. Et à la fin, il y a vingt mille dollars.",
+         "cartes": [(None, "Easter egg", "SURVIS|= 20 000 $", "Le Squid Game de GTA 6", "alerte", "rouge")]},
+        {"id": "q02", "chapitre": "Intro", "pause": 1.0, "voix": "vicky",
+         "extraits": [("squid", 9.0, 14.4), ("hyde", 7.4, 9.4)],
+         "texte": "Ici Vicky, en direct de la rue. Enfin, ce soir, en direct d'une île où personne ne devrait mettre les pieds. Les images viennent de deux joueurs, diez.gg et mislead, crédités en bas de la description. Je t'explique comment lancer l'easter egg, comment survivre, et ce que tu gagnes.",
+         "cartes": [(None, "Vicky", "LANCER|SURVIVRE", "Et repartir riche", "oeil", "rose")]},
+        {"id": "q03", "chapitre": "Comment le lancer", "pause": 1.5, "voix": "vicky",
+         "extraits": [("hyde", 40.3, 45.1), ("hyde", 45.1, 50.5)],
+         "texte": "Direction Hyde Island, tout en haut de la carte. Le plus simple : prends un bateau depuis les quais de la Moreau River. Viens seul : un seul personnage, pas Jason et Lucia ensemble. Une joueuse l'a fait avec Lucia, et un guide dit qu'il faut au moins le chapitre deux.",
+         "cartes": [(None, "Où", "HYDE|ISLAND", "Tout au nord, en bateau", "carte", "cyan")]},
+        {"id": "q04", "chapitre": "Comment le lancer", "pause": 1.5, "voix": "vicky",
+         "extraits": [("hyde", 51.2, 56.9), ("squid", 0.0, 5.0)],
+         "texte": "Une fois sur l'île, marche le long de la côte ouest. Et attends. Une fléchette, et tu te réveilles enfermé. Autre façon de tomber dans le piège, d'après certains guides : aider une inconnue en détresse à Vice City. Méfie-toi des gens trop gentils. Si ce guide te sert, abonne-toi : ça nous motive à continuer.",
+         "cartes": [(None, "Le piège", "CÔTE|OUEST", "Une fléchette, et c'est parti", "oeil", "jaune"),
+                    ("abonne", "Leonida Live", "ABONNE-TOI|ÇA NOUS AIDE", "Une vidéo par jour", "ok", "rose")]},
+        {"id": "q05", "chapitre": "Les règles du jeu", "pause": 1.5, "voix": "vicky",
+         "extraits": [("squid", 9.0, 14.4), ("squid", 14.4, 19.3)],
+         "texte": "Un homme apparaît sur une télé et t'explique les règles. Tes armes et ton argent ont disparu. Et tu portes un collier : si tu essaies de quitter l'île, il explose. La seule sortie, c'est d'éliminer le Chasseur, un sniper en armure, qui patrouille avec son chien.",
+         "cartes": [(None, "Les règles", "COLLIER|EXPLOSIF", "Quitte l'île = boum", "alerte", "rouge")]},
+        {"id": "q06", "chapitre": "Les règles du jeu", "pause": 1.5,
+         "extraits": [("squid", 19.3, 22.6), ("squid", 22.6, 27.4)],
+         "texte": "Sunny ici, juste pour un piège que tout le monde fait. Sur la table de devant, il y a un pistolet. Ne fonce pas sur le Chasseur avec : il n'y a que deux balles dedans, et son armure les encaisse. C'est la mort assurée. Vicky, à toi.",
+         "cartes": [(None, "Piège", "2 BALLES|SEULEMENT", "Ne fonce pas !", "alerte", "rouge")]},
+        {"id": "q07", "chapitre": "Comment survivre", "pause": 1.5, "voix": "vicky",
+         "extraits": [("squid", 27.4, 31.8), ("hyde", 57.1, 62.1)],
+         "texte": "Merci. La vraie stratégie : d'abord, fuir. Il y a des avant-postes éclairés sur l'île, avec des armes, des munitions et du matériel. Fais-en le tour, en silence, avant de penser à te battre. Et utilise bien tes munitions, il n'y en a pas pour tout le monde.",
+         "cartes": [(None, "Étape 1", "FUIS|ET FOUILLE", "Les avant-postes éclairés", "manette", "cyan")]},
+        {"id": "q08", "chapitre": "Comment survivre", "pause": 1.5, "voix": "vicky",
+         "extraits": [("hyde", 63.2, 68.3), ("squid", 31.8, 36.2)],
+         "texte": "Étape deux : le chien, César. Il a une petite lumière rouge sur son collier, c'est comme ça que tu le repères dans le noir. Élimine-le en premier, sinon il te retrouve partout.",
+         "cartes": [(None, "Étape 2", "LE CHIEN|D'ABORD", "Lumière rouge au collier", "oeil", "jaune")]},
+        {"id": "q09", "chapitre": "Comment survivre", "pause": 1.5, "voix": "vicky",
+         "extraits": [("hyde", 70.5, 76.0), ("hyde", 76.0, 83.0)],
+         "texte": "Étape trois : le Chasseur. Prends un fusil à pompe dans un avant-poste, vise les jambes pour le faire tomber, et finis-le pendant qu'il est au sol. Compte entre dix et vingt minutes si tu joues prudemment. Et si tu meurs, tu peux revenir sur l'île et retenter.",
+         "cartes": [(None, "Étape 3", "VISE LES|JAMBES", "Fusil à pompe", "manette", "vert")]},
+        {"id": "q10", "chapitre": "La récompense", "pause": 1.5, "voix": "vicky",
+         "extraits": [("squid", 36.2, 44.0), ("hyde", 21.1, 25.9)],
+         "texte": "Une fois le Chasseur à terre, ramasse son couteau et son fusil, l'Island Poacher, un sniper légendaire. Puis va au hangar à bateaux, à l'ouest de l'île : tu y retrouves tes affaires, ton argent, et un bateau pour rentrer.",
+         "cartes": [(None, "Récompense", "SNIPER|LÉGENDAIRE", "+ le couteau du Chasseur", "ok", "jaune")]},
+        {"id": "q11", "chapitre": "La récompense", "pause": 1.5, "voix": "vicky",
+         "extraits": [("squid", 44.0, 52.6), ("squid", 52.6, 57.1)],
+         "texte": "Et l'argent ? Là, les joueurs ne sont pas d'accord. Mislead parle de vingt mille dollars, diez.gg d'environ trente mille, et certains guides de dix mille. Ce qui est sûr : tu gagnes une belle somme, et un trophée sur PlayStation. À Leonida, rien ne me surprend. Enfin, presque.",
+         "cartes": [(None, "L'argent", "10 000 $|À 30 000 $", "Selon les joueurs", "dollar", "vert")]},
+        {"id": "q12", "chapitre": "La récompense", "pause": 4.0, "voix": "vicky",
+         "extraits": [("hyde", 80.0, 83.0), ("squid", 0.0, 4.9)],
+         "texte": "Et toi, tu as survécu au Chasseur du premier coup ? Et combien tu as touché à la fin ? Dis-le en commentaire, on fera le vrai chiffre ensemble. Si cette vidéo t'a plu, abonne-toi : ça nous encourage à continuer, avec des vidéos GTA 6 tous les jours, en français. Ici Vicky. À demain sur Leonida Live.",
+         "cartes": [(None, "Question du jour", "TU AS|SURVÉCU ?", "Combien tu as gagné ?", "alerte", "rose"),
+                    ("abonne", "Leonida Live", "ABONNE-TOI|ÇA NOUS AIDE", "Une vidéo par jour", "ok", "rose")]},
+    ],
+    "shorts": [
+        {"nom": "short_squid", "titre": "LE SQUID GAME|DE GTA 6", "segments": ["q01", "q03", "q04"],
+         "titre_yt": "GTA 6 : le SQUID GAME secret d'Hyde Island (20 000 $) 🦑 #shorts",
+         "description": "Une fléchette, un container, un collier explosif… Comment lancer l'easter egg d'Hyde Island. Comment survivre : dans la vidéo complète."},
+        {"nom": "short_chasseur", "titre": "COMMENT BATTRE|LE CHASSEUR", "segments": ["q06", "q08", "q09"],
+         "titre_yt": "GTA 6 : comment BATTRE le Chasseur d'Hyde Island 🎯 #shorts",
+         "description": "Pistolet à 2 balles, chien César, fusil à pompe dans les jambes : la méthode pour survivre au Squid Game de GTA 6."},
+    ],
+}

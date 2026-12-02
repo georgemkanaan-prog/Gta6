@@ -88,6 +88,8 @@ def verifier_abonnement(G):
 
 def voix(G):
     verifier_abonnement(G)
+    if G.get("clips") and len({(v[4] if len(v) > 4 and v[4] else c) for c, v in G["clips"].items()}) < 2:
+        print("ATTENTION monétisation : images d'une seule chaîne — ajouter au moins une autre source", flush=True)
     D = RACINE / G["dossier"] / "voix"; D.mkdir(parents=True, exist_ok=True)
     for sgt in G["segments"]:
         txt, wav = D / f"{sgt['id']}.txt", D / f"{sgt['id']}.wav"
@@ -131,7 +133,7 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None):
     chemin, y0, y1, flou = G["clips"][nom][:4]
     pseudo = (G["clips"][nom][4] if len(G["clips"][nom]) > 4 else None) or nom   # 5e champ : pseudo (None = nom) ; 6e : haut de la bande 4:3 (y)
     cred = sortie.with_suffix(".png")
-    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", 26)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", 21)
     txt = f"Images : @{pseudo} (TikTok)"
     im = Image.new("RGBA", (int(f.getlength(txt)) + 28, 44), (0, 0, 0, 0))
     ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, 43), 12, fill=(10, 6, 30, 190))
@@ -141,12 +143,12 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None):
     if flou:                                   # sous-titres incrustés du créateur (anglais) : bande floutée
         b0, b1 = flou[0] - y0, flou[1] - y0
         zone += f",split[z][zb];[zb]crop=1080:{b1 - b0}:0:{b0},boxblur=24:3[bb];[z][bb]overlay=0:{b0}"
-    if G.get("disposition", "grand") == "grand" and h > 810:   # grand écran : bande 4:3 centrée, plus large à l'écran
+    if G.get("disposition", "grand").startswith("grand") and h > 810:   # grand écran : bande 4:3 centrée, plus large à l'écran
         c0 = (h - 810) // 2 if len(G["clips"][nom]) < 6 else max(0, min(h - 810, G["clips"][nom][5] - y0))
         zone += f",crop=1080:810:0:{c0}"
     fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,{zone},setsar=1,fps=25,split[a][b];"
           f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
-          f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14")
+          f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14:enable='lt(t,2.5)'")    # crédit discret 2,5 s puis disparaît (crédit complet en description)
     entree_carte = []
     if carte:                                  # la carte se pose sur les images du jeu (jamais d'écran sans jeu)
         fc += "[w];[2:v]scale=600:-2,format=rgba,colorchannelmixer=aa=0.94[c];[w][c]overlay=22:22"
@@ -395,6 +397,20 @@ def hms(t):
     t = int(t); return f"{t // 60}:{t % 60:02d}"
 
 
+def credits_complets(G):
+    """Crédit complet en bas de description : chaque extrait (5-10 s, son coupé) avec le lien de la vidéo d'origine."""
+    if not G.get("clips"):
+        return []
+    L, vus = ["", "🎮 Crédits images du jeu (extraits courts commentés, son d'origine coupé) — merci, allez voir leurs comptes :"], set()
+    for c, v in G["clips"].items():
+        pseudo = v[4] if len(v) > 4 and v[4] else c
+        fichier = Path(v[0]).stem; vid = fichier.rsplit("_", 1)[-1]; auteur = fichier.rsplit("_", 1)[0]
+        lien = f"https://www.tiktok.com/@{auteur}/video/{vid}" if vid.isdigit() else ""
+        if (pseudo, lien) not in vus:
+            vus.add((pseudo, lien)); L.append(f"@{pseudo} {lien}".strip())
+    return L + [""]
+
+
 def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_shorts=("12:00", "16:00", "14:00 (bonus)", "22:00 (bonus)")):
     """Écrit livraison/publication_JJMM.md (JJMM = jour de livraison) ; planning proposé pour `jour_pub` (JJMM)."""
     jj, mm = (jour_pub or date)[:2], (jour_pub or date)[2:]
@@ -408,14 +424,12 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               f"Miniature : `{prefixe}_miniature.png` · durée {hms(info['duree'])}", "", "**Titre**", "```", G["titre"], "```",
               "", "**Description**", "```", G["description"].strip(), "", "⏱️ Chapitres"]
         L += [f"{hms(t)} {c}" for t, c in info["chapitres"]]
-        if G.get("clips"):
-            L += ["", "🎮 Images du jeu : extraits courts et commentés de " + ", ".join(dict.fromkeys(f"@{v[4] if len(v) > 4 and v[4] else c}" for c, v in G["clips"].items()))
-                  + " (TikTok) — merci à eux, allez voir leurs comptes !"]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
               PERSOS(G) + " : avatar et voix générés par IA.",
               "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. " + ("Studio et cartes dessinés ; images du jeu : extraits crédités ci-dessus." if G.get("clips") else "Aucune image du jeu : studio et cartes dessinés."),
-              "👍 Si ce guide t'aide, abonne-toi : ça nous motive à continuer ! Un guide GTA 6 par jour, en français.", G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
+              "👍 Si ce guide t'aide, abonne-toi : ça nous motive à continuer ! Un guide GTA 6 par jour, en français.",
+              *credits_complets(G), G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
               "**Tags**", "```", G["tags"], "```", "",
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):

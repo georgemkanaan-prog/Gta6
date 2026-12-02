@@ -21,6 +21,8 @@ TV = (820, 150, 960, 540)                 # télé dans l'image studio 1920x1080
 SUNNY = (140, 150, 656, 640)              # buste de Sunny (x, y, l, h)
 if os.environ.get("DISPOSITION") == "grand":       # grand écran + mascotte en bas à droite
     TV = (36, 36, 1472, 828); SUNNY = (1408, 330, 512, 500)
+elif os.environ.get("DISPOSITION") == "grand_gauche":   # présentatrice à gauche, écran à droite
+    TV = (412, 36, 1472, 828); SUNNY = (0, 330, 512, 500)
 
 
 def ass_temps(s):
