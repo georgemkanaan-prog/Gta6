@@ -192,7 +192,7 @@ def main():
             decor.paste(cote, (1508, 0))
         dn = ImageDraw.Draw(decor)
         dn.rectangle((412 if gauche else 0, TV[1] + TV[3] + 6, W if gauche else 1508, H - 110), fill=(30, 10, 54))   # sous l'écran : bande sobre
-        dn.text((TV[0] + 8, TV[1] + TV[3] + 22), "LEONIDA LIVE  ·  GTA 6 en français", font=ImageFont.truetype(FONT, 40),
+        dn.text(((wS + 24) if gauche else TV[0] + 8, TV[1] + TV[3] + 22), "LEONIDA LIVE  ·  GTA 6 en français", font=ImageFont.truetype(FONT, 40),
                 fill=(255, 62, 154))
         if a.nom:                                              # qui parle (duo Sunny / Vicky)
             fn = ImageFont.truetype(FONT, 34); tw_ = dn.textlength(a.nom, font=fn)
