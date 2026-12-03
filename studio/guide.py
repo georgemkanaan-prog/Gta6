@@ -158,8 +158,10 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None, credit=True):
               f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
               f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v]")
     else:
+        ecl = G.get("eclairer", {}).get(nom)                    # clip de nuit : on éclaircit (gamma) pour que l'étape se voie
+        cache += f",eq=gamma={1 + ecl:.2f}:brightness=0.04" if ecl else ""
         fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,crop=1080:{h}:0:{y0}{cache},setsar=1,fps=25,split[a][b];"
-              f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.25[fond];"
+              f"[a]scale=1280:-2,crop=1280:720,boxblur=22:2,eq=brightness=-0.10:saturation=1.1[fond];"
               f"[b]scale=-2:720[av];[fond][av]overlay=(W-w)/2:0[v]")
     fc += (f";[v][1:v]overlay=18:H-h-14{vis}" if credit else ";[v]null")
     entree_carte = []
