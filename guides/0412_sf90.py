@@ -16,6 +16,7 @@ T = "extraits/tiktok/0412/"
 
 GUIDE = {
     "titre": "GTA 6 : une FERRARI gratuite… posée sur une DÉPANNEUSE ?!",
+    "revue": "✅ image = texte sur 10/10 segments (dépanneuse, carte sous Kelly County, container, bulldozer, Emerus, Senna) ; clips verticaux entiers nets ; sous-titres source coupés ; crédit 2,5 s par segment ; hook : Ferrari à l'écran dès 0 s ; Vicky présente. Réserves : Emerus filmée de nuit (sombre), segment s08 (port) image moyenne.",
     "dossier": "videos/guides/0412_sf90",
     "disposition": "grand",
     "miniature": ("FERRARI|GRATUITE ?!", "voiture"),

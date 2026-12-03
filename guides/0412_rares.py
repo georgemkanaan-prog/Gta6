@@ -12,6 +12,7 @@ T = "extraits/tiktok/0412/"
 
 GUIDE = {
     "titre": "GTA 6 : les 3 objets les plus RARES… tu les as ratés ?!",
+    "revue": "✅ image = texte sur 11/11 segments (coffre ouvert, carte Starfish/Ambrosia/Draper Bay, toit + montre Patek, bijouterie) ; webcam du créateur retirée ; crédit 2,5 s ; hook : coffre ouvert dès 0 s ; Vicky présente. Réserve : les containers d'armes sont filmés de nuit, éclaircis mais peu lisibles.",
     "dossier": "videos/guides/0412_rares",
     "disposition": "grand_gauche",
     "miniature": ("99 %|L'ONT RATÉ", "oeil"),
