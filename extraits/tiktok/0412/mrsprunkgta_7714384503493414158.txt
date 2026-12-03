@@ -1,0 +1,44 @@
+langue=en
+[  0.0-  2.9] Seven things that make no sense in GTA 6.
+[  2.9-  5.1] The cops will shoot you just for talking to them.
+[  5.1-  7.2] If you walk into the police station unarmed
+[  7.2-  8.7] and keep talking to an officer,
+[  8.7- 10.2] a bunch of them end up shooting you.
+[ 10.2- 12.5] If you knock an NPC's phone out of their hand,
+[ 12.5- 14.5] the screen cracks and they just walk off
+[ 14.5- 16.3] without picking it up like they don't even care.
+[ 16.3- 19.3] If you take a taxi just 200 meters and skip the ride,
+[ 19.3- 21.0] it charges you 100 bucks
+[ 21.0- 22.7] and you show up almost 50 minutes later.
+[ 22.7- 24.5] If you stash a shotgun and a rifle
+[ 24.5- 26.1] in the trunk of the car in your garage
+[ 26.1- 27.0] and go for a drive,
+[ 27.0- 28.1] sometimes when you get back,
+[ 28.1- 29.2] they're just gone for some reason.
+[ 29.2- 30.9] If you scratch cars with your scooter
+[ 30.9- 32.2] and then climb on top of one,
+[ 32.2- 33.7] absolutely nothing happens.
+[ 33.7- 34.5] Nobody cares.
+[ 34.5- 36.3] If you find an empty parked cop car
+[ 36.3- 37.4] and force open the trunk,
+[ 37.4- 40.2] you can grab a shotgun and a vest without a single star.
+[ 40.2- 42.4] And if you pick up a body off the ground to help,
+[ 42.4- 43.9] the nurse will kick you to death.
+[ 43.9- 46.0] Normal people just call to hang out.
+[ 46.0- 48.1] Trevor is a completely different story.
+[ 48.1- 49.9] When Michael and Franklin call each other,
+[ 49.9- 50.8] it's pretty normal.
+[ 50.8- 51.7] They keep it simple
+[ 51.7- 54.0] and just ask if the other wants to hang out.
+[ 54.0- 55.4] Franklin, hey kid,
+[ 55.4- 57.0] it's all you wanna keep an old man coming.
+[ 57.0- 58.2] You know something,
+[ 58.2- 60.3] but man, next time I'll make a surprise call
+[ 60.3- 61.2] to something.
+[ 61.2- 62.1] But Trevor is different.
+[ 62.1- 63.5] Especially when he calls Michael,
+[ 63.5- 65.5] there's always some history behind it.
+[ 65.5- 67.6] His invitations sound more like threats
+[ 67.6- 69.4] or reminders of the past.
+[ 69.4- 71.7] This is a voice from your past.
+[ 71.7- 74.3] How about we roll back the year?

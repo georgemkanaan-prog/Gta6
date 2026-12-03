@@ -269,7 +269,7 @@ def montage(G):
             bandeau = G["titre"]
         else:
             bandeau = f"Chapitre {contenu.index(s['chapitre']) + 1}/{len(contenu)} · {s['chapitre']}"
-        if not s.get("extraits") and G.get("clips"):
+        if not s.get("extraits") and G.get("clips") and not s.get("sans_jeu"):   # sans_jeu : nos cartes seules (pas d'image générique)
             s["extraits"] = extraits_auto(G, i)
         if s.get("extraits") and not (m2.OUT / f"{sid}.mp4").exists():
             D = d + s.get("pause", 1.2) + 0.6
