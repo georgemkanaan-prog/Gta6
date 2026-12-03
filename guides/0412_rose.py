@@ -78,6 +78,6 @@ Les infos viennent de joueurs et peuvent changer avec une mise à jour. Rien n'e
     "shorts": [
         {"nom": "short_rose", "titre": "FERRARI ROSE|MANQUABLE", "segments": ["p01", "p02", "p06"],
          "titre_yt": "GTA 6 : la FERRARI ROSE que tu peux perdre pour toujours 😱 #shorts",
-         "description": "Post 1010 sur Snapmatic, 5 fresques, code 1010. Avant le chapitre 4 ! (TEST WESH)"},
+         "description": "Post 1010 sur Snapmatic, 5 fresques, code 1010. Avant le chapitre 4 !"},
     ],
 }

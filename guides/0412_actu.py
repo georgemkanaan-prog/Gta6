@@ -13,6 +13,7 @@ T = "extraits/tiktok/0412/"
 
 GUIDE = {
     "titre": "GTA 6 : l'actu du 04.12 (l'armée t'OUVRE la base, voitures dupliquées, Take-Two frappe fort)",
+    "revue": "✅ image = texte sur 13/13 segments (soldats qui ouvrent au tank, carte du bunker et de l'entrée nord, garage + téléphone de la duplication, carte du crabe, commissariat, taxi) ; infos sans image (patchs, Take-Two, mode en ligne) faites de nos cartes ; sous-titres anglais du clip humour masqués (petits restes de lettres sous le bandeau), segment de l'infirmière en carte seule ; crédit 2,5 s ; hook : tank devant la base dès 0 s ; Vicky présente.",
     "dossier": "videos/guides/0412_actu",
     "disposition": "grand",
     "miniature": ("L'ARMÉE|T'OUVRE ?!", "alerte"),
@@ -22,8 +23,9 @@ GUIDE = {
         "tank": (T + "mislead_7714977571888205070.mp4", 0, 1480, None, "mislead"),
         "dupli": (T + "weissstudiode_7714302643119639841.mp4", 0, 920, None, "weissstudiode"),
         "animaux": (T + "mislead_7714574340246801677.mp4", 0, 1480, None, "mislead"),
-        "absurde": (T + "mrsprunkgta_7714384503493414158.mp4", 0, 1650, None, "mrsprunkgta"),
+        "absurde": (T + "mrsprunkgta_7714384503493414158.mp4", 400, 1920, None, "mrsprunkgta"),
     },
+    "masques": {"absurde": [(660, 980)]},   # sous-titres anglais + « leave a like » de la source
     "sources_noms": ["articles sur les patchs de GTA 6 et le retrait des portages PC non officiels",
                      "vidéos TikTok de mislead, weissstudiode et mrsprunkgta"],
     "hashtags": "#GTA6 #GTA6Actu",
@@ -79,7 +81,7 @@ Ce qui vient d'un seul joueur est signalé. Rien n'est confirmé par Rockstar, e
          "texte": "Mon préféré : un taxi pour deux cents mètres, tu passes le trajet, et on te facture cent dollars. Et tu arrives presque cinquante minutes plus tard. Même à Vice City, c'est cher payé.",
          "cartes": [(None, "Absurde n°2", "200 M|= 100 $", "Le taxi", "dollar", "rose")]},
         {"id": "a12", "chapitre": "Ce qui n'a aucun sens", "pause": 1.0,
-         "extraits": [("absurde", 40.2, 43.9), ("absurde", 10.2, 14.5)],
+         "sans_jeu": True,
          "texte": "Et le pire : tu ramasses un blessé pour l'aider, et l'infirmière te tabasse. La gentillesse, à Leonida, ça se paie.",
          "cartes": [(None, "Absurde n°3", "L'INFIRMIÈRE|TE TABASSE", "Aide un blessé, pour voir", "alerte", "rose")]},
         {"id": "a13", "chapitre": "Ce qui n'a aucun sens", "pause": 3.5,
