@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Auto-revue avant livraison (brief qualité du 03/12) : une planche par segment, images toutes les 2,5 s, avec le texte dit.
+
+    python studio/revue.py guides/0412_x.py            # -> $S/revue/0412_x/<segment>.jpg (+ shorts)
+    python studio/revue.py guides/0412_x.py --pas 2
+
+À regarder planche par planche : l'image montre-t-elle EXACTEMENT ce que dit la présentatrice (lieu, objet, étape) ?
+Clip net (pas de zoom flou, pas un dos/une nuque) ? Aucun sous-titre de la source ? Crédit seulement 2-3 s ?
+Hook livré avant 20 s ? Vicky présente si prévue ?
+"""
+import argparse
+import importlib.util
+import subprocess
+import textwrap
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+RACINE = Path(__file__).resolve().parent.parent
+S = Path("/tmp/claude-0/-home-user-Gta6/1d6fe0b7-ff66-55d7-be7b-3af9893b033d/scratchpad")
+FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+
+
+def duree(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                                capture_output=True, text=True).stdout.strip() or 0)
+
+
+def planche(video, titre, texte, sortie, pas=2.5, largeur=480):
+    d = duree(video); n = max(1, int(d / pas))
+    imgs = []
+    for k in range(n):
+        t = min(d - 0.1, k * pas + 0.3)
+        tmp = sortie.with_name(f"_{k}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", f"scale={largeur}:-2", str(tmp)], check=True)
+        im = Image.open(tmp).convert("RGB"); tmp.unlink()
+        ImageDraw.Draw(im).text((6, 4), f"{t:.1f}s", font=ImageFont.truetype(FONT, 22), fill=(255, 255, 0),
+                                stroke_width=3, stroke_fill=(0, 0, 0))
+        imgs.append(im)
+    cols = 4 if imgs[0].width > imgs[0].height else 6
+    w, h = imgs[0].size; rows = (len(imgs) + cols - 1) // cols
+    lignes = textwrap.wrap(f"{titre} — {texte}", 150)
+    entete = 34 + 26 * len(lignes)
+    out = Image.new("RGB", (cols * w, entete + rows * h), (20, 10, 40))
+    dr = ImageDraw.Draw(out)
+    for i, l in enumerate(lignes):
+        dr.text((10, 8 + 26 * i), l, font=ImageFont.truetype(FONT, 20), fill=(255, 255, 255))
+    for i, im in enumerate(imgs):
+        out.paste(im, ((i % cols) * w, entete + (i // cols) * h))
+    out.save(sortie, quality=80)
+    return sortie
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("guide")
+    ap.add_argument("--pas", type=float, default=2.5)
+    a = ap.parse_args()
+    spec = importlib.util.spec_from_file_location("g", a.guide); m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m); G = m.GUIDE
+    V = RACINE / G["dossier"]; nom = Path(a.guide).stem
+    dossier = S / "revue" / nom; dossier.mkdir(parents=True, exist_ok=True)
+    t0 = 0.0
+    for s in G["segments"]:
+        p = V / "parties" / f"{s['id']}.mp4"
+        if not p.exists():
+            print("manque", p); continue
+        qui = s.get("voix", "sunny").upper()
+        print(planche(p, f"{s['id']} [{qui}] à {t0:.0f}s", s["texte"], dossier / f"{s['id']}.jpg", a.pas))
+        t0 += duree(p)
+    for sh in G.get("shorts", []):
+        f = RACINE / "livraison" / f"{nom}_{sh['nom']}.mp4"
+        if f.exists():
+            print(planche(f, f"SHORT {sh['nom']}", sh.get("titre_yt", ""), dossier / f"short_{sh['nom']}.jpg", 3.0, 240))
+
+
+if __name__ == "__main__":
+    main()

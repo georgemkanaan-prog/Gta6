@@ -127,8 +127,14 @@ def chapitres(G):
 CARTE_D = 3.0     # durée d'affichage d'une carte avant de passer aux vraies images
 
 
-def morceau_extrait(G, nom, a, b, sortie, carte=None):
-    """Extrait d'un clip vertical TikTok -> 1280x720 : bande 16:9 sous les sous-titres incrustés, zoom ~6 %, crédit."""
+def morceau_extrait(G, nom, a, b, sortie, carte=None, credit=True):
+    """Extrait d'un clip vertical TikTok -> 1280x720.
+
+    Par défaut (brief qualité 03/12) : le clip vertical ENTIER (ou la zone y0-y1) posé au centre sur un fond flouté,
+    jamais agrandi au-delà de sa netteté ; sous-titres incrustés de la source masqués par des bandeaux
+    (G["masques"][nom] = [(ya, yb), ...] en coordonnées 1080x1920) ; crédit 2,5 s seulement si credit=True.
+    Ancien cadrage (bande 4:3 zoomée) : G["cadrage"] = "bande".
+    """
     from PIL import Image, ImageDraw, ImageFont
     chemin, y0, y1, flou = G["clips"][nom][:4]
     pseudo = (G["clips"][nom][4] if len(G["clips"][nom]) > 4 else None) or nom   # 5e champ : pseudo (None = nom) ; 6e : haut de la bande 4:3 (y)
@@ -139,19 +145,26 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None):
     ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, 43), 12, fill=(10, 6, 30, 190))
     ImageDraw.Draw(im).text((14, 22), txt, font=f, fill=(255, 255, 255), anchor="lm"); im.save(cred)
     h = y1 - y0
-    zone = f"crop=1080:{h}:0:{y0}"
-    if flou:                                   # sous-titres incrustés du créateur (anglais) : bande floutée
-        b0, b1 = flou[0] - y0, flou[1] - y0
-        zone += f",split[z][zb];[zb]crop=1080:{b1 - b0}:0:{b0},boxblur=24:3[bb];[z][bb]overlay=0:{b0}"
-    if G.get("disposition", "grand").startswith("grand") and h > 810:   # grand écran : bande 4:3 centrée, plus large à l'écran
-        c0 = (h - 810) // 2 if len(G["clips"][nom]) < 6 else max(0, min(h - 810, G["clips"][nom][5] - y0))
-        zone += f",crop=1080:810:0:{c0}"
-    fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,{zone},setsar=1,fps=25,split[a][b];"
-          f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
-          f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v];[v][1:v]overlay=18:H-h-14:enable='lt(t,2.5)'")    # crédit discret 2,5 s puis disparaît (crédit complet en description)
+    masques = list(G.get("masques", {}).get(nom, [])) + ([tuple(flou)] if flou else [])
+    cache = "".join(f",drawbox=x=0:y={max(0, ya - y0)}:w=iw:h={min(yb, y1) - max(ya, y0)}:color=0x1E0A36@1:t=fill"
+                    for ya, yb in masques if min(yb, y1) > max(ya, y0))           # bandeau opaque sur les sous-titres source
+    vis = "" if not credit else ":enable='lt(t,2.5)'"
+    if G.get("cadrage") == "bande":
+        zone = f"crop=1080:{h}:0:{y0}" + cache
+        if G.get("disposition", "grand").startswith("grand") and h > 810:
+            c0 = (h - 810) // 2 if len(G["clips"][nom]) < 6 else max(0, min(h - 810, G["clips"][nom][5] - y0))
+            zone += f",crop=1080:810:0:{c0}"
+        fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,{zone},setsar=1,fps=25,split[a][b];"
+              f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[fond];"
+              f"[b]scale=-2:756,crop=iw:720[av];[fond][av]overlay=(W-w)/2:0[v]")
+    else:
+        fc = (f"[0:v]scale=1080:-2,pad=1080:1920:0:(oh-ih)/2,crop=1080:{h}:0:{y0}{cache},setsar=1,fps=25,split[a][b];"
+              f"[a]scale=1280:-2,crop=1280:720,boxblur=30:4,eq=brightness=-0.25[fond];"
+              f"[b]scale=-2:720[av];[fond][av]overlay=(W-w)/2:0[v]")
+    fc += (f";[v][1:v]overlay=18:H-h-14{vis}" if credit else ";[v]null")
     entree_carte = []
     if carte:                                  # la carte se pose sur les images du jeu (jamais d'écran sans jeu)
-        fc += "[w];[2:v]scale=600:-2,format=rgba,colorchannelmixer=aa=0.94[c];[w][c]overlay=22:22"
+        fc += ("[w];[2:v]scale=600:-2,format=rgba,colorchannelmixer=aa=0.94[c];[w][c]overlay=22:22" if G.get("cadrage") == "bande" else "[w];[2:v]scale=420:-2,format=rgba,colorchannelmixer=aa=0.96[c];[w][c]overlay=10:(H-h)/2")
         entree_carte = ["-i", carte]
     m2.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", RACINE / chemin, "-i", cred,
             *entree_carte, "-filter_complex", fc, "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", sortie])
@@ -218,7 +231,7 @@ def ecran(G, cartes, extraits, D, sortie, carte_d=None):
             if D - fin < 1.2: fin = D
             nom, a, b = extraits[e % len(extraits)]; e += 1
             a = max(0.0, min(a, b - (fin - t))) if fin - t > b - a else a
-            pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"c{len(pieces)}.mp4", carte=cartes[k][1]))
+            pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"c{len(pieces)}.mp4", carte=cartes[k][1], credit=not pieces))
             t = fin; k += 1; continue
         nom, a, b = extraits[e % len(extraits)]; e += 1
         fin = min(D, t + (b - a))
@@ -226,7 +239,7 @@ def ecran(G, cartes, extraits, D, sortie, carte_d=None):
         if D - fin < 1.2: fin = D
         if fin - t > b - a:                       # dernier morceau plus long que l'extrait : on prolonge l'extrait
             a = max(0.0, b - (fin - t))
-        pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"e{len(pieces)}.mp4")); t = fin
+        pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"e{len(pieces)}.mp4", credit=not pieces)); t = fin
     liste = tmp / "liste.txt"; liste.write_text("".join(f"file '{p}'\n" for p in pieces))
     m2.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", liste, "-c", "copy", sortie])
     return sortie
@@ -374,10 +387,17 @@ def miniature(G, sortie):
         dec.paste(ecran, (547, 100))
     s = Image.open(RACINE / "studio/avatar/sunny_taille.png").convert("RGB")
     m = dr.detourer(s, None); m = m if isinstance(m, Image.Image) else Image.fromarray(np.asarray(m).astype("uint8"))
-    hs = 700; ws = int(896 * hs / 1120)
-    dec.paste(s.crop((0, 0, 896, 1120)).resize((ws, hs)), (-30, 720 - hs + 40), m.convert("L").crop((0, 0, 896, 1120)).resize((ws, hs)))
+    d = ImageDraw.Draw(dec)
+    if G.get("miniature_cercle"):                                  # cercle rouge sur l'objet du sujet
+        cx, cy, r = G["miniature_cercle"]
+        for e in range(0, 12, 2):
+            d.ellipse((cx - r - e, cy - r - e, cx + r + e, cy + r + e), outline=(255, 40, 60), width=3)
+    hs = 860; ws = int(896 * hs / 860)                             # buste de Sunny en gros plan (visage lisible en miniature)
+    dec.paste(s.crop((0, 0, 896, 860)).resize((ws, hs)), (-170, 720 - hs + 140), m.convert("L").crop((0, 0, 896, 860)).resize((ws, hs)))
     d = ImageDraw.Draw(dec)
     gros, ico = G["miniature"]
+    if len([w for w in gros.replace("|", " ").split() if any(c.isalnum() for c in w)]) > 3:
+        print("ATTENTION miniature : plus de 3 mots ->", gros, flush=True)
     lignes = gros.split("|"); y = 90
     for k, l in enumerate(lignes):
         taille = 150 if len(lignes) <= 2 else 118
