@@ -9,6 +9,7 @@ T = "extraits/tiktok/0412/"
 
 GUIDE = {
     "titre": "GTA 6 : les glitchs d'argent, TRICHE ou malin ?! (Sunny contre Vicky)",
+    "revue": "✅ image = texte sur 7/7 segments (sac posé/repris et valeur qui monte, braquage de bijouterie pour « le vrai braquage », vente) ; crédit 2,5 s ; hook : sac à 128 000 $ dès 0 s ; Vicky présente ; mise en page présentatrice à gauche, bandeau corrigé. Réserve : interface du jeu en allemand sur un extrait (weissstudiode).",
     "dossier": "videos/guides/0412_debat",
     "disposition": "grand_gauche",
     "miniature": ("TRICHE|OU MALIN ?!", "dollar"),

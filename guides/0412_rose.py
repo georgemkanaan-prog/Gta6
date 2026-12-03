@@ -11,6 +11,7 @@ T = "extraits/tiktok/0412/"
 
 GUIDE = {
     "titre": "GTA 6 : la Ferrari ROSE gratuite que tu peux perdre pour toujours ?!",
+    "revue": "✅ image = texte sur 10/10 segments (post Snapmatic, cartes des 5 fresques, digicode 1010, maison jaune, digicode 092319, voiture Spider-Man) ; sous-titres source masqués par un bandeau ; crédit 2,5 s ; hook : Ferrari rose à l'écran avant 8 s. Réserves : à « la voilà » (p06) on voit le sol du garage, pas la Ferrari ; p07 image moyenne. Pas de Vicky (vidéo solo du test wesh).",
     "dossier": "videos/guides/0412_rose",
     "disposition": "grand",
     "test": "TEST WESH",
