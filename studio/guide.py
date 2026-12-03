@@ -441,7 +441,9 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
     for k, (G, prefixe) in enumerate(guides):
         V = RACINE / G["dossier"]; info = json.loads((V / "chapitres.json").read_text())
         L += ["---", "", f"## Vidéo {k + 1} : `{prefixe}.mp4` — {jj}/{mm} à {heures[k % len(heures)]}",
-              f"Miniature : `{prefixe}_miniature.png` · durée {hms(info['duree'])}", "", "**Titre**", "```", G["titre"], "```",
+              f"Miniature : `{prefixe}_miniature.png` · durée {hms(info['duree'])}"
+              + (f" · **{G['test']}** (à comparer dans les stats)" if G.get("test") else ""),
+              *([f"Auto-revue : {G['revue']}"] if G.get("revue") else []), "", "**Titre**", "```", G["titre"], "```",
               "", "**Description**", "```", G["description"].strip(), "", "⏱️ Chapitres"]
         L += [f"{hms(t)} {c}" for t, c in info["chapitres"]]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
