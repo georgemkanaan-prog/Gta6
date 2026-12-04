@@ -12,6 +12,7 @@ T = "extraits/tiktok/0612/"
 
 GUIDE = {
     "titre": "GTA 6 : une montre à 2 MILLIONS dans un yacht ÉCHOUÉ ?!",
+    "revue": "✅ image = texte sur 12/12 segments (coffre + code 731997, hélico sur le toit, île de Belpoint, yacht couché, montres de Jason) ; facecam et sous-titres source coupés ; boucle de fin du clip et bouton « follow » retirés (o01, o12 corrigés) ; crédit 2,5 s ; hook : coffre puis montre au poignet avant 10 s ; Vicky présente. Réserve : intérieurs sombres (coffre, bowling).",
     "dossier": "videos/guides/0612_royaloak",
     "disposition": "grand_gauche",
     "miniature": ("2 MILLIONS|?!", "horloge"),
@@ -76,7 +77,7 @@ La valeur varie selon les joueurs (de 1,4 à 2 millions de dollars). Rien n'est 
          "texte": "Et la dernière est perchée en haut d'une pile de containers. Soulève une voiture avec le chariot télescopique, grimpe, et découpe la porte avec l'outil du chapitre trois.",
          "cartes": [(None, "Montre 17/17", "EN HAUT|DES CONTAINERS", "Outil de découpe du chapitre 3", "manette", "jaune")]},
         {"id": "o12", "chapitre": "Bonus : la collection de Jason", "pause": 3.5,
-         "extraits": [("roak", 60.4, 61.9), ("montres", 152.2, 153.9)],
+         "extraits": [("roak", 51.0, 58.0)],
          "texte": "Alors, la montre à deux millions : tu la gardes au poignet comme moi, ou tu la revends comme Vicky le ferait ? Team Sunny ou team Vicky, dis-le en commentaire. Et abonne-toi si ça t'a aidé, ça nous encourage à continuer. Bisous !",
          "cartes": [(None, "À toi de voter", "GARDER OU|REVENDRE ?", "Team Sunny ou team Vicky", "alerte", "rose"),
                     ("abonne", "Leonida Live", "ABONNE-TOI|ÇA NOUS AIDE", "Une vidéo par jour", "ok", "rose")]},

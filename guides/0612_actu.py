@@ -11,6 +11,7 @@ T = "extraits/tiktok/0612/"
 
 GUIDE = {
     "titre": "GTA 6 : la mise à jour qui a TUÉ ton glitch préféré ?! (l'actu du 06.12)",
+    "revue": "✅ image = texte sur 9/9 segments (notes de mise à jour, pluie, braquage de bijouterie ; cartes seules pour la vue FPS, BuckMe, missions, Xbox et la carte imprimée, faute d'images exactes) ; sous-titres source coupés ; crédit 2,5 s ; hook : notes de mise à jour à 0 s. Pas de Vicky (actu solo).",
     "dossier": "videos/guides/0612_actu",
     "disposition": "grand",
     "miniature": ("GLITCH|CORRIGÉ ?!", "alerte"),

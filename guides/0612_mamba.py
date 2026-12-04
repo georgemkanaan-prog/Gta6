@@ -13,6 +13,7 @@ PLAN = "img:studio/assets/plans/mamba_4_epaves.png"
 
 GUIDE = {
     "titre": "GTA 6 : la voiture la plus RARE du jeu… en 4 épaves ?!",
+    "revue": "✅ image = texte sur 13/13 segments (Mamba rouge, notre carte des 4 épaves, pont, garage privé, mud park, porte blanche, Wyman, Banshee engloutie, pick-up) ; sous-titres source masqués par un bandeau ; webcam du créateur retirée (m06 corrigé) ; crédit 2,5 s ; hook : Mamba rouge dès 0 s ; 2 sources. Réserves : épave 3 montrée seulement sur la carte du jeu ; m01 un peu sombre (ombre du garage). Pas de Vicky (vidéo solo du test wesh).",
     "dossier": "videos/guides/0612_mamba",
     "disposition": "grand",
     "test": "TEST WESH",
