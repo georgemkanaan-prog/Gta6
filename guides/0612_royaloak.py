@@ -31,7 +31,7 @@ GUIDE = {
 La valeur varie selon les joueurs (de 1,4 à 2 millions de dollars). Rien n'est confirmé par Rockstar, et une mise à jour peut tout changer.""",
     "segments": [
         {"id": "o01", "chapitre": "Intro", "pause": 0.5, "voix": "vicky",
-         "extraits": [("roak", 48.0, 51.0), ("roak", 60.6, 62.4)],
+         "extraits": [("roak", 48.0, 51.0), ("roak", 60.4, 61.9)],
          "texte": "Cette montre vaudrait deux millions de dollars. Un million quatre, selon d'autres joueurs. Dans tous les cas, c'est la plus chère qu'on ait vue dans GTA 6. Elle dort dans le coffre d'un yacht échoué. Je te montre où.",
          "cartes": [(None, "Pilier montres", "1,4 À 2|MILLIONS $", "Dans un yacht échoué", "horloge", "jaune")]},
         {"id": "o02", "chapitre": "Intro", "pause": 0.8,
@@ -76,7 +76,7 @@ La valeur varie selon les joueurs (de 1,4 à 2 millions de dollars). Rien n'est 
          "texte": "Et la dernière est perchée en haut d'une pile de containers. Soulève une voiture avec le chariot télescopique, grimpe, et découpe la porte avec l'outil du chapitre trois.",
          "cartes": [(None, "Montre 17/17", "EN HAUT|DES CONTAINERS", "Outil de découpe du chapitre 3", "manette", "jaune")]},
         {"id": "o12", "chapitre": "Bonus : la collection de Jason", "pause": 3.5,
-         "extraits": [("montres", 151.5, 153.5), ("roak", 60.6, 62.4)],
+         "extraits": [("roak", 60.4, 61.9), ("montres", 152.2, 153.9)],
          "texte": "Alors, la montre à deux millions : tu la gardes au poignet comme moi, ou tu la revends comme Vicky le ferait ? Team Sunny ou team Vicky, dis-le en commentaire. Et abonne-toi si ça t'a aidé, ça nous encourage à continuer. Bisous !",
          "cartes": [(None, "À toi de voter", "GARDER OU|REVENDRE ?", "Team Sunny ou team Vicky", "alerte", "rose"),
                     ("abonne", "Leonida Live", "ABONNE-TOI|ÇA NOUS AIDE", "Une vidéo par jour", "ok", "rose")]},
