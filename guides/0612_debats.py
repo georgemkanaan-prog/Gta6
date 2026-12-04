@@ -11,6 +11,7 @@ T = "extraits/tiktok/0612/"
 
 GUIDE = {
     "titre": "GTA 6 : Jason ou Lucia, qui a le pouvoir le plus FORT ?! (Sunny contre Vicky)",
+    "revue": "✅ image = texte sur 11/11 segments (mode focus de Lucia : coffres, pistolet, adrénaline ; Jason à travers les murs ; G-Wagon, bunker, mines, Freddie, ouragan ; round 3 en cartes seules, faute d'images) ; facecam et sous-titres source coupés ; crédit 2,5 s ; hook : 3 rounds annoncés avant 5 s ; Vicky présente. Réserve : clip du mode focus sombre (nuit).",
     "dossier": "videos/guides/0612_debats",
     "disposition": "grand_gauche",
     "miniature": ("JASON OU|LUCIA ?!", "oeil"),
