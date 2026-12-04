@@ -1,0 +1,28 @@
+langue=en
+[  0.0-  2.9] What happens if you follow an NPC in GTA 6?
+[  2.9-  7.0] The second I got a little close, he was already warning me to back off or I'd be in trouble.
+[  7.0- 10.4] But obviously, I didn't listen at all, and he got pretty aggressive, shoving me.
+[ 10.4- 13.8] And he just kept walking in a straight line, so this wasn't really going anywhere.
+[ 13.8- 17.2] So I pulled out a knife and stood right in front of him to see how he'd react.
+[ 17.2- 19.7] Now, funny enough, he didn't seem to mind me following him.
+[ 19.7- 21.4] He even started walking a little faster.
+[ 21.4- 24.3] But once I started blocking his way, he definitely started to panic.
+[ 24.3- 28.2] So I tried to rob him at gunpoint, but the second he saw the gun, he started running.
+[ 28.2- 29.5] Like he could actually outrun them.
+[ 29.5- 32.2] Since the guy just wouldn't stop, he took a bullet to the leg.
+[ 32.2- 34.3] And it looks like he didn't take that very well.
+[ 34.3- 37.4] Have you ever noticed these small car details in GTA 5?
+[ 37.4- 41.2] First, Trevor has a habit of revving his engine as soon as he gets into his car.
+[ 41.2- 43.4] Even when the engine is cold, he still does it.
+[ 43.4- 44.7] That's not good for the engine.
+[ 47.1- 48.3] But Trevor doesn't care.
+[ 48.3- 51.1] Next, try driving forward and then switching to reverse.
+[ 51.1- 53.6] You'll hear a small click as your character changes gears.
+[ 55.8- 58.6] Have you noticed that none of the characters actually wear seat belts?
+[ 58.6- 61.0] If you break really hard, they slide forward in their seats.
+[ 61.0- 63.7] But Rockstar originally planned a seat belt animation.
+[ 63.7- 66.1] It would have worked just like the motorcycle helmet animation.
+[ 66.1- 67.3] And there's one more detail.
+[ 67.3- 70.4] When you break hard, Trevor leans further forward than the other characters.
+[ 70.4- 73.4] This could suggest that his car's suspension is worn out,
+[ 73.4- 76.0] probably because he never maintains it properly.

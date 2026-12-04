@@ -1,0 +1,14 @@
+langue=en
+[  0.0-  5.1] seven things that make no sense in GTA 6. The cops will shoot you for taking pictures because if you
+[  5.1-  9.6] stand in front of them and snap a few photos and a selfie they take you out. If you get into a taxi
+[  9.6- 14.4] through one door and get out the other the taxi gets so mad that it won't let you back in. If
+[ 14.4- 19.3] you hide in a bush and take out an NPC with a silencer the guy talking to him just looks for
+[ 19.3- 24.2] a sec and walks off like nothing happened but even so without seeing you you still get two
+[ 24.2- 28.3] stars and they already know what you're wearing even though nobody saw you and so you don't
+[ 28.3- 33.5] get caught you can hide in this dumpster a classic hiding spot. Plus if you jump on some trash bags
+[ 33.5- 37.6] they just disappear but that doesn't happen with some of them and if you climb onto the hood of an
+[ 37.6- 42.2] NPC's car they'll floor it with you on top until you're dead. I think that's a bit much.
+[ 42.2- 47.4] Another example of Rockstar letting you skip almost everything is the architect's plans
+[ 47.4- 51.7] mission. Most players do this as a stealth mission you follow the architect and carefully
+[ 51.7- 55.8] steal the plans without getting caught but you can skip all of that just take him out
+[ 55.8- 60.6] immediately grab the plans and steal his car then escape the cops and the mission is done.

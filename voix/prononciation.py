@@ -232,6 +232,22 @@ PRONONCIATION = {
     r"\bglitch\b": "glitche",
     r"\bglitchs\b": "glitches",
     r"\bKarkinos\b": "Karkinoss",
+    r"\bBanshee\b": "Bannchi",
+    r"\bmud park\b": "meud parc",
+    r"\bRoyal Oak\b": "Roïal Ôk",
+    r"\bBelpoint\b": "Bèl-Poïnte",
+    r"\bAudemars Piguet\b": "Odmar Piguet",
+    r"\bGullet Marsh\b": "Gueulette Marche",
+    r"\bKingfishers?\b": "Kinng-fisheurs",
+    r"\bAirboat\b": "èrbôte",
+    r"\bG-Wagon\b": "Dji-Ouaguène",
+    r"\bFreddie\b": "Frédi",
+    r"\bdons\b": "dons",
+    r"\bDesert Eagle\b": "Dézeurte Iguel",
+    r"\bLummox\b": "Leumoxe",
+    r"\bUltimate\b": "Ultimète",
+    r"\bFPS\b": "F P S",
+    r"\bXbox\b": "Ix-box",
 }
 
 

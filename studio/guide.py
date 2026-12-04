@@ -27,6 +27,7 @@ import unicodedata
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -264,7 +265,10 @@ def montage(G):
         cartes = []
         for k, (ancre, partie, gros, sous, ico, coul) in enumerate(s["cartes"]):
             png = m2.C / f"{sid}_{k}.png"
-            carte(png, partie, gros, sous, ico, coul)
+            if ico and ico.startswith("img:"):   # nos plans annotés (studio/plan_epaves.py)
+                Image.open(RACINE / ico[4:]).convert("RGB").resize((1280, 720)).save(png)
+            else:
+                carte(png, partie, gros, sous, ico, coul)
             t = 0.0 if k == 0 or not ancre else m3.t(sid, ancre, d * k / len(s["cartes"]))
             cartes.append((t, png.name))
         if s["chapitre"] == "Intro":
