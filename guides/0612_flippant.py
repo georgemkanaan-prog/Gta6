@@ -13,6 +13,7 @@ T = "extraits/tiktok/0612/"
 
 GUIDE = {
     "titre": "GTA 6 : les 4 secrets les plus FLIPPANTS… tu oserais ?!",
+    "revue": "✅ image = texte sur 13/13 segments (route de Lummox, créature dans le brouillard, grange, tunnel, code 120113, parking de nuit, hôtel, sniper ; python et téléphone en cartes seules, faute de clip, avec « selon les guides ») ; sous-titres et facecam source masqués ; crédit 2,5 s ; hook : créature de la route dès 0 s ; Vicky présente. Réserves : clip de la grange étroit et un peu flou ; scènes de nuit sombres malgré l'éclaircissement.",
     "dossier": "videos/guides/0612_flippant",
     "disposition": "grand",
     "miniature": ("NE VA PAS|LÀ-BAS ?!", "alerte"),
