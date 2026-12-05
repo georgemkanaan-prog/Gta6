@@ -15,10 +15,11 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : comment voler N'IMPORTE QUELLE voiture de course… et la GARDER ?!",
+    "revue": "✅ image = texte sur 10/10 segments (voiture verrouillée, carte du rassemblement, voiture coincée, coffre, explosion et « tu conduis », Pay'n'Spray, carte et paddock du dragway, BMW et carte du comté de Kelly, Thrax, carte de Starfish Island et garage) ; titre source « STEAL THESE LOCKED CARS » retiré (corrigé) ; facecams coupées ; crédit 2,5 s ; hook : la voiture verrouillée dès 0 s ; Vicky présente ; lèvres OK 10/10 ; 2 appels à l'abonnement (≈ 70 s et fin) ; Short : 1 seul appel en fin, renvoi vers le guide et fin en boucle (règles du 06/12). Désaccord signalé : Thrax ou Vitello la plus rapide. Guide de 2 min 52.",
     "dossier": "videos/guides/0812_course",
     "disposition": "grand",
-    "miniature": ("ELLE EST|À TOI ?!", "voiture"),
-    "miniature_image": ("verrou", 1.0),
+    "miniature": ("VERROUILLÉE|?!", "cadenas"),
+    "miniature_image": ("verrou", 76.0),
     "miniature_y": 650,
     "clips": {
         "verrou": (T + "mislead_7715576975355628814.mp4", 0, 1450, None, "mislead"),
@@ -40,7 +41,7 @@ GUIDE = {
 Méthodes trouvées par des joueurs. Les sites ne sont pas d'accord sur la voiture la plus rapide (Thrax ou Vitello) : on te le dit. Une mise à jour peut tout changer.""",
     "segments": [
         {"id": "c01", "chapitre": "Intro", "pause": 0.5,
-         "extraits": [("verrou", 0.0, 2.8), ("meet", 52.4, 58.6)],
+         "extraits": [("verrou", 75.0, 79.0), ("verrou", 81.0, 84.0), ("meet", 52.4, 58.6)],
          "texte": "Cette voiture de course est verrouillée. Personne ne peut la conduire. Sauf toi, avec cette astuce. Regarde bien, c'est plus simple que tu crois.",
          "cartes": [(None, "Street racing", "N'IMPORTE|QUELLE VOITURE", "Même verrouillée", "voiture", "rouge")]},
         {"id": "c02", "chapitre": "Intro", "pause": 0.8, "voix": "vicky",
@@ -83,9 +84,9 @@ Méthodes trouvées par des joueurs. Les sites ne sont pas d'accord sur la voitu
                     ("abonne", "Leonida Live", "ABONNE-TOI|ÇA NOUS AIDE", "Une vidéo par jour", "ok", "rose")]},
     ],
     "shorts": [
-        {"nom": "short_verrou", "titre": "ELLE EST|À TOI ?!", "segments": ["c01", "c04", "c05", "c06"],
+        {"nom": "short_verrou", "titre": "VERROUILLÉE|?!", "segments": ["c01", "c04", "c05", "c06"],
          "titre_yt": "GTA 6 : la méthode pour voler N'IMPORTE QUELLE voiture de course verrouillée 🏎️🔓 #shorts",
          "description": "Coince-la, sac dans le coffre, « tu conduis », change de perso… et direct au Pay and Spray.",
-         "abonne_voix": "vicky", "abonne": "Abonne-toi. Sinon, Sunny vole ta voiture. Elle sait comment, maintenant."},
+         "abonne_voix": "sunny", "boucle": "Et n'oublie pas :", "guide_lie": "0812_course"},
     ],
 }

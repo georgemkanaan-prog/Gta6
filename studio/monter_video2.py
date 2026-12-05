@@ -88,7 +88,7 @@ def partie(nom, voix, titre, gaps=(), clip=None, plan=(), cartes=None, surprise=
         print("en attente :", nom, flush=True)
         return None
     print("partie", nom, flush=True)
-    tmp = S / "parties"; tmp.mkdir(exist_ok=True)
+    tmp = S / "parties" / OUT.parent.name; tmp.mkdir(parents=True, exist_ok=True)   # un dossier par guide (rendus en parallèle)
     w = tmp / f"{nom}.wav"
     conv = espacer(voix, gaps, w)
     d = duree(w)

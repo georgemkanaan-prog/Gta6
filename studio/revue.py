@@ -53,10 +53,10 @@ def planche(video, titre, texte, sortie, pas=2.5, largeur=480):
     return sortie
 
 
-def levres(sid):
+def levres(sid, guide=""):
     """Mouvement de la bouche pendant la parole et hors parole (visage animé + audio gardés dans $S/parties)."""
     import numpy as np
-    vis, wav = S / "parties" / f"{sid}_visage.mp4", S / "parties" / f"{sid}_16.wav"
+    vis, wav = S / "parties" / guide / f"{sid}_visage.mp4", S / "parties" / guide / f"{sid}_16.wav"
     if not vis.exists() or not wav.exists():
         return None
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", str(vis), "-r", "25", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
@@ -87,7 +87,7 @@ def main():
             print("manque", p); continue
         qui = s.get("voix", "sunny").upper()
         print(planche(p, f"{s['id']} [{qui}] à {t0:.0f}s", s["texte"], dossier / f"{s['id']}.jpg", a.pas))
-        lv = levres(s["id"])
+        lv = levres(s["id"], V.name)
         if lv:
             print(f"  lèvres {s['id']} : parole {lv[0]:.2f}, silence {lv[1]:.2f} sur {lv[2]:.1f} s ->",
                   "OK" if lv[1] < 0.6 else "BOUGE HORS PAROLE : à refaire")

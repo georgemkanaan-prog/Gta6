@@ -110,6 +110,8 @@ def voix(G):
     for sgt in G["segments"]:
         txt, wav = D / f"{sgt['id']}.txt", D / f"{sgt['id']}.wav"
         qui = sgt.get("voix", "sunny"); marque = D / f"{sgt['id']}.voix"          # présentatrice : sunny ou vicky
+        if qui == "sunny":
+            qui = G.get("voix_sunny", "sunny")      # voix de Sunny à tester (ex. "misha"), visage inchangé
         if (not txt.exists() or txt.read_text().strip() != sgt["texte"].strip()
                 or (marque.read_text().strip() if marque.exists() else "sunny") != qui):
             txt.write_text(sgt["texte"].strip() + "\n"); wav.unlink(missing_ok=True)
@@ -248,7 +250,9 @@ def ajouter_musique(video, plages, sortie, volume=0.30):
 
 def ecran(G, cartes, extraits, D, sortie, carte_d=None):
     """Vidéo du grand écran : cartes [(t, png)] affichées CARTE_D s, le reste rempli par les extraits (en boucle)."""
-    tmp = S / "ecran" / sortie.stem; tmp.mkdir(parents=True, exist_ok=True)
+    g = Path(G["dossier"]).name                       # un dossier par guide : les rendus en parallèle ne se mélangent pas
+    sortie = S / "ecran" / g / Path(sortie).name
+    tmp = S / "ecran" / g / Path(sortie).stem; tmp.mkdir(parents=True, exist_ok=True)
     pieces, t, k, e = [], 0.0, 0, 0
     cartes = sorted(cartes)
     while t < D - 0.05:
@@ -361,14 +365,20 @@ ABONNE_DROLES = [   # consigne du 05/12 : UN appel, à la fin du Short, court et
 
 def fin_abonne_short(G, sh, k):
     """Fin du Short : UNE phrase drôle d'abonnement (voix générée une fois, gardée dans studio/assets/abonne)."""
-    qui, texte = (sh.get("abonne_voix", "sunny"), sh["abonne"]) if sh.get("abonne") else ABONNE_DROLES[k % len(ABONNE_DROLES)]
+    # consigne du 06/12 (analyse 28 j) : renvoi vers le guide lié + UNE raison concrète de s'abonner + phrase qui
+    # rejoint la 1re réplique (boucle). "fin" = texte complet imposé ; "boucle" = amorce qui mène à la 1re phrase.
+    qui = sh.get("abonne_voix", "sunny")
+    texte = sh.get("fin") or ("La suite complète est dans la vidéo liée, juste en dessous. "
+                              "Abonne-toi : chaque jour, un secret GTA 6 que personne ne montre. "
+                              + sh.get("boucle", "Et retiens bien ça :"))
     cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:50]
+    vq = G.get("voix_sunny", "sunny") if qui == "sunny" else qui        # voix à tester (ex. misha), visage inchangé
     ABONNE_DIR.mkdir(parents=True, exist_ok=True)
-    txt, wav = ABONNE_DIR / f"{qui}_{cle}.txt", ABONNE_DIR / f"{qui}_{cle}.wav"
+    txt, wav = ABONNE_DIR / f"{vq}_{cle}.txt", ABONNE_DIR / f"{vq}_{cle}.wav"
     if not wav.exists():
         txt.write_text(texte + "\n")
         for graine in (1, 7, 13, 21):
-            subprocess.run([PY_CB, VOIX, "--texte", txt, "--voix", qui, "--prises", "1", "--graine", str(graine),
+            subprocess.run([PY_CB, VOIX, "--texte", txt, "--voix", vq, "--prises", "1", "--graine", str(graine),
                             "--sortie", wav], cwd=S, env={**os.environ, "HF_HOME": str(S / "hf")},
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if wav.exists() and verifier(texte, wav)[0]:
@@ -397,7 +407,7 @@ def shorts(G, prefixe):
             p = V / "parties" / f"{sid}.mp4"
             args += ["--passage", f"{p}:0:{m2.duree(p)}", "--texte", V / "voix" / f"{sid}.txt"]
         fin, ftxt = fin_abonne_short(G, sh, k + sum(map(ord, G["dossier"])))
-        if fin:                                    # consigne du 05/12 : UN seul appel, à la fin, court et drôle
+        if fin:                                    # UN seul appel à l'abonnement, à la fin (05/12 et 06/12)
             args += ["--passage", f"{fin}:0:{m2.duree(fin)}", "--texte", ftxt]
         subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf"),
                        "DISPOSITION": G.get("disposition", "grand")}, check=True, stdout=subprocess.DEVNULL)
@@ -496,7 +506,9 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
             h = heures_shorts[n_short % len(heures_shorts)]; n_short += 1
-            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}", "**Titre**", "```", sh["titre_yt"], "```",
+            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}",
+                  f"**Vidéo associée à lier dans Studio** : `{prefixe}.mp4` — « {G['titre']} »",
+                  "**Titre**", "```", sh["titre_yt"], "```",
                   "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »"]
             segs = {s["id"]: s for s in G["segments"]}
             noms = [n for sid in sh["segments"] for e in segs[sid].get("extraits", []) for n in [e[0] if isinstance(e, (list, tuple)) else e]]

@@ -30,6 +30,8 @@ VOIX = {
     "voix1": {"reference": ICI / "references" / "voix1.wav", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.8},
     "sara": {"reference": ICI / "references" / "if_sara.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
     "heart": {"reference": ICI / "references" / "af_heart.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
+    # TEST du 05/12 : voix clonée de Misha (accord écrit pour un usage public sur la chaîne), en attente de validation
+    "misha": {"reference": ICI / "references" / "misha" / "misha_ref_a.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
     # NB : la voix intégrée de Chatterbox (sans référence) est MASCULINE : ne pas l'utiliser.
 }
 
