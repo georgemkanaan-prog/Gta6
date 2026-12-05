@@ -208,6 +208,15 @@ def extraits_auto(G, i, n=2, longueur=6.0):
     return out
 
 
+def extraits_choisis(G, ids=None, n=4):
+    """Extraits déjà choisis et relus dans les segments (pas de passage au hasard : popups, facecams…)."""
+    tous = [e for sg in G["segments"] if ids is None or sg["id"] in ids for e in sg.get("extraits", [])]
+    if not tous:
+        return None
+    pas = max(1, len(tous) // n)
+    return tous[::pas][:n]
+
+
 MUSIQUES = RACINE / "studio/assets/musiques"            # morceaux maison ; ceux de Michelle (Drive) passent devant
 MUSIQUES_DRIVE = RACINE / "studio/assets/musiques_drive"
 
@@ -303,7 +312,7 @@ def montage(G):
     if G.get("clips") and not (m2.OUT / "zz_fin_ecran.mp4").exists():
         sil = S / "parties/silence.wav"; (S / "parties").mkdir(exist_ok=True)
         sf.write(sil, np.zeros(int(25 * m2.SR), np.float32) + 1e-5, m2.SR)
-        ev = ecran(G, [(0.0, m2.C / "fin.png")], extraits_auto(G, 99, n=4), 25.6, S / "ecran" / "zz_fin.mp4", carte_d=25.6)
+        ev = ecran(G, [(0.0, m2.C / "fin.png")], extraits_choisis(G) or extraits_auto(G, 99, n=4), 25.6, S / "ecran" / "zz_fin.mp4", carte_d=25.6)
         parts.append(m2.partie("zz_fin_ecran", sil, "Abonne-toi • nouvelle vidéo tous les jours", clip=ev, son=0))
     else:
         parts.append(m2.ecran_fin(m2.OUT / "zz_fin_ecran.mp4"))
@@ -371,7 +380,8 @@ def fin_abonne_short(G, sh, k):
         return m2.OUT / f"{nom}.mp4", txt
     clip = None
     if G.get("clips"):
-        clip = ecran(G, [], extraits_auto(G, 50, n=1), m2.duree(wav) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}_{k}.mp4")
+        ext = extraits_choisis(G, set(sh["segments"]), n=8)
+        clip = ecran(G, [], (ext[-1:] if ext else extraits_auto(G, 50, n=1)), m2.duree(wav) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}_{k}.mp4")
     kw = {"clip": clip, "son": 0} if clip else {"cartes": [(0, "fin.png")]}
     return m2.partie(nom, wav, "Abonne-toi !", gaps=[(99, 0.8)], presentatrice=qui, **kw), txt
 

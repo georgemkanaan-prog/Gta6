@@ -11,6 +11,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : 4 véhicules GRATUITS que 99 % des joueurs ont ratés ?!",
+    "revue": "✅ image = texte sur 8/8 segments (Porsche, circuit de Gellhorn, paddock, astuce du toit, Viper abandonnée, conteneur jaune, Mercedes, jet privé et carte) ; sous-titres source coupés, bouton « follow » évité ; crédit 2,5 s ; hook : la Porsche et la Mercedes dès 0 s ; Vicky présente ; lèvres OK 8/8 ; 1 seul appel à l'abonnement dans le Short. Réserve : la Mercedes 300 SL demandée n'a pas de clip (remplacée par la Mercedes AMG du conteneur).",
     "dossier": "videos/guides/0812_voitures",
     "disposition": "grand_gauche",
     "miniature": ("99 % L'ONT|RATÉE", "voiture"),

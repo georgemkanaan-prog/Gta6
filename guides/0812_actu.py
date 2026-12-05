@@ -11,6 +11,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : le glitch d'argent a SURVÉCU au patch ?! (l'actu du 08.12)",
+    "revue": "✅ image = texte sur 7/7 segments (sac posé puis repris, somme qui double ; cartes seules pour le patch, les fourgons, les versions PC, le mode en ligne et le procès, faute d'images exactes) ; sous-titres source coupés ; crédit 2,5 s ; hook : la somme qui double dès 0 s ; lèvres fermées hors parole (OK 7/7) ; 2 appels à l'abonnement (≈ 35 s et fin). Pas de Vicky (actu solo).",
     "dossier": "videos/guides/0812_actu",
     "disposition": "grand_gauche",
     "miniature": ("IL MARCHE|ENCORE ?!", "dollar"),
