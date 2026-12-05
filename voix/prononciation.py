@@ -248,6 +248,19 @@ PRONONCIATION = {
     r"\bUltimate\b": "Ultimète",
     r"\bFPS\b": "F P S",
     r"\bXbox\b": "Ix-box",
+    r"\bKaleidoscope\b": "Kaléïdoscope",
+    r"\bKeep It PG\b": "Kip it Pi Dji",
+    r"\bSupercars\b": "Supeurcars",
+    r"\bHamlet\b": "Hamlète",
+    r"\bCellerica\b": "Sélérica",
+    r"\bBelleville\b": "Bèlvil",
+    r"\bGriffin\b": "Grifine",
+    r"\bAMG\b": "A M G",
+    r"\bGTS\b": "G T S",
+    r"\bDodge\b": "Dodje",
+    r"\bMercedes\b": "Mercédèsse",
+    r"\bsuplex\b": "suplèxe",
+
 }
 
 
