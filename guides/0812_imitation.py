@@ -11,6 +11,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : on a IMITÉ Jason et Lucia… ça a mal fini ?!",
+    "revue": "✅ image = texte sur 12/12 segments (prises de catch de Jason et Lucia sur k01-k05 ; cartes seules pour les imitations et le braquage, faute d'images exactes, aucune image reprise des reels) ; sous-titres source et bouton « follow » évités ; crédit 2,5 s ; hook : la clé de bras dès 0 s ; Vicky présente ; lèvres OK 12/12 ; 2 appels à l'abonnement dans la vidéo, 1 seul à la fin de chaque Short.",
     "dossier": "videos/guides/0812_imitation",
     "disposition": "grand_gauche",
     "miniature": ("ON LES|IMITE ?!", "oeil"),

@@ -15,6 +15,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : une voiture de COLLECTION et une montre en or GRATUITES dans une maison abandonnée ?!",
+    "revue": "✅ image = texte sur 11/11 segments (maison de Key Lento, escalier, cuisine, salle de bain, montre sur la commode, tableau au code 092319, garage à digicode, voiture rouge, villa de Casanova Island, montre près de la fenêtre, dressing) ; facecam masquée, sous-titre source « IN GTA 6 » coupé ; crédit 2,5 s ; hook : la voiture rouge dès 0 s ; Vicky mène ; lèvres OK 11/11 ; 2 appels à l'abonnement dans le guide (≈ 1 min et fin), 1 seul à la fin de chaque Short. Désaccord signalé : Ferrari ou Corvette selon les joueurs.",
     "dossier": "videos/guides/0812_maison",
     "disposition": "grand",
     "miniature": ("GRATUITE|?!", "voiture"),
