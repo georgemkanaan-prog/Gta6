@@ -261,6 +261,10 @@ PRONONCIATION = {
     r"\bMercedes\b": "Mercédèsse",
     r"\bsuplex\b": "suplèxe",
 
+    r"\bHit and Run\b": "Hitte ènde Reune",
+    r"\bdragway\b": "dragoué",
+    r"\bBMW\b": "bé èm double-vé",
+    r"\bstreet racing\b": "strite rèïcinng",
 }
 
 
