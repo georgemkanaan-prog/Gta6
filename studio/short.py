@@ -70,11 +70,17 @@ def sous_titres(audio, sortie, mots_par_ligne=3, script=None):
     else:
         ecrit = [w.word.strip() for w in mots]
     lignes = []
-    for i in range(0, len(mots), mots_par_ligne):
-        g = mots[i:i + mots_par_ligne]
-        txt = " ".join(ecrit[i:i + mots_par_ligne]).upper()
-        fin = mots[i + mots_par_ligne].start if i + mots_par_ligne < len(mots) else g[-1].end + 0.4
-        lignes.append(f"Dialogue: 0,{ass_temps(g[0].start)},{ass_temps(fin)},Mot,,0,0,0,,{txt}")
+    groupes, g = [], []     # groupes de 3 mots max, coupés en fin de phrase : jamais à cheval sur deux répliques
+    for i in range(len(mots)):
+        g.append(i)
+        if len(g) == mots_par_ligne or ecrit[i].rstrip("»\"'").endswith((".", "!", "?", "…")) or i + 1 == len(mots):
+            groupes.append(g); g = []
+    for g in groupes:
+        txt = " ".join(ecrit[i] for i in g).upper()
+        suivant = g[-1] + 1
+        fin = mots[suivant].start if suivant < len(mots) else mots[g[-1]].end + 0.4
+        fin = min(fin, mots[g[-1]].end + 0.5)        # pas de sous-titre figé pendant un silence
+        lignes.append(f"Dialogue: 0,{ass_temps(mots[g[0]].start)},{ass_temps(max(fin, mots[g[0]].start + 0.3))},Mot,,0,0,0,,{txt}")
     entete = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080

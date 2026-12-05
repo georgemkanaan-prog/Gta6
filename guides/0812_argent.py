@@ -13,6 +13,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : des MILLIONS en quelques minutes… même APRÈS le patch ?!",
+    "revue": "✅ image = texte sur 9/9 segments (sac posé puis repris, somme qui double, entrepôt, fourgon à 10 sacs, stand de tir Griffin, inventeur, hôtel, investisseurs, 50 000 $) ; facecams et sous-titres source coupés ; crédit 2,5 s ; hook : la somme qui double dès 0 s ; Vicky présente ; lèvres fermées hors parole (mesurées, OK sur 9/9) ; 2 appels à l'abonnement dans le guide, 1 seul à la fin de chaque Short ; sous-titres des Shorts coupés en fin de phrase (corrigé). Réserve : images du glitch et des fourgons sombres (nuit).",
     "dossier": "videos/guides/0812_argent",
     "disposition": "grand",
     "miniature": ("ENCORE|POSSIBLE ?!", "dollar"),

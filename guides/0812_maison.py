@@ -23,7 +23,7 @@ GUIDE = {
     "clips": {
         "maison": (T + "diez.gg_7715534518756838658.mp4", 0, 1920, None, "diez.gg"),
         "maison2": (T + "1deflay_7714513445344906509.mp4", 600, 1550, None, "1deflay"),
-        "rolex": (T + "oll_ms_7711859677197241602.mp4", 850, 1920, None, "oll_ms"),
+        "rolex": (T + "oll_ms_7711859677197241602.mp4", 930, 1920, None, "oll_ms"),
     },
     "masques": {"maison": [(630, 790)]},
     "sources_noms": ["vidéos TikTok de diez.gg, 1deflay et oll_ms", "guides écrits sur la Crowex Kaleidoscope (altchar.com, finalboss.io)"],
@@ -73,7 +73,7 @@ Les joueurs ne sont pas d'accord sur le modèle de la voiture (Ferrari pour les 
          "texte": "La plus belle montre du jeu, c'est la Rolex arc-en-ciel. Direction Casanova Island, près de Vice Beach. Saute le portail de cette villa : trois voitures de luxe t'attendent.",
          "cartes": [(None, "Bonus", "LA ROLEX|ARC-EN-CIEL", "Casanova Island", "horloge", "rose")]},
         {"id": "h10", "chapitre": "Bonus : la Rolex arc-en-ciel", "pause": 1.0, "voix": "vicky",
-         "extraits": [("rolex", 27.9, 35.3), ("rolex", 43.7, 50.1), ("rolex", 50.1, 55.0)],
+         "extraits": [("rolex", 27.9, 35.3), ("rolex", 43.7, 50.1), ("rolex", 50.1, 53.2), ("rolex", 56.4, 61.3)],
          "texte": "Fais le tour, entre par la porte de derrière, et monte sans bruit. À l'étage, traverse le couloir : sur la petite table près de la fenêtre : la Crowex Kaleidoscope. Range-la dans ton dressing pour la garder.",
          "cartes": [(None, "La montre", "PRÈS DE|LA FENÊTRE", "Puis range-la au dressing", "horloge", "jaune")]},
         {"id": "h11", "chapitre": "Bonus : la Rolex arc-en-ciel", "pause": 3.5,
