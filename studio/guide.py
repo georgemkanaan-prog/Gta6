@@ -81,10 +81,25 @@ def PERSOS(G):
 ETIQUETTES = {"sunny": "SUNNY", "vicky": "VICKY · reporter terrain"}
 
 
+def _abonne(sgt):
+    return "abonne" in sgt["texte"].lower() or any("ABONNE" in (c[2] or "") for c in sgt.get("cartes", []))
+
+
 def verifier_abonnement(G):
-    segs = G["segments"]; debut = " ".join(s["texte"] for s in segs[:6]).lower(); fin = segs[-1]["texte"].lower()
-    if "abonne" not in debut or "abonne" not in fin:
-        print("ATTENTION abonnement : une phrase courte après le 1er conseil (~1 min) et un rappel à la fin", flush=True)
+    """Consigne du 05/12 : guide = 1 appel vers 1 min + 1 à la fin ; Short = UN SEUL appel, à la fin (ajouté par shorts())."""
+    segs = G["segments"]; t = 0.0; appels = []
+    for sgt in segs:
+        if _abonne(sgt):
+            appels.append((sgt["id"], round(t)))
+        t += len(sgt["texte"]) / 15 + sgt.get("pause", 1.2)
+    print("abonnement (guide) :", ", ".join(f"{i} vers {s} s" for i, s in appels) or "aucun", flush=True)
+    if len(appels) != 2 or not _abonne(segs[-1]) or not 40 <= appels[0][1] <= 100:
+        print("ATTENTION abonnement : il faut exactement 2 appels, un vers 1 min et un dans le dernier segment", flush=True)
+    par_id = {sgt["id"]: sgt for sgt in segs}
+    fautifs = [(sh["nom"], i) for sh in G.get("shorts", []) for i in sh["segments"] if _abonne(par_id[i])]
+    if fautifs:
+        raise SystemExit("ERREUR abonnement : segments avec un appel à l'abonnement dans un Short (un seul appel, à la "
+                         "fin, ajouté automatiquement) : " + ", ".join(f"{n}:{i}" for n, i in fautifs))
 
 
 def voix(G):
@@ -324,37 +339,46 @@ def montage(G):
     return final
 
 
-ABONNE_TXT = RACINE / "studio/assets/voix_abonne_short.txt"
-ABONNE_WAV = RACINE / "studio/assets/voix_abonne_short.wav"
-ABONNE_TEXTE = "Abonne-toi si ça t'aide, ça nous motive à continuer !"
+ABONNE_DIR = RACINE / "studio/assets/abonne"
+ABONNE_DROLES = [   # consigne du 05/12 : UN appel, à la fin du Short, court et drôle
+    ("sunny", "Abonne-toi, sinon Vicky boude."),
+    ("vicky", "Abonne-toi. Sinon, Sunny chante. Tu es prévenu."),
+    ("sunny", "Abonne-toi, c'est gratuit. Pas comme mes chaussures."),
+    ("vicky", "Abonne-toi, sinon Sunny va encore pleurer."),
+    ("sunny", "Un abonnement, et je te laisse tranquille. Promis."),
+    ("vicky", "Abonne-toi. Je compte jusqu'à trois."),
+]
 
 
-def fin_abonne_short(G):
-    """Petite partie de fin des Shorts : Sunny demande l'abonnement (voix générée une fois, gardée dans assets)."""
-    if not ABONNE_WAV.exists():
-        ABONNE_TXT.write_text(ABONNE_TEXTE + "\n")
+def fin_abonne_short(G, sh, k):
+    """Fin du Short : UNE phrase drôle d'abonnement (voix générée une fois, gardée dans studio/assets/abonne)."""
+    qui, texte = (sh.get("abonne_voix", "sunny"), sh["abonne"]) if sh.get("abonne") else ABONNE_DROLES[k % len(ABONNE_DROLES)]
+    cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:50]
+    ABONNE_DIR.mkdir(parents=True, exist_ok=True)
+    txt, wav = ABONNE_DIR / f"{qui}_{cle}.txt", ABONNE_DIR / f"{qui}_{cle}.wav"
+    if not wav.exists():
+        txt.write_text(texte + "\n")
         for graine in (1, 7, 13, 21):
-            subprocess.run([PY_CB, VOIX, "--texte", ABONNE_TXT, "--voix", "sunny", "--prises", "1", "--graine", str(graine),
-                            "--sortie", ABONNE_WAV], cwd=S, env={**os.environ, "HF_HOME": str(S / "hf")},
+            subprocess.run([PY_CB, VOIX, "--texte", txt, "--voix", qui, "--prises", "1", "--graine", str(graine),
+                            "--sortie", wav], cwd=S, env={**os.environ, "HF_HOME": str(S / "hf")},
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            if ABONNE_WAV.exists() and verifier(ABONNE_TEXTE, ABONNE_WAV)[0]:
+            if wav.exists() and verifier(texte, wav)[0]:
                 break
-    if not ABONNE_WAV.exists():
-        return None
-    sortie = m2.OUT / "zz_abonne_short.mp4"
-    if sortie.exists():
-        return sortie
+    if not wav.exists():
+        return None, None
+    nom = f"zz_abonne_{sh['nom']}"
+    if (m2.OUT / f"{nom}.mp4").exists():
+        return m2.OUT / f"{nom}.mp4", txt
     clip = None
     if G.get("clips"):
-        clip = ecran(G, [], extraits_auto(G, 50, n=1), m2.duree(ABONNE_WAV) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}.mp4")
-    if clip:
-        return m2.partie("zz_abonne_short", ABONNE_WAV, "Abonne-toi si ça t'aide !", gaps=[(99, 0.8)], clip=clip, son=0)
-    return m2.partie("zz_abonne_short", ABONNE_WAV, "Abonne-toi si ça t'aide !", gaps=[(99, 0.8)], cartes=[(0, "fin.png")])
+        clip = ecran(G, [], extraits_auto(G, 50, n=1), m2.duree(wav) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}_{k}.mp4")
+    kw = {"clip": clip, "son": 0} if clip else {"cartes": [(0, "fin.png")]}
+    return m2.partie(nom, wav, "Abonne-toi !", gaps=[(99, 0.8)], presentatrice=qui, **kw), txt
 
 
 def shorts(G, prefixe):
     V = RACINE / G["dossier"]; sortis = []
-    for sh in G.get("shorts", []):
+    for k, sh in enumerate(G.get("shorts", [])):
         out = LIVRAISON / f"{prefixe}_{sh['nom']}.mp4"
         if out.exists():
             sortis.append(out); continue
@@ -362,9 +386,9 @@ def shorts(G, prefixe):
         for sid in sh["segments"]:
             p = V / "parties" / f"{sid}.mp4"
             args += ["--passage", f"{p}:0:{m2.duree(p)}", "--texte", V / "voix" / f"{sid}.txt"]
-        fin = fin_abonne_short(G)
-        if fin:                                    # consigne Michelle : « Abonne-toi si ça t'aide… » à la fin du Short
-            args += ["--passage", f"{fin}:0:{m2.duree(fin)}", "--texte", ABONNE_TXT]
+        fin, ftxt = fin_abonne_short(G, sh, k + sum(map(ord, G["dossier"])))
+        if fin:                                    # consigne du 05/12 : UN seul appel, à la fin, court et drôle
+            args += ["--passage", f"{fin}:0:{m2.duree(fin)}", "--texte", ftxt]
         subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf"),
                        "DISPOSITION": G.get("disposition", "grand")}, check=True, stdout=subprocess.DEVNULL)
         if G.get("musique", True) and pistes_musique():

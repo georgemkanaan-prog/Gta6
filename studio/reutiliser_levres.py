@@ -78,6 +78,9 @@ def main():
     ap.add_argument("--sortie", required=True)
     ap.add_argument("--bouche", default="445,445", help="centre de la bouche (x,y) dans l'image")
     ap.add_argument("--rayons", default="105,75", help="demi-largeur, demi-hauteur de la zone remplacée")
+    ap.add_argument("--silence-db", type=float, default=-38.0,
+                    help="sous ce niveau (dB RMS), la présentatrice ne parle pas : bouche FERMÉE (consigne du 05/12)")
+    ap.add_argument("--bouche-fermee", type=int, default=0, help="image de la bibliothèque à bouche fermée (repos)")
     a = ap.parse_args()
 
     images, feats = [], []
@@ -89,7 +92,7 @@ def main():
 
     y, _ = librosa.load(a.audio, sr=SR)
     T = int(np.ceil(len(y) / HOP))
-    fnew, _ = caracteristiques(a.audio, T)
+    fnew, rms_new = caracteristiques(a.audio, T)
     mu, sd = flib.mean(0), flib.std(0) + 1e-6
     A, B = (fnew - mu) / sd, (flib - mu) / sd
     cout = ((A[:, None, :] - B[None, :, :]) ** 2).mean(-1)          # (T, N)
@@ -99,6 +102,11 @@ def main():
     N, h, w, _ = lib.shape
     m = masque_bouche(h, w, tuple(map(int, a.bouche.split(","))), tuple(map(int, a.rayons.split(","))))
     aller_retour = np.r_[np.arange(N), np.arange(N - 2, 0, -1)]      # boucle pour yeux / tête
+    # Lèvres SEULEMENT quand elle parle : hors parole (pauses, réplique de l'autre), bouche fermée au repos.
+    parle = (20 * np.log10(rms_new + 1e-4) > a.silence_db).astype(np.float32)
+    parle = np.convolve(parle, np.ones(5), "same") > 0                  # ±2 images : pas de coupure en plein mot
+    alpha = np.convolve(parle.astype(np.float32), np.ones(3) / 3, "same")   # fondu de 3 images
+    fermee = lib[a.bouche_fermee].astype(np.float32)
 
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
                            "-r", str(FPS), "-i", "-", "-i", a.audio, "-map", "0:v", "-map", "1:a", "-shortest",
@@ -106,11 +114,12 @@ def main():
                           stdin=subprocess.PIPE)
     for t in range(T):
         fond = lib[aller_retour[t % len(aller_retour)]].astype(np.float32)
-        bouche = lib[chemin[t]].astype(np.float32)
+        bouche = lib[chemin[t]].astype(np.float32) * alpha[t] + fermee * (1 - alpha[t])
         ff.stdin.write((fond * (1 - m) + bouche * m).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
     sauts = int((np.diff(chemin) != 1).sum())
-    print(f"{a.sortie} : {T} images ({T / FPS:.1f} s), bibliothèque {N} images, {sauts} raccords")
+    print(f"{a.sortie} : {T} images ({T / FPS:.1f} s), bibliothèque {N} images, {sauts} raccords, "
+          f"bouche fermée sur {100 * (1 - parle.mean()):.0f} % du temps")
 
 
 if __name__ == "__main__":

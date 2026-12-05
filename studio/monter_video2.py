@@ -73,9 +73,9 @@ DECOR = None   # None : studio d'origine ; sinon chemin du décor (ex. studio/as
 BIB = RACINE / "studio/avatar/bibliotheque"
 PRESENTATRICES = {   # visage animé (bibliothèque SadTalker + son audio), posture, ligne de coupe, placement du visage
     "sunny": {"biblio": BIB / "sunny_portrait_01.mp4", "audio": BIB / "sunny_portrait_01.wav",
-              "posture": RACINE / "studio/avatar/sunny_taille.png", "bas": 1120, "place": []},
+              "posture": RACINE / "studio/avatar/sunny_taille.png", "bas": 1120, "place": [], "fermee": 0},
     "vicky": {"biblio": BIB / "vicky_portrait_01.mp4", "audio": BIB / "vicky_portrait_01.wav",
-              "posture": RACINE / "studio/avatar/vicky.png", "bas": 1152, "place": ["--ech", 1, "--dx", 0, "--dy", 0]},
+              "posture": RACINE / "studio/avatar/vicky.png", "bas": 1152, "place": ["--ech", 1, "--dx", 0, "--dy", 0], "fermee": 128},
 }
 
 
@@ -97,7 +97,7 @@ def partie(nom, voix, titre, gaps=(), clip=None, plan=(), cartes=None, surprise=
     run(["ffmpeg", "-v", "error", "-y", "-i", w, "-ar", 16000, "-ac", 1, w16])
     P = PRESENTATRICES[presentatrice]
     run([PY_CB, RACINE / "studio/reutiliser_levres.py", "--biblio", P["biblio"],
-         "--biblio-audio", P["audio"], "--audio", w16, "--sortie", vis])
+         "--biblio-audio", P["audio"], "--audio", w16, "--sortie", vis, "--bouche-fermee", P.get("fermee", 0)])
     provisoire = sortie.with_name(sortie.stem + "_encours.mp4")   # renommé seulement si le rendu va au bout
     args = [PY_IMG, RACINE / "studio/demo_reaction.py", "--visage", vis, "--audio", norm, "--sortie", provisoire,
             "--postures", f"0:{P['posture']}", "--bas", P["bas"], *P["place"], "--titre", titre,
