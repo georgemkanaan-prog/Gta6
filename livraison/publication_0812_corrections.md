@@ -4,13 +4,14 @@
 Chaque segment a maintenant de vrais extraits du jeu sur la TV du studio (plus aucun passage « cartes seules »), et le petit crédit à l'écran est supprimé.
 Sujets abandonnés faute d'extrait qui les montre : PC/pirates, date du online, appel du hacker, histoire « sweat + bière », Lucia imite Jason ; le Short « catch » est retiré.
 
+Voix : Sunny parle maintenant avec la voix de Misha (débit accéléré) ; Vicky garde sa voix.
 
 Réglages communs : « Non, pas conçue pour les enfants » · **Contenu modifié ou synthétique : Oui** · Catégorie : Jeux vidéo · Langue : français · chapitres déjà dans la description (YouTube les découpe tout seul).
 
 ---
 
-## Vidéo 1 : `0812_fix_actu.mp4` — 08/12 avant 12:00
-Miniature : `0812_fix_actu_miniature.png` · durée 1:52
+## Vidéo 1 : `0812_fix_actu.mp4` — 08/12 avant 10:00
+Miniature : `0812_fix_actu_miniature.png` · durée 1:54
 Auto-revue : ✅ RÈGLE ABSOLUE : vrais extraits du jeu sur 6/6 segments, aucune « carte seule » (glitch du sac, notification de la mise à jour 1.003 et orages, fourgons, police et braquage de bijouterie, maison abandonnée) ; plan de la mise à jour corrigé pour montrer la notification ; plus de crédit à l'écran ; sous-titres source masqués ; lèvres OK 6/6 ; 2 appels à l'abonnement (≈ 40 s et fin) avec la raison concrète. Retirés faute d'images du jeu : versions PC pirates, date du mode en ligne, procès du pirate de 2022. 1 min 52.
 
 **Titre**
@@ -27,7 +28,7 @@ Infos tirées de la presse jeu vidéo ; les sites ne sont pas tous d'accord sur 
 ⏱️ Chapitres
 0:00 Introduction
 0:17 Le patch et le glitch
-0:57 La police corrigée
+0:58 La police corrigée
 1:08 Le mot de la fin
 
 Sources (guides consultés) : vidéos TikTok de oll_ms, diez.gg, 1deflay, weissstudiode et mislead, insider-gaming.com, gamesradar.com, gtaboom.com
@@ -58,8 +59,8 @@ Tu profites du glitch avant qu'il saute, ou tu joues à la loyale ? 👇
 
 ---
 
-## Vidéo 2 : `0812_fix_imitation.mp4` — 08/12 avant 12:00
-Miniature : `0812_fix_imitation_miniature.png` · durée 3:01
+## Vidéo 2 : `0812_fix_imitation.mp4` — 08/12 avant 10:00
+Miniature : `0812_fix_imitation_miniature.png` · durée 3:00
 Auto-revue : ✅ RÈGLE ABSOLUE : vrais extraits du jeu sur 12/12 segments, aucune « carte seule » (catch k01-k05 ; imitations sur de vraies images de Jason, de Lucia, de la voiture rose, des montres, tatouages et vêtements ; braquage : vitrines cassées, bijouterie zéro étoile — escalier, garde, caméras —, masque de catcheur de Hamlet) ; titre source « 13 HIDDEN LOOKS » repéré dans k07 et retiré (corrigé) ; plus de crédit à l'écran ; lèvres OK 12/12 ; Vicky présente ; 2 appels à l'abonnement (≈ 55 s et fin) avec la raison concrète ; Shorts : 1 seul appel en fin, renvoi vers le guide, fin en boucle. Retirés faute d'images : histoire « sweat + bière », scène où Lucia imite Jason.
 
 **Titre**
@@ -76,8 +77,8 @@ Vidéo humour : les prises de combat et la méthode du braquage viennent de joue
 ⏱️ Chapitres
 0:00 Introduction
 0:21 Round 1 : Jason ou Lucia au catch
-1:00 Round 2 : les imitations
-1:46 Round 3 : le braquage de bijouterie
+0:59 Round 2 : les imitations
+1:44 Round 3 : le braquage de bijouterie
 
 Sources (guides consultés) : vidéos TikTok de mislead, qndzy, 1deflay et weissstudiode
 Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.
@@ -111,7 +112,7 @@ GTA 6, GTA 6 drôle, GTA 6 Jason, GTA 6 Lucia, GTA 6 imitation, GTA 6 catch, GTA
 Qui imite le mieux : team Sunny ou team Vicky ? 😂👇
 ```
 
-### Short : `0812_fix_imitation_short_imitation.mp4` — 08/12 avant 12:00
+### Short : `0812_fix_imitation_short_imitation.mp4` — 08/12 avant 12:00 — **VOIX MISHA**
 **Vidéo associée à lier dans Studio** : `0812_fix_imitation.mp4` — « GTA 6 : on a IMITÉ Jason et Lucia… ça a mal fini ?! »
 **Titre**
 ```
@@ -127,7 +128,7 @@ Sunny et Vicky sont des personnages virtuels (avatar et voix IA). Vidéo de fan 
 #GTA6 #GTA6Drole #shorts
 ```
 
-### Short : `0812_fix_imitation_short_braquage.mp4` — 08/12 avant 12:00
+### Short : `0812_fix_imitation_short_braquage.mp4` — 08/12 avant 12:00 — **VOIX MISHA**
 **Vidéo associée à lier dans Studio** : `0812_fix_imitation.mp4` — « GTA 6 : on a IMITÉ Jason et Lucia… ça a mal fini ?! »
 **Titre**
 ```
