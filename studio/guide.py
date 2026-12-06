@@ -111,6 +111,24 @@ def verifier_abonnement(G):
                          "fin, ajouté automatiquement) : " + ", ".join(f"{n}:{i}" for n, i in fautifs))
 
 
+VOIX_SUNNY = "sunny_misha_rapide"   # 06/12 : voix de Misha validée (débit accéléré) — change si la voix de Sunny change
+
+
+def signature(qui):
+    return VOIX_SUNNY if qui == "sunny" else qui
+
+
+def voix_misha(G, ids, abonne=None):
+    """Vrai si une réplique de Sunny de ces segments (ou la fin d'abonnement) est en voix de Misha."""
+    D = RACINE / G["dossier"] / "voix"
+    for sid in ids:
+        m = D / f"{sid}.voix"
+        if m.exists() and m.read_text().strip() in (VOIX_SUNNY, "misha"):
+            return True
+    return abonne == "sunny" and G.get("voix_sunny", "sunny") == "sunny" and all(
+        (D / f"{sid}.voix").exists() for sid in ids)
+
+
 def voix(G):
     verifier_extraits(G)
     verifier_abonnement(G)
@@ -122,11 +140,14 @@ def voix(G):
         qui = sgt.get("voix", "sunny"); marque = D / f"{sgt['id']}.voix"          # présentatrice : sunny ou vicky
         if qui == "sunny":
             qui = G.get("voix_sunny", "sunny")      # voix de Sunny à tester (ex. "misha"), visage inchangé
+        sig = signature(qui)                        # « sunny » sans marque = ancienne voix (avant le 06/12)
         if (not txt.exists() or txt.read_text().strip() != sgt["texte"].strip()
-                or (marque.read_text().strip() if marque.exists() else "sunny") != qui):
+                or (marque.read_text().strip() if marque.exists() else "sunny") != sig):
             txt.write_text(sgt["texte"].strip() + "\n"); wav.unlink(missing_ok=True)
-            (marque.write_text(qui + "\n") if qui != "sunny" else marque.unlink(missing_ok=True))
+            (RACINE / G["dossier"] / "voix" / "mots.json").unlink(missing_ok=True)
+            marque.write_text(sig + "\n")
             (RACINE / G["dossier"] / "parties" / f"{sgt['id']}.mp4").unlink(missing_ok=True)   # partie à refaire
+            (RACINE / G["dossier"] / "parties" / f"norm_{sgt['id']}.mp4").unlink(missing_ok=True)
         if wav.exists():
             continue
         for graine in (1, 7, 13):
@@ -383,7 +404,7 @@ def fin_abonne_short(G, sh, k):
     cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:50]
     vq = G.get("voix_sunny", "sunny") if qui == "sunny" else qui        # voix à tester (ex. misha), visage inchangé
     ABONNE_DIR.mkdir(parents=True, exist_ok=True)
-    txt, wav = ABONNE_DIR / f"{vq}_{cle}.txt", ABONNE_DIR / f"{vq}_{cle}.wav"
+    txt, wav = ABONNE_DIR / f"{signature(vq)}_{cle}.txt", ABONNE_DIR / f"{signature(vq)}_{cle}.wav"
     if not wav.exists():
         txt.write_text(texte + "\n")
         for graine in (1, 7, 13, 21):
@@ -515,7 +536,8 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
             h = heures_shorts[n_short % len(heures_shorts)]; n_short += 1
-            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}",
+            misha = voix_misha(G, sh["segments"], sh.get("abonne_voix", "sunny"))
+            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}" + (" — **VOIX MISHA**" if misha else " — ancienne voix"),
                   f"**Vidéo associée à lier dans Studio** : `{prefixe}.mp4` — « {G['titre']} »",
                   "**Titre**", "```", sh["titre_yt"], "```",
                   "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »"]

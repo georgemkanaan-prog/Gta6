@@ -7,6 +7,7 @@ Les voix sont définies dans VOIX : un extrait de référence (timbre cloné) + 
 Le texte est découpé en phrases (Chatterbox gère mal les textes longs), puis recollé avec de courtes pauses.
 """
 import argparse
+import subprocess
 import difflib
 import re
 import unicodedata
@@ -25,12 +26,17 @@ from prononciation import prononcer  # noqa: E402
 VOIX = {
     # exaggeration : 0.5 = neutre, 0.8+ = très expressif ; cfg_weight bas = débit plus rapide et vivant
     # Choix validés le 18/11 : Sunny = option A (timbre « sara »), Vicky = voix 1
-    "sunny": {"reference": ICI / "references" / "if_sara.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
+    # 06/12 : Michelle valide la voix clonée de Misha pour Sunny (accord écrit pour un usage public sur la chaîne).
+    # Misha parle ~30 % plus lentement que l'ancienne voix : débit plus vif (cfg_weight bas), silences resserrés,
+    # puis accélération « tempo » sans changer la hauteur (ffmpeg atempo) pour garder la durée des Shorts.
+    "sunny": {"reference": ICI / "references" / "misha" / "misha_ref_a.wav", "exaggeration": 0.8, "cfg_weight": 0.25,
+              "temperature": 0.8, "tempo": 1.12, "pause": 0.10, "serrer": True},
+    "sunny_ancienne": {"reference": ICI / "references" / "if_sara.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
     "vicky": {"reference": ICI / "references" / "voix1.wav", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.8},
     "voix1": {"reference": ICI / "references" / "voix1.wav", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.8},
     "sara": {"reference": ICI / "references" / "if_sara.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
     "heart": {"reference": ICI / "references" / "af_heart.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
-    # TEST du 05/12 : voix clonée de Misha (accord écrit pour un usage public sur la chaîne), en attente de validation
+    # voix clonée de Misha, débit brut (test du 05/12)
     "misha": {"reference": ICI / "references" / "misha" / "misha_ref_a.wav", "exaggeration": 0.8, "cfg_weight": 0.35, "temperature": 0.8},
     # NB : la voix intégrée de Chatterbox (sans référence) est MASCULINE : ne pas l'utiliser.
 }
@@ -85,7 +91,7 @@ def main():
     tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     juge = Juge() if a.prises > 1 else None
     texte = Path(a.texte).read_text(encoding="utf-8")
-    pause = np.zeros(int(tts.sr * 0.18), np.float32)
+    pause = np.zeros(int(tts.sr * v.get("pause", 0.18)), np.float32)
     audio = []
     for original in phrases(texte):
         p = prononcer(original)
@@ -103,10 +109,17 @@ def main():
                 meilleure, meilleur_score = wav, sc
             if essai + 1 >= a.prises and meilleure is not None:
                 break
+        if v.get("serrer"):   # retire les blancs en début/fin de phrase (le débit paraît plus énergique)
+            import librosa
+            meilleure = librosa.effects.trim(meilleure, top_db=40)[0]
         print(f"  [{meilleur_score:.2f}]", end="", flush=True)
         audio += [meilleure, pause]
         print(f"  {p[:60]}", flush=True)
     sf.write(a.sortie, np.concatenate(audio), tts.sr)
+    if v.get("tempo", 1.0) != 1.0:   # accélère sans changer la hauteur de la voix
+        tmp = Path(str(a.sortie) + ".tmp.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(a.sortie), "-af", f"atempo={v['tempo']}", str(tmp)], check=True)
+        tmp.replace(a.sortie)
     print(a.sortie)
 
 
