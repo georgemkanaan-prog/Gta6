@@ -1,0 +1,21 @@
+langue=fr
+[  0.0-  3.5] Ta PS5 n'est pas prête pour GTA 6, laisse-moi t'aider à régler tout ça.
+[  3.5-  7.0] Beaucoup de paramètres de la console ne sont pas réglés de manière optimale par défaut
+[  7.0-  9.2] et les menus sont danses, donc je te montre tout.
+[  9.2- 13.6] Direction les paramètres de la console, puis écran et vidéo, et enfin sortie vidéo.
+[ 13.6- 17.1] Mets la résolution en automatique, comme ça tu auras la résolution maximale
+[ 17.1- 18.8] que peut afficher ton écran ou ta télé.
+[ 18.8- 19.8] Ensuite le VRR.
+[ 19.8- 22.3] Pour un rendu plus fluide, on va le mettre en automatique
+[ 22.3- 24.9] et juste en dessous on va appliquer au jeu non compatible.
+[ 24.9- 28.4] Comme ça tu profites du VRR même sur les jeux qui ne le gèrent pas nativement.
+[ 28.4- 32.1] L'HDR tu l'actives, c'est sur des jeux comme GTA 6 qu'on en profite le plus,
+[ 32.1- 36.4] mets-le sur activer qu'en pris en charge et ajuste les couleurs dans l'assistant de réglage
+[ 36.4- 38.4] pour que les symboles soient tout juste visibles.
+[ 38.4- 40.9] Et enfin on met le mode ALLM en automatique,
+[ 40.9- 43.5] comme ça ta télé passe en mode jeu dès que tu l'en se ta console.
+[ 43.5- 46.9] Et évidemment si c'est pas encore fait, pense à faire de la place sur ta console.
+[ 46.9- 50.3] GTA 6 pèse 212 Giga sur PS5 donc fais attention à ça.
+[ 50.3- 54.7] Tous ces paramètres sont ultra importants pour profiter de GTA 6 à fond dès le premier jour.
+[ 54.7- 56.8] Et il y aura d'autres paramètres à modifier dans le jeu
+[ 56.8- 60.4] donc si tu ne veux pas louper cette prochaine vidéo, pense bien à liker et à t'abonner.

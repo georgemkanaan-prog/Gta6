@@ -1,0 +1,19 @@
+langue=fr
+[  0.0-  3.3] Je te montre les paramètres à changer impérativement sur GTA VI.
+[  3.3-  9.5] Cette première partie, c'est pour les commandes et la visée pour être plus précis, plus réactif que tu sois sur PS5 ou Xbox.
+[  9.5- 11.9] Dans la configuration des commandes, reste en part défaut.
+[ 11.9- 16.0] Le sprint est sur le stick gauche et le saut sur croix, comme sur la plupart des jeux récents.
+[ 16.0- 20.9] Mais si tu préfères l'ancien système, course sur croix et saut sur carré, alors mets-toi en classique.
+[ 20.9- 23.1] Dans l'onglet « Je » on va régler notre aim assiste.
+[ 23.1- 26.4] Personnellement, je préfère partiel avec l'intensité A4.
+[ 26.5- 30.9] Ça te permet de viser de toi-même, tu n'es pas trop aidé et surtout, tu as un feeling beaucoup plus cool.
+[ 30.9- 35.6] Si tu préfères être plus assisté ou que tu as vraiment du mal sur le jeu, alors mets-toi en verrouillé.
+[ 35.6- 37.4] Là, le jeu fait quasiment tout pour toi.
+[ 37.4- 43.4] Pour une visée encore meilleure et pour être plus précis, dans l'onglet « Manette » passe la courbe de réactivité de visée sur l'Inner.
+[ 43.4- 48.2] C'est plus simple pour ajuster tes tirs d'une cible à une autre et tu auras moins de mal à toucher les ennemis.
+[ 48.2- 51.4] Franchement, c'est ce paramètre que tu dois changer si tu dois en garder qu'un seul.
+[ 51.4- 55.0] Plus bas dans les zones mortes, mets le stick gauche et le droit à 3 minimums.
+[ 55.0- 58.0] Plus tu baisses ce paramètre, plus tes joystick vont être sensibles.
+[ 58.0- 61.3] Et plus ton personnage devient réactive dans ses déplacements et dans sa visée.
+[ 61.3- 66.9] Dans la partie 2, je te partage les paramètres à modifier pour l'affichage et la caméra à pied et à véhicule pour mieux conduire.
+[ 66.9- 68.9] Donc surtout, pense bien à liker et à t'abonner.

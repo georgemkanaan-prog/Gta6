@@ -1,0 +1,17 @@
+langue=fr
+[  0.0- 10.2] Je te montre les paramètres à changer impérativement sur GTA 6, cette deuxième partie c'est pour un jeu plus beau, des déplacements plus vifs et rapides et un meilleur affichage que tu sois sur PS5 ou Xbox.
+[ 10.2- 16.0] Dans l'onglet jeu, en bas, mets la vitesse de déplacement sur courir et la vitesse de déplacement en combat sur courir aussi.
+[ 16.0- 21.3] Comme ça, dès que tu pousses ton stick à fond, ton perso court de lui-même sans avoir à cliquer sur le stick à chaque fois.
+[ 21.3- 25.5] Ça évite d'abîmer ta manette et tu peux toujours marcher en poussant ton stick plus légèrement.
+[ 25.5- 30.0] Pour un jeu plus beau, dans l'onglet affichage, on va passer l'intensité du flou cinétique à zéro.
+[ 30.0- 35.5] Dans interface, je te conseille le réticule en point. C'est plus pratique quand tu vises et surtout ça prend moins de place sur l'écran.
+[ 35.5- 38.3] Donc c'est plus immersif, en plus de TD à être plus précis.
+[ 38.3- 41.1] Tout en bas d'interface, on va passer les unités en version française.
+[ 41.1- 45.3] Tu as dû remarquer que sur le jeu de base, les distances sont en miles, les poids en livres, etc.
+[ 45.3- 51.0] Donc on passe la distance en métrique, le poids en kilo, la température en celtus et le système horaire en 24 heures.
+[ 51.0- 54.5] Et si tu veux en garder certaines à l'américaine, tu peux ajuster comme tu préfères.
+[ 54.5- 60.5] Dans caméra, passe la hauteur de tous les véhicules sur haute, tu verras mieux la route et les distances et tu auras moins d'accidents.
+[ 60.5- 65.8] Et enfin juste en dessous, désactive le balancement de l'arme, les secousses de la caméra et mets le mouvement de caméra à zéro.
+[ 65.8- 67.8] Tu auras un jeu et une visée bien plus stable.
+[ 67.8- 71.0] Partage ces quelques paramètres à tes potes pour profiter à fond de GTA VI
+[ 71.0- 75.8] et dans ma prochaine vidéo, je vous montre quelques tips cachés sur le jeu, donc surtout like et à bon temps.
