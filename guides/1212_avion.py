@@ -13,7 +13,7 @@ I = "extraits/instagram/1212/"
 
 GUIDE = {
     "titre": "GTA 6 : ne vole PAS de jet militaire avant d'avoir vu ça ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits sur 8/8 segments (jet privé en vol, jet militaire 5 étoiles, carte de la quête Cellerica, piste au nord de Belville, décollage) ; lèvres OK 8/8 ; titre du clip militaire coupé (cadrage), filigrane et popup Follow de la source masqués ; abonnement v06 (~1 min) + v08 ; 2 min 08. Short jet : avion en vol dès 0 s, voix de Misha, fin renvoi guide + abonnement + boucle.",
     "dossier": "videos/guides/1212_avion",
     "disposition": "grand",
     "miniature": ("0 ÉTOILE|?!", "alerte"),

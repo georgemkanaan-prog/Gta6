@@ -14,7 +14,7 @@ T = "extraits/tiktok/1212/"
 
 GUIDE = {
     "titre": "GTA 6 : 5 réglages à changer TOUT DE SUITE ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits sur 9/9 segments : les vrais menus (Affichage, Caméra, Jeu, Manette, Interface) + avant/après du flou ; sous-titres incrustés de la source masqués, ni webcam ni titre source ; lèvres OK 9/9 ; abonnement r07 (~1 min) + r09 ; 1 min 47. Short 5 réglages : menu du flou dès 0 s, fin renvoi guide + abonnement + boucle.",
     "dossier": "videos/guides/1212_reglages",
     "disposition": "grand_gauche",
     "miniature": ("5 RÉGLAGES|?!", "alerte"),
