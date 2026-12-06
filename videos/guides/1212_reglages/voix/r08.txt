@@ -1,0 +1,1 @@
+Et tout en bas d'Interface : distances en mètres, poids en kilos, et l'heure sur vingt-quatre heures. Fini les miles.
