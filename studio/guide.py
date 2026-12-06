@@ -270,7 +270,7 @@ def ajouter_musique(video, plages, sortie, volume=0.30):
         nf = min(len(x) // 2, int(1.5 * int(m2.SR)))
         x[:nf] *= np.linspace(0, 1, nf)[:, None]; x[len(x) - nf:] *= np.linspace(1, 0, nf)[:, None]
         morceaux.append(x)
-    wav = S / f"musique_{Path(sortie).stem}.wav"
+    wav = S / f"musique_{Path(sortie).parent.name}_{Path(sortie).stem}.wav"   # nom unique : 2 rendus en parallèle
     sf.write(wav, np.concatenate(morceaux), int(m2.SR))
     fc = (f"[1:a]volume={volume}[m];[0:a]asplit[v][sc];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=30:"
           f"release=500[md];[v][md]amix=inputs=2:normalize=0:duration=first[a]")
