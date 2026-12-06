@@ -44,7 +44,7 @@ Infos tirées de la presse jeu vidéo ; les sites ne sont pas tous d'accord sur 
          "texte": "Salut la team, c'est l'actu GTA 6 ! Regarde : le sac, la somme qui double… Le glitch d'argent a survécu à la mise à jour. Et ce n'est pas la seule nouvelle de la semaine.",
          "cartes": [(None, "L'actu", "LE GLITCH|SURVIT", "Après la mise à jour", "dollar", "vert")]},
         {"id": "x02", "chapitre": "Le patch et le glitch", "pause": 1.0,
-         "extraits": [("maj", 3.0, 4.8), ("maj", 9.5, 17.0)],
+         "extraits": [("maj", 2.45, 3.4), ("maj", 2.45, 3.4), ("maj", 9.5, 17.0)],
          "texte": "D'abord, la mise à jour arrive par vagues. Sur PlayStation, environ un joueur sur trois l'avait en début de semaine. Et elle corrige la météo : les orages reviennent enfin.",
          "cartes": [(None, "Mise à jour", "PAR|VAGUES", "1 joueur PlayStation sur 3", "alerte", "jaune"),
                     ("orages", "Corrigé", "LES|ORAGES", "La météo refonctionne", "ok", "cyan")]},
