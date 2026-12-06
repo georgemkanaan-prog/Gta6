@@ -253,6 +253,7 @@ PRONONCIATION = {
     r"\bSupercars\b": "Supeurcars",
     r"\bHamlet\b": "Hamlète",
     r"\bCellerica\b": "Sélérica",
+    r"\bAndy\b": "Enndi",
     r"\bBelleville\b": "Bèlvil",
     r"\bGriffin\b": "Grifine",
     r"\bAMG\b": "A M G",
