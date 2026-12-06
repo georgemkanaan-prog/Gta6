@@ -15,7 +15,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : le glitch d'argent a SURVÉCU au patch ?! (l'actu du 08.12)",
-    "revue": "",
+    "revue": "✅ RÈGLE ABSOLUE : vrais extraits du jeu sur 6/6 segments, aucune « carte seule » (glitch du sac, notification de la mise à jour 1.003 et orages, fourgons, police et braquage de bijouterie, maison abandonnée) ; plan de la mise à jour corrigé pour montrer la notification ; plus de crédit à l'écran ; sous-titres source masqués ; lèvres OK 6/6 ; 2 appels à l'abonnement (≈ 40 s et fin) avec la raison concrète. Retirés faute d'images du jeu : versions PC pirates, date du mode en ligne, procès du pirate de 2022. 1 min 52.",
     "dossier": "videos/guides/0812_fix_actu",
     "disposition": "grand_gauche",
     "miniature": ("IL MARCHE|ENCORE ?!", "dollar"),

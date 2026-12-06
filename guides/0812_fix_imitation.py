@@ -15,7 +15,7 @@ T = "extraits/tiktok/0812/"
 
 GUIDE = {
     "titre": "GTA 6 : on a IMITÉ Jason et Lucia… ça a mal fini ?!",
-    "revue": "",
+    "revue": "✅ RÈGLE ABSOLUE : vrais extraits du jeu sur 12/12 segments, aucune « carte seule » (catch k01-k05 ; imitations sur de vraies images de Jason, de Lucia, de la voiture rose, des montres, tatouages et vêtements ; braquage : vitrines cassées, bijouterie zéro étoile — escalier, garde, caméras —, masque de catcheur de Hamlet) ; titre source « 13 HIDDEN LOOKS » repéré dans k07 et retiré (corrigé) ; plus de crédit à l'écran ; lèvres OK 12/12 ; Vicky présente ; 2 appels à l'abonnement (≈ 55 s et fin) avec la raison concrète ; Shorts : 1 seul appel en fin, renvoi vers le guide, fin en boucle. Retirés faute d'images : histoire « sweat + bière », scène où Lucia imite Jason.",
     "dossier": "videos/guides/0812_fix_imitation",
     "disposition": "grand_gauche",
     "miniature": ("ON LES|IMITE ?!", "oeil"),
@@ -69,7 +69,7 @@ Vidéo humour : les prises de combat et la méthode du braquage viennent de joue
          "cartes": [(None, "Round 2", "LES|IMITATIONS", "Sunny commence", "oeil", "cyan"),
                     ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne montre", "ok", "rose")]},
         {"id": "k07", "chapitre": "Round 2 : les imitations", "pause": 1.0,
-         "extraits": [("jason", 0.0, 1.8), ("jason", 11.5, 15.8), ("focus", 52.0, 62.0), ("jason", 50.0, 51.8)],
+         "extraits": [("jason", 11.5, 15.8), ("jason", 0.0, 1.8), ("jason", 50.0, 51.8), ("focus", 52.0, 62.0)],
          "texte": "Je suis Jason. Je parle lentement. Je fronce les sourcils. Je marche comme si j'avais mal au dos. Un dernier coup, et après, on arrête. Promis. Pour la quatrième fois.",
          "cartes": [(None, "Sunny fait Jason", "UN DERNIER|COUP…", "Pour la 4e fois", "oeil", "jaune"),
                     ("Promis", "Sunny fait Jason", "PROMIS.", "(il ment)", "alerte", "rouge")]},
