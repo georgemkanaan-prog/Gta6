@@ -85,6 +85,8 @@ def main():
         p = V / "parties" / f"{s['id']}.mp4"
         if not p.exists():
             print("manque", p); continue
+        if s.get("sans_jeu") or not s.get("extraits"):     # règle absolue du 06/12
+            print(f"  ÉCHEC {s['id']} : cartes seules, aucun extrait du jeu -> NE PAS LIVRER")
         qui = s.get("voix", "sunny").upper()
         print(planche(p, f"{s['id']} [{qui}] à {t0:.0f}s", s["texte"], dossier / f"{s['id']}.jpg", a.pas))
         lv = levres(s["id"], V.name)

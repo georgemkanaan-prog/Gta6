@@ -85,6 +85,15 @@ def _abonne(sgt):
     return "abonne" in sgt["texte"].lower() or any("ABONNE" in (c[2] or "") for c in sgt.get("cartes", []))
 
 
+def verifier_extraits(G):
+    """RÈGLE ABSOLUE du 06/12 (Michelle) : chaque segment montre de VRAIS extraits du jeu sur la télé du studio.
+    Nos cartes peuvent compléter un extrait, jamais le remplacer. Pas d'extrait qui montre le sujet = sujet abandonné."""
+    fautes = [s["id"] for s in G["segments"]
+              if s.get("sans_jeu") or not s.get("extraits") or any(e[0] not in G.get("clips", {}) for e in s["extraits"])]
+    if fautes:
+        raise SystemExit(f"REFUSÉ (cartes seules interdites) : segments sans vrai extrait du jeu : {', '.join(fautes)}")
+
+
 def verifier_abonnement(G):
     """Consigne du 05/12 : guide = 1 appel vers 1 min + 1 à la fin ; Short = UN SEUL appel, à la fin (ajouté par shorts())."""
     segs = G["segments"]; t = 0.0; appels = []
@@ -103,6 +112,7 @@ def verifier_abonnement(G):
 
 
 def voix(G):
+    verifier_extraits(G)
     verifier_abonnement(G)
     if G.get("clips") and len({(v[4] if len(v) > 4 and v[4] else c) for c, v in G["clips"].items()}) < 2:
         print("ATTENTION monétisation : images d'une seule chaîne — ajouter au moins une autre source", flush=True)
@@ -154,6 +164,7 @@ def morceau_extrait(G, nom, a, b, sortie, carte=None, credit=True):
     Ancien cadrage (bande 4:3 zoomée) : G["cadrage"] = "bande".
     """
     from PIL import Image, ImageDraw, ImageFont
+    credit = False   # décision de Michelle (06/12) : plus aucun crédit à l'écran (les sources restent dans la description)
     chemin, y0, y1, flou = G["clips"][nom][:4]
     pseudo = (G["clips"][nom][4] if len(G["clips"][nom]) > 4 else None) or nom   # 5e champ : pseudo (None = nom) ; 6e : haut de la bande 4:3 (y)
     cred = sortie.with_suffix(".png")
@@ -303,8 +314,6 @@ def montage(G):
             bandeau = G["titre"]
         else:
             bandeau = f"Chapitre {contenu.index(s['chapitre']) + 1}/{len(contenu)} · {s['chapitre']}"
-        if not s.get("extraits") and G.get("clips") and not s.get("sans_jeu"):   # sans_jeu : nos cartes seules (pas d'image générique)
-            s["extraits"] = extraits_auto(G, i)
         if s.get("extraits") and not (m2.OUT / f"{sid}.mp4").exists():
             D = d + s.get("pause", 1.2) + 0.6
             ev = ecran(G, [(t, m2.C / p) for t, p in cartes], s["extraits"], D, S / "ecran" / f"{sid}.mp4")
@@ -499,7 +508,7 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
               "Les infos viennent de guides publiés et peuvent changer avec les mises à jour du jeu.",
               PERSOS(G) + " : avatar et voix générés par IA.",
-              "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. " + ("Studio et cartes dessinés ; images du jeu : extraits crédités ci-dessus." if G.get("clips") else "Aucune image du jeu : studio et cartes dessinés."),
+              "Vidéo de fan non affiliée à Rockstar Games ni à Take-Two Interactive. " + ("Studio et cartes dessinés ; images du jeu : extraits courts, son d'origine coupé, commentés ; sources ci-dessus." if G.get("clips") else "Aucune image du jeu : studio et cartes dessinés."),
               "👍 Si ce guide t'aide, abonne-toi : ça nous motive à continuer ! Un guide GTA 6 par jour, en français.",
               *credits_complets(G), G.get("hashtags", "#GTA6 #GTAVI #GTA6Fr"), "```", "",
               "**Tags**", "```", G["tags"], "```", "",

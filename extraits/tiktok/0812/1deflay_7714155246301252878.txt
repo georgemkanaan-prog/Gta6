@@ -1,0 +1,23 @@
+langue=en
+[  0.0-  3.3] Here's everything new that just got added in today's GTA 6 update.
+[  3.3-  6.6] So the first thing they ended up doing was patching the first person glitch, meaning you
+[  6.6-  9.1] could no longer use your phone to enter first person mode.
+[  9.1- 12.4] They also finally fixed the weather system, so if you've been stuck with the same weather
+[ 12.4- 16.5] throughout your entire playthrough and never gotten a storm, that should no longer happen.
+[ 16.5- 19.8] Rockstar also made changes to the police system, fixing issues where you would randomly
+[ 19.8- 22.3] receive wanted levels for absolutely no reason.
+[ 22.3- 25.9] So now if you go unnoticed during a bank or jewelry store heights in GTA 6, it
+[ 25.9- 27.5] should be way easier to get away.
+[ 27.5- 30.4] And if you've been depositing money into your buck me bank account but haven't been
+[ 30.4- 32.9] receiving any interest, that's now been fixed as well.
+[ 32.9- 36.7] They also fixed missing Ultimate Edition Rewards, clothing disappearing from your wardrobe,
+[ 36.7- 38.5] and pain sprays not being accessible.
+[ 38.5- 43.0] And unfortunately for Xbox players, Rockstar has officially patched the 60fps glitch.
+[ 43.0- 45.6] The next thing they fixed is about missing story missions.
+[ 45.6- 48.6] If your next story mission never showed up, Rockstar fixed several bugs that
+[ 48.6- 50.7] could leave you stuck across all chapters.
+[ 50.7- 53.7] If a die pack went off in your hands, the game could stop you from picking up
+[ 53.7- 54.8] the next dash bag.
+[ 54.8- 56.2] You can keep looting now.
+[ 56.2- 59.9] Also if you customized a weapon and couldn't bring it into a mission, Rockstar fixed that
+[ 59.9- 60.3] as well.
