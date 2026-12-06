@@ -1,0 +1,1 @@
+Numéro quatre : dans Jeu, mets la vitesse de déplacement sur courir, et pareil en combat. Stick à fond, ton perso court tout seul. Ta manette te dit merci.

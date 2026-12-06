@@ -1,0 +1,1 @@
+Numéro trois : juste en dessous, désactive le balancement de l'arme et les secousses de caméra, et mets les mouvements de caméra à zéro. Ta visée devient bien plus stable.

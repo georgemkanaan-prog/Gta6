@@ -1,0 +1,1 @@
+Numéro un : dans Affichage, l'intensité du flou cinétique est à trois par défaut. Mets-la à zéro : l'image devient bien plus nette en voiture.
