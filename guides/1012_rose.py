@@ -11,7 +11,7 @@ T = "extraits/tiktok/1012/"
 
 GUIDE = {
     "titre": "GTA 6 : la maison ROSE qui cache 120 000 $ ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits sur 6/6 segments (maison rose, portail, voiture rose, carte rose, flamants, Pay and Spray) ; lèvres OK 6/6 ; aucun texte source ; abonnement p05 + p06 ; 1 min 57 (Vicky seule). Short rose : maison et 120 000 $ dès 0 s, fin abonnement + boucle.",
     "dossier": "videos/guides/1012_rose",
     "disposition": "grand",
     "miniature": ("120 000 $|?!", "dollar"),

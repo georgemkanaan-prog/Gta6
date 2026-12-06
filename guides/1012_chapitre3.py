@@ -14,7 +14,7 @@ T = "extraits/tiktok/1012/"
 
 GUIDE = {
     "titre": "GTA 6 : ne finis PAS le chapitre 3 avant d'avoir vu ça ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits du jeu sur 10/10 segments (entrée par l'arrière, gilet, coffre 1819, armes, pick-up, chiens, poubelle/sans-abri) ; aucune carte seule ; lèvres OK 10/10 ; aucun titre/sous-titre/facecam source ; abonnement à ~1 min (h07) et à la fin (h10) ; 2 min 31. Short villa : accroche sur la villa dès 0 s, fin renvoi guide + abonnement + boucle.",
     "dossier": "videos/guides/1012_chapitre3",
     "disposition": "grand",
     "miniature": ("NE FINIS|PAS ?!", "alerte"),
