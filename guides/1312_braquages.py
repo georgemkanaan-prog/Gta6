@@ -14,7 +14,7 @@ T = "extraits/tiktok/1312/"
 
 GUIDE = {
     "titre": "GTA 6 : ne braque PAS de planque avant d'avoir vu ça ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits sur 9/9 segments (police devant la planque, carte La Cascara, explosif, voiture qui attend, pillage du coffre, supercar devant les flics, coffre de la Lombank à 118 800 $, mission de Yasmani, caméra, garage, changement de tenue) ; sous-titre incrusté de oll_ms repéré en b01 → bandeau ajouté sur ses extraits, re-rendu ; filigrane/popup de mislead masqués et sous-titres de 1deflay masqués ; lèvres OK 9/9 ; abonnement b05 (~45 s) + b09 ; 2 min 04. Shorts flics (« ne braque pas ») et fourgon : action dès 0 s, voix de Misha, fin renvoi guide + abonnement + boucle.",
     "dossier": "videos/guides/1312_braquages",
     "disposition": "grand",
     "miniature": ("LES FLICS|BRAQUENT ?!", "alerte"),
@@ -25,7 +25,7 @@ GUIDE = {
         "planque": (T + "oll_ms_7716295439590395158.mp4", 900, 1700, None, "oll_ms"),
         "fourgon": (T + "1deflay_7716126027776265486.mp4", 360, 1560, None, "1deflay"),
     },
-    "masques": {"flics": [(300, 470)], "fourgon": [(470, 600)]},
+    "masques": {"flics": [(300, 470)], "fourgon": [(470, 600)], "planque": [(900, 1000)]},
     "sources_noms": ["vidéos TikTok de mislead, oll_ms et 1deflay"],
     "hashtags": "#GTA6 #GTA6Braquage",
     "commentaire": "Laisser les flics faire le sale boulot ou braquer le fourgon ? Team Sunny ou team Vicky ? 💰👇",
@@ -36,7 +36,7 @@ GUIDE = {
 Méthodes trouvées par des joueurs : une mise à jour peut les changer.""",
     "segments": [
         {"id": "b01", "chapitre": "Intro", "pause": 0.5,
-         "extraits": [("planque", 7.5, 11.0), ("planque", 57.5, 62.0)],
+         "extraits": [("planque", 7.5, 10.0), ("planque", 57.5, 62.0)],
          "texte": "Dans GTA 6, les flics peuvent braquer à ta place. Tu prends le butin, et tu repars juste devant eux.",
          "cartes": [(None, "Astuce", "LES FLICS|BRAQUENT", "Toi, tu ramasses", "alerte", "rouge")]},
         {"id": "b02", "chapitre": "Les flics à ton service", "pause": 1.0, "voix": "vicky",

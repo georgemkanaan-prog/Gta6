@@ -12,7 +12,7 @@ T = "extraits/tiktok/1312/"
 
 GUIDE = {
     "titre": "GTA 6 : la Porsche de course UNIQUE cachée sur un circuit ?!",
-    "revue": "",
+    "revue": "✅ vrais extraits sur 9/9 segments (Porsche sur le circuit, cartes de Gellhorn, parc Supercars, saut sur la voiture, toit rigide, Pay 'n' Spray, conteneur jaune, Schafter S-Line, garage) ; sous-titres incrustés de 1deflay masqués, webcam et sous-titres de weissstudiode coupés (cadrage) ; lèvres OK 9/9 ; abonnement d06 (~45 s) + d09 ; 2 min 02. Shorts Porsche et AMG : voiture dès 0 s, fin renvoi guide + abonnement + boucle.",
     "dossier": "videos/guides/1312_porsche",
     "disposition": "grand",
     "miniature": ("PORSCHE|UNIQUE ?!", "alerte"),
