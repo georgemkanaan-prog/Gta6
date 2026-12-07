@@ -19,8 +19,8 @@ GUIDE = {
     "dossier": "videos/guides/1412_mysteres",
     "disposition": "grand",
     "miniature": ("NON|RÉSOLU ?!", "alerte"),
-    "miniature_image": ("gs", 81.0),
-    "miniature_y": 300,
+    "miniature_image": ("gs", 5.0),
+    "miniature_y": 400,
     "clips": {
         "gs": (I + "ig_Df_xpcmNYZ7.mp4", 240, 1680, None, "goodspawn_fr"),
         "pm": (T + "promaxpk01_7712405515363519758.mp4", 320, 1260, None, "promaxpk01"),

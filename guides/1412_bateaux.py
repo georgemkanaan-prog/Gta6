@@ -21,11 +21,11 @@ GUIDE = {
     "miniature_image": ("or", 22.5),
     "miniature_y": 350,
     "clips": {
-        "or": (I + "ig_DgdGUvpTdlE.mp4", 280, 1620, None, "zouna.gta"),
+        "or": (I + "ig_DgdGUvpTdlE.mp4", 290, 1110, None, "zouna.gta"),
         "yacht": (T + "oll_ms_7715080536896736534.mp4", 980, 1720, None, "oll_ms"),
         "pont": (T + "mrsprunkgta_7709882979438333198.mp4", 0, 1260, None, "mrsprunkgta"),
     },
-    "masques": {"or": [(570, 730), (1120, 1290), (1400, 1520)]},
+    "masques": {},
     "sources_noms": ["vidéos de zouna.gta (Instagram), oll_ms et mrsprunkgta (TikTok)",
                      "insider-gaming.com, gtabase.com, gta6.house (bateau en or)"],
     "hashtags": "#GTA6 #GTA6Bateau",
