@@ -1,0 +1,12 @@
+langue=en
+[  0.0-  3.4] I didn't expect this in GTA 6 and it took way longer than I thought.
+[  3.4-  6.8] I was just driving around when I came across a bridge that was already up.
+[  6.8- 10.4] First a sailboat went through, then the bells went off and the bridge started coming down.
+[ 10.4- 14.4] I just got back in my car when it stopped halfway because a yacht decided to come through
+[ 14.4- 15.4] too.
+[ 15.4- 18.3] I waited a whole minute for it to pass, but the cop next to me didn't look very
+[ 18.3- 19.3] patient.
+[ 19.3- 22.6] Finally the bridge closed and all the cars that were stuck on the other side started
+[ 22.6- 23.6] moving too.
+[ 23.6- 26.7] Turn on notifications, because next time I'm going to wait right in the middle
+[ 26.7- 27.4] of the bridge.

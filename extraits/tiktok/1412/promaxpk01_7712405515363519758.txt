@@ -1,0 +1,16 @@
+langue=en
+[  0.0-  6.2] There is an island in GTA 6 that no map marker takes you, and what someone left there is still unsolved.
+[  6.2- 12.3] On the pause map, it is just a lone speck of sand out in Leonida Bay, with no name on it and no marker pointing to.
+[ 12.3- 18.5] Take a boat out there, and you find a tiny island with a few palm trees and nothing else around it for miles.
+[ 18.5- 23.5] Someone was here before you, and they left a message spelled out in trash, seaweed, and driftwood.
+[ 23.5- 28.0] Three giant letters on the sand, S-O-S, the international call for help.
+[ 28.0- 34.0] But right next to it, spelled out in beer cans and bottles, a second message, hashtag send beer.
+[ 34.0- 38.0] Whoever was stranded here was not asking to be rescued, they were asking for more beer.
+[ 38.0- 44.0] And by the first letter of that S-O-S lying in the sand, there is a lost phone, and it still has chalk.
+[ 44.0- 49.5] Play the video on it, and you see the couple who left it, laughing and filming themselves on their own private island.
+[ 50.0- 55.0] Then the woman looks past the camera, something in the water catches her eye, and the recording cuts off.
+[ 55.0- 58.0] You never see what got them, and nobody has found them since.
+[ 58.0- 63.0] Search the whole island, the beach, the palms, the mangroves, and there is nothing else.
+[ 63.0- 65.0] No money, no loot, no answer.
+[ 65.0- 72.0] In real life, three sailors were once rescued after writing S-O-S in the sand, but here, nobody came.
+[ 72.0- 75.0] So would you sail out there to find out what was in the water?

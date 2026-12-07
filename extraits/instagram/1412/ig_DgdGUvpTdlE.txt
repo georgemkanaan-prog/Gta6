@@ -1,0 +1,9 @@
+langue=fr
+[  0.0-  3.1] Un bateau en or est caché dans GTA 6 et il est à toi.
+[  3.1-  6.3] Regarde, il dort sur sa remorque, dans un hangar des docks.
+[  6.3- 10.6] Entrepart la petite porte, mais fait vite, les ouvriers n'aiment pas les visiteurs.
+[ 10.6- 13.8] Derrière, ouvre les grandes portes, un pick-up t'attend.
+[ 13.8- 16.4] Recule dessus pour l'accrocher, puis sort le bateau.
+[ 16.4- 19.1] Recule jusqu'à l'eau, monte à bord, et voilà.
+[ 19.1- 21.6] Copte de ray, pont en bois et direction le large.
+[ 21.6- 23.4] Et toi, tu l'emmènes où ?
