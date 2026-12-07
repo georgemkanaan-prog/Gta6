@@ -11,7 +11,7 @@ T = "extraits/tiktok/1312/"
 
 GUIDE = {
     "titre": "GTA 6 : ne vole PAS de voiture de rassemblement avant d'avoir vu ça ?!",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits partout (oll_ms rassemblement + Jetta, 1deflay), sous-titres source masqués, seuls les sous-titres du jeu restent. Lèvres OK sur i01-i09. Abonnement à ~50 s et en fin, Short 51 s avec un seul appel final, renvoi au guide.",
     "dossier": "videos/guides/1312_inconduisibles",
     "disposition": "grand",
     "miniature": ("VOITURE|INTERDITE ?!", "alerte"),
