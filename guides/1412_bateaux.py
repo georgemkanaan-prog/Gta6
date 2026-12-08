@@ -25,7 +25,7 @@ GUIDE = {
         "yacht": (T + "oll_ms_7715080536896736534.mp4", 980, 1720, None, "oll_ms"),
         "pont": (T + "mrsprunkgta_7709882979438333198.mp4", 0, 1260, None, "mrsprunkgta"),
     },
-    "masques": {},
+    "masques": {"or": [(600, 710)]},
     "sources_noms": ["vidéos de zouna.gta (Instagram), oll_ms et mrsprunkgta (TikTok)",
                      "insider-gaming.com, gtabase.com, gta6.house (bateau en or)"],
     "hashtags": "#GTA6 #GTA6Bateau",

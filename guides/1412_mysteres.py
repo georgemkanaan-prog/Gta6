@@ -80,7 +80,7 @@ Mystères repérés par des joueurs : aucune explication officielle pour l'insta
          "texte": "Elle court vers ta voiture, et ton moteur ne redémarre plus. Des voix partout. Ce qui arrive ensuite, va le voir toi-même.",
          "cartes": [(None, "Attention", "MOTEUR|BLOQUÉ", "Des voix partout", "alerte", "jaune")]},
         {"id": "m11", "chapitre": "Ta théorie", "pause": 3.5, "voix": "vicky",
-         "extraits": [("pm", 2.5, 5.0), ("ws", 45.0, 48.0), ("gs", 72.5, 74.5)],
+         "extraits": [("pm", 2.5, 5.0), ("ws", 45.0, 48.0), ("gs", 74.2, 77.0)],
          "texte": "Alors, sur l'île : un requin, un alligator… ou les extraterrestres ? Team Sunny ou team Vicky ? Dis ta théorie en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
          "cartes": [(None, "Ta théorie", "REQUIN OU|ALIENS ?", "Team Sunny ou team Vicky", "alerte", "rose"),
                     ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne montre", "ok", "rose")]},
