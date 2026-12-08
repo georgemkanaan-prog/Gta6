@@ -14,7 +14,7 @@ T = "extraits/tiktok/1412/"
 
 GUIDE = {
     "titre": "GTA 6 : une montre en DIAMANTS à 1,2 M$… sur un BALCON ?!",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits sur 10/10 segments (villa, toit, balcon et montre en diamants, post-it 1976, coffre, AMG chromée ; banque Fleeca bloquée par des véhicules, entrée par derrière, coffre, flics dehors). Légendes et montant incrustés de la source masqués ou évités, filigrane masqué. Lèvres OK 10/10, Vicky présente. Abonnement à ~51 s et en fin. Shorts montre (luxe + prix + balcon) et « Ne braque pas » : hook dès 0 s, un seul appel final, renvoi au guide, boucle.",
     "dossier": "videos/guides/1412_diamant",
     "disposition": "grand",
     "miniature": ("1,2 M$|?!", "alerte"),
