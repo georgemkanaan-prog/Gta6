@@ -13,7 +13,7 @@ T = "extraits/tiktok/1412/"
 
 GUIDE = {
     "titre": "GTA 6 : un camion MILITAIRE dans ton garage ?! (l'actu du 14.12)",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits sur 9/9 segments (Patriot au hangar de South Point puis chez Moses, Lambo Tron chez Euroform et de nuit, bunker et alien, enlèvement, conteneur et Hermes de 1949). Titres source évités (début des clips), filigrane masqué sur la Lambo, légendes du conteneur masquées ; écran de fin refait sur les extraits relus. Lèvres OK 9/9, Vicky présente. Abonnement à ~45 s (a05) et en fin. Short Patriot « Ne vole pas » : hook dès 0 s, un seul appel final, renvoi au guide, boucle.",
     "dossier": "videos/guides/1412_actu",
     "disposition": "grand",
     "miniature": ("CAMION|MILITAIRE", "alerte"),
