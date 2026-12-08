@@ -292,10 +292,14 @@ def ecran(G, cartes, extraits, D, sortie, carte_d=None):
             fin = min(D, t + (carte_d or CARTE_D))
             if k + 1 < len(cartes): fin = min(fin, max(t + 1.0, cartes[k + 1][0]))
             if D - fin < 1.2: fin = D
-            nom, a, b = extraits[e % len(extraits)]; e += 1
-            a = max(0.0, min(a, b - (fin - t))) if fin - t > b - a else a
-            pieces.append(morceau_extrait(G, nom, a, a + (fin - t), tmp / f"c{len(pieces)}.mp4", carte=cartes[k][1], credit=not pieces))
-            t = fin; k += 1; continue
+            while t < fin - 0.05:                 # carte longue (écran de fin) : on enchaîne les extraits relus, sans
+                nom, a, b = extraits[e % len(extraits)]; e += 1      # remonter au début du clip (titres, légendes source)
+                f2 = min(fin, t + (b - a))
+                if fin - f2 < 1.0: f2 = fin
+                if f2 - t > b - a: a = max(0.0, b - (f2 - t))
+                pieces.append(morceau_extrait(G, nom, a, a + (f2 - t), tmp / f"c{len(pieces)}.mp4", carte=cartes[k][1], credit=not pieces))
+                t = f2
+            k += 1; continue
         nom, a, b = extraits[e % len(extraits)]; e += 1
         fin = min(D, t + (b - a))
         if k < len(cartes): fin = min(fin, cartes[k][0])
@@ -346,7 +350,7 @@ def montage(G):
     if G.get("clips") and not (m2.OUT / "zz_fin_ecran.mp4").exists():
         sil = S / "parties/silence.wav"; (S / "parties").mkdir(exist_ok=True)
         sf.write(sil, np.zeros(int(25 * m2.SR), np.float32) + 1e-5, m2.SR)
-        ev = ecran(G, [(0.0, m2.C / "fin.png")], extraits_choisis(G) or extraits_auto(G, 99, n=4), 25.6, S / "ecran" / "zz_fin.mp4", carte_d=25.6)
+        ev = ecran(G, [(0.0, m2.C / "fin.png")], extraits_choisis(G, n=10) or extraits_auto(G, 99, n=4), 25.6, S / "ecran" / "zz_fin.mp4", carte_d=25.6)
         parts.append(m2.partie("zz_fin_ecran", sil, "Abonne-toi • nouvelle vidéo tous les jours", clip=ev, son=0))
     else:
         parts.append(m2.ecran_fin(m2.OUT / "zz_fin_ecran.mp4"))
