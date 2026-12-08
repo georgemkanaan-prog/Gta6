@@ -14,7 +14,7 @@ I = "extraits/instagram/1412/"
 
 GUIDE = {
     "titre": "GTA 6 : un BATEAU EN OR caché… et il est à toi ?!",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits partout (hangar Forbes Marine, ponts levants, yacht de Bell Point). Extrait du bateau en or recadré pour sortir sous-titres et badge, textes du créateur sur la carte et le pick-up masqués, fin du Short refaite. Lèvres OK b01-b10, Sunny et Vicky. Abonnement à ~40 s et en fin, Shorts 53 s et 42 s avec un seul appel final et renvoi au guide.",
     "dossier": "videos/guides/1412_bateaux",
     "disposition": "grand",
     "miniature": ("BATEAU|EN OR ?!", "alerte"),

@@ -15,7 +15,7 @@ I = "extraits/instagram/1412/"
 
 GUIDE = {
     "titre": "GTA 6 : les mystères que PERSONNE n'a résolus ?!",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits partout (île SOS de 2 créateurs, toit de Washington Beach, route de Lummox), sous-titres et légendes source masqués, passage de carte refait (légende sur 2 lignes). Lèvres OK m01-m11, Vicky a peur, Sunny enquête. Abonnement à ~50 s et en fin, Short SOS 51 s avec un seul appel final et renvoi au guide.",
     "dossier": "videos/guides/1412_mysteres",
     "disposition": "grand",
     "miniature": ("NON|RÉSOLU ?!", "alerte"),
