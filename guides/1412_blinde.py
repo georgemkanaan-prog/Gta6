@@ -13,7 +13,7 @@ T = "extraits/tiktok/1412/"
 
 GUIDE = {
     "titre": "GTA 6 : une voiture PARE-BALLES gratuite… même l'armée n'y peut rien ?!",
-    "revue": "",
+    "revue": "Revu image par image : vrais extraits sur 10/10 segments (motards et garage des Hog Stars, toit, tables, voiture et Pay 'n' Spray, vitres touchées, base militaire de Mile Zero, tank, studio Sound for Sound et cabriolet). Légendes source masquées, disposition grand (plus d'éclats de carte dans le Short). Lèvres OK 10/10, Vicky présente. Abonnement à ~57 s (v06) et en fin. Short « Ne modifie pas » : hook dès 0 s, un seul appel final, renvoi au guide, boucle.",
     "dossier": "videos/guides/1412_blinde",
     "disposition": "grand",
     "miniature": ("PARE-|BALLES ?!", "alerte"),
