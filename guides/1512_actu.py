@@ -22,7 +22,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : ce qui est VRAI et ce qui est du VENT cette semaine (l'actu du 15.12)",
-    "revue": "",
+    "revue": "Revu image par image (34 segments + 2 Shorts) : aucun texte de source visible, légendes masquées, lèvres OK, titres des Shorts entiers. Seul texte : HUD et sous-titres du jeu.",
     "dossier": "videos/guides/1512_actu",
     "disposition": "grand",
     "miniature": ("VRAI OU|VENT ?!", "alerte"),
