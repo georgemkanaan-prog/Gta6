@@ -1,0 +1,1 @@
+Tu trouves un coffre. Retourne-toi : le code est écrit sur le mur, à côté du tableau. Chez ce joueur : sept, trois, un, neuf, neuf, sept.

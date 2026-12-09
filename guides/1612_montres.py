@@ -22,14 +22,14 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : les montres à 2 MILLIONS cachées dans le jeu (et OÙ les trouver)",
-    "revue": "",
+    "revue": "35 planches relues : vrais extraits du jeu sur chaque réplique (montre blanche, yacht, Patek, robot, Daytona, or rose, dressing), aucun texte de source visible, lèvres OK 35/35, voix de Sunny 100 % Misha (min 0,96). Corrigé : extrait de la Royal Oak blanche recadré (bout de menu coupé en bas).",
     "dossier": "videos/guides/1612_montres",
     "disposition": "grand",
     "miniature": ("2 MILLIONS|$ ?!", "horloge"),
     "miniature_image": ("bla", 3.0),
     "miniature_y": 800,
     "clips": {
-        "bla": (I + "ig_Dgk2nrtTRyF.mp4", 240, 1680, None, "HELLOO"),
+        "bla": (I + "ig_Dgk2nrtTRyF.mp4", 240, 1420, None, "HELLOO"),
         "yac": (T + "oll_ms_7715080536896736534.mp4", 950, 1800, None, "oll_ms"),
         "tro": (T + "oll_ms_7714482925194005782.mp4", 950, 1800, None, "oll_ms"),
         "ros": (T + "oll_ms_7713268536180755734.mp4", 950, 1800, None, "oll_ms"),

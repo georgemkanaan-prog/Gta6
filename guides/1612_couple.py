@@ -20,7 +20,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : maxe la relation Jason & Lucia en 1 HEURE (avant la fin du jeu)",
-    "revue": "",
+    "revue": "34 planches relues : vrais extraits sur chaque réplique (Quick Buck, tatouages, maillots, pouvoirs focus, Jason en trottinette, train), lèvres OK 34/34, voix de Sunny 100 % Misha (min 0,96). Corrigé : b07 montrait le titre incrusté du créateur, remplacé par la carte du Quick Buck.",
     "dossier": "videos/guides/1612_couple",
     "disposition": "grand",
     "miniature": ("RELATION|AU MAX ?!", "alerte"),
@@ -74,7 +74,7 @@ Astuces trouvées par des joueurs : une mise à jour peut les corriger.""",
          "cartes": [ABONNE]},
         # --- Méthode 1 : le coffre du Quick Buck
         {"id": "b07", "chapitre": "Méthode 1 : le coffre du Quick Buck", "pause": 1.0,
-         "extraits": [("qb", 0.0, 2.0), ("qb", 7.0, 10.0), ("qb", 27.0, 30.0)],
+         "extraits": [("qb", 14.0, 17.0), ("qb", 7.0, 9.8), ("qb", 27.0, 30.0)],
          "texte": "Méthode un. Va au Quick Buck de La Perle, la petite boutique de prêts. N'importe quel Quick Buck marche, tant qu'il a une porte de derrière et un coffre au fond.",
          "cartes": [(None, "Méthode 1", "LE QUICK BUCK", "Porte de derrière + coffre", "maison", "rouge")]},
         {"id": "b08", "chapitre": "Méthode 1 : le coffre du Quick Buck", "pause": 1.0, "voix": "vicky",
