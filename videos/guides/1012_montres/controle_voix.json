@@ -1,0 +1,43 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "w01": {
+   "similarite": 0.799,
+   "marque": "sunny (ancienne)",
+   "ok": false
+  },
+  "w03": {
+   "similarite": 0.816,
+   "marque": "sunny (ancienne)",
+   "ok": false
+  },
+  "w05": {
+   "similarite": 0.801,
+   "marque": "sunny (ancienne)",
+   "ok": false
+  },
+  "w07": {
+   "similarite": 0.792,
+   "marque": "sunny (ancienne)",
+   "ok": false
+  },
+  "w09": {
+   "similarite": 0.806,
+   "marque": "sunny (ancienne)",
+   "ok": false
+  }
+ },
+ "fichiers": {
+  "1012_montres_short_orrose.mp4": {
+   "ok": false,
+   "min_misha": 0.757,
+   "details": [
+    "w01 : pas la voix de Misha (0.80)",
+    "w03 : pas la voix de Misha (0.82)",
+    "w05 : pas la voix de Misha (0.80)",
+    "fin sunny_la_suite_complete_est_dans_la_video_lie : 0.76",
+    "  -> fin d'abonnement dans l'ANCIENNE voix : sunny_la_suite_complete_est_dans_la_video_liee_juste_en_.wav"
+   ]
+  }
+ }
+}

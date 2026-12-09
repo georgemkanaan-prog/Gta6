@@ -1,0 +1,49 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "d01": {
+   "similarite": 0.964,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "d03": {
+   "similarite": 0.975,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "d05": {
+   "similarite": 0.967,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "d07": {
+   "similarite": 0.963,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "d09": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1412_diamant.mp4": {
+   "ok": true,
+   "min_misha": 0.963,
+   "details": []
+  },
+  "1412_diamant_short_montre.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": []
+  },
+  "1412_diamant_short_braque.mp4": {
+   "ok": true,
+   "min_misha": 0.963,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.98"
+   ]
+  }
+ }
+}
