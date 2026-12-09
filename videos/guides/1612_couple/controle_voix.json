@@ -1,0 +1,109 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "b01": {
+   "similarite": 0.979,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b03": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b05": {
+   "similarite": 0.976,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b07": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b09": {
+   "similarite": 0.962,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b11": {
+   "similarite": 0.97,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b13": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b15": {
+   "similarite": 0.976,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b17": {
+   "similarite": 0.958,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b19": {
+   "similarite": 0.979,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b21": {
+   "similarite": 0.962,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b23": {
+   "similarite": 0.974,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b25": {
+   "similarite": 0.968,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b27": {
+   "similarite": 0.96,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b29": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b31": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b33": {
+   "similarite": 0.974,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1612_couple.mp4": {
+   "ok": true,
+   "min_misha": 0.958,
+   "details": []
+  },
+  "1612_couple_short_jason.mp4": {
+   "ok": true,
+   "min_misha": 0.972,
+   "details": []
+  },
+  "1612_couple_short_fin.mp4": {
+   "ok": true,
+   "min_misha": 0.97,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.98"
+   ]
+  }
+ }
+}
