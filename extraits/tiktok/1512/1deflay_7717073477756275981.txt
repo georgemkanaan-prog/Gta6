@@ -1,0 +1,24 @@
+langue=en
+[  0.0-  3.9] A brand new update just dropped today for GTA 6 and here's everything you need to know.
+[  3.9-  7.1] Starting off with one of the biggest changes, and I'm actually happy they did this, was
+[  7.1-  9.9] they finally patched the unlimited money glitch with a stash bag.
+[  9.9- 13.6] So now if you drop this stash bag and try to pick it up, your money will not duplicate.
+[ 13.6- 16.2] The second biggest fix in this update was the garage glitch.
+[ 16.2- 19.5] A lot of players were using it to skip straight to the Thrax, which is GTA's
+[ 19.5- 20.8] version of the Bugatti.
+[ 20.8- 24.1] You could get inside and grab the car before you'd even unlock the garage.
+[ 24.1- 27.1] So if you want the Thrax now, you've gotta do the flush tags mission.
+[ 27.1- 30.7] That means scanning all 10 tags and finishing the mission to unlock the garage.
+[ 30.7- 33.8] Speaking of cars, you know how you'd sometimes get stuck in Joey's mod shop?
+[ 33.8- 35.1] They finally fixed that.
+[ 35.1- 38.7] They also fixed a bug with wanted levels and your game should auto-save when it's supposed
+[ 38.7- 39.7] to now.
+[ 39.7- 42.3] If you got stuck on power play because the game won't let you take photos or flip
+[ 42.3- 44.8] the whiteboard, you can finally get past that part.
+[ 44.8- 47.7] And if you died during the cartel heist, the bag should still be in the van when
+[ 47.7- 48.7] you retry.
+[ 48.7- 51.1] They fixed that crash at the end of Fully Cater 2.
+[ 51.1- 53.8] They also fixed a glitch where your character would turn invisible.
+[ 53.8- 57.2] They also fixed a bug where pulling out your in-game phone can make you fall through the
+[ 57.2- 58.2] map.
+[ 58.2- 60.4] Make sure to share this video with your friends so let them know about this.

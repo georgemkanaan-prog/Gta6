@@ -1,0 +1,5 @@
+langue=en
+[  0.1-  3.1] Bye, stale police are inviting food lovers to clear up the camera.
+[  3.1-  4.1] I'm going to call you at seven o'clock.
+[  4.1-  7.1] I need to sign this.
+[  7.1-  8.1] I need to stop.

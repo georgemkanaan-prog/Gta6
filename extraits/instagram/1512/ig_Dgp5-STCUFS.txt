@@ -1,0 +1,4 @@
+langue=fr
+[  0.0-  7.4] GTA VI avec la neige c'est quand même magnifique ça arrive prochainement avec la mise à jour de noël parce que la neige est dans les fichiers du jeu
+[  7.4- 13.2] c'est pour ça que des personnes ont réussi à mettre la neige sur GTA VI donc ça veut dire que c'est prévu de la part de Rockstar
+[ 13.2- 17.2] n'hésitez pas à me dire en commentaire si vous êtes IP ou si ça vous fait ni chaud ni froid

@@ -1,0 +1,4 @@
+langue=en
+[  3.5-  6.1] Listen, young man, you're a real problem, aren't you?
+[  8.6- 10.1] Move along, let's go.
+[ 15.0- 17.0] An officer of the law is speech.
