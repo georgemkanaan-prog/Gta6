@@ -98,6 +98,13 @@ def main():
         f = RACINE / "livraison" / f"{nom}_{sh['nom']}.mp4"
         if f.exists():
             print(planche(f, f"SHORT {sh['nom']}", sh.get("titre_yt", ""), dossier / f"short_{sh['nom']}.jpg", 3.0, 240))
+    cv = V / "controle_voix.json"                          # 16/12 : Sunny = voix de Misha, réplique par réplique
+    if not cv.exists():
+        print("CONTRÔLE VOIX : pas fait -> NE PAS LIVRER (lancer studio/controle_voix.py avec venv_cb)")
+    else:
+        import json
+        for n, r in json.loads(cv.read_text())["fichiers"].items():
+            print(f"CONTRÔLE VOIX {n} : {'OK 100 % Misha' if r['ok'] else 'ÉCHEC -> NE PAS LIVRER'} (min {r['min_misha']:.2f})")
 
 
 if __name__ == "__main__":

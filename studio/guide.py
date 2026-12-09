@@ -17,6 +17,7 @@ Fichier guide : un module Python qui définit GUIDE = {
     "description": "...", "tags": "...", "sources": ["https://..."]}
 """
 import difflib
+import hashlib
 import importlib.util
 import json
 import os
@@ -118,15 +119,19 @@ def signature(qui):
     return VOIX_SUNNY if qui == "sunny" else qui
 
 
-def voix_misha(G, ids, abonne=None):
-    """Vrai si une réplique de Sunny de ces segments (ou la fin d'abonnement) est en voix de Misha."""
-    D = RACINE / G["dossier"] / "voix"
-    for sid in ids:
-        m = D / f"{sid}.voix"
-        if m.exists() and m.read_text().strip() in (VOIX_SUNNY, "misha"):
-            return True
-    return abonne == "sunny" and G.get("voix_sunny", "sunny") == "sunny" and all(
-        (D / f"{sid}.voix").exists() for sid in ids)
+def controle_voix(G, guide, fichiers=()):
+    """16/12 : chaque réplique de Sunny (et chaque fin en cache) doit avoir la signature de Misha (> 0,85),
+    vérifiée dans l'audio propre ET dans le fichier livré. Renvoie (ok, sortie texte)."""
+    r = subprocess.run([PY_CB, RACINE / "studio/controle_voix.py", guide, *sum((["--fichier", f] for f in fichiers), [])],
+                       cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf")}, capture_output=True, text=True)
+    sortie = "\n".join(l for l in r.stdout.splitlines() if "Warning" not in l)
+    return r.returncode == 0, sortie
+
+
+def voix_controlee(G, fichier):
+    """Résultat du contrôle automatique pour un fichier livré (None = pas contrôlé)."""
+    f = RACINE / G["dossier"] / "controle_voix.json"
+    return json.loads(f.read_text())["fichiers"].get(fichier) if f.exists() else None
 
 
 def voix(G):
@@ -138,8 +143,8 @@ def voix(G):
     for sgt in G["segments"]:
         txt, wav = D / f"{sgt['id']}.txt", D / f"{sgt['id']}.wav"
         qui = sgt.get("voix", "sunny"); marque = D / f"{sgt['id']}.voix"          # présentatrice : sunny ou vicky
-        if qui == "sunny":
-            qui = G.get("voix_sunny", "sunny")      # voix de Sunny à tester (ex. "misha"), visage inchangé
+        if G.get("voix_sunny", "sunny") != "sunny":   # 16/12 : UNE seule voix pour Sunny (Misha), pas d'essai
+            raise SystemExit("ERREUR voix : « voix_sunny » interdit, Sunny = voix de Misha partout")
         sig = signature(qui)                        # « sunny » sans marque = ancienne voix (avant le 06/12)
         if (not txt.exists() or txt.read_text().strip() != sgt["texte"].strip()
                 or (marque.read_text().strip() if marque.exists() else "sunny") != sig):
@@ -405,8 +410,11 @@ def fin_abonne_short(G, sh, k):
     texte = sh.get("fin") or ("La suite complète est dans la vidéo liée, juste en dessous. "
                               "Abonne-toi : chaque jour, un secret GTA 6 que personne ne montre. "
                               + sh.get("boucle", "Et retiens bien ça :"))
-    cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:50]
-    vq = G.get("voix_sunny", "sunny") if qui == "sunny" else qui        # voix à tester (ex. misha), visage inchangé
+    # 16/12 : clé = début lisible + empreinte du texte COMPLET (avant : 50 caractères -> la même fin, parfois dans
+    # l'ancienne voix, resservait pour des textes différents) ; la signature de voix est dans le nom.
+    cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:40]
+    cle += "_" + hashlib.sha1(texte.encode()).hexdigest()[:8]
+    vq = qui
     ABONNE_DIR.mkdir(parents=True, exist_ok=True)
     txt, wav = ABONNE_DIR / f"{signature(vq)}_{cle}.txt", ABONNE_DIR / f"{signature(vq)}_{cle}.wav"
     if not wav.exists():
@@ -419,7 +427,7 @@ def fin_abonne_short(G, sh, k):
                 break
     if not wav.exists():
         return None, None
-    nom = f"zz_abonne_{sh['nom']}"
+    nom = f"zz_abonne_{sh['nom']}_{signature(vq)}_{cle[-8:]}"     # partie en cache liée à la voix et au texte
     if (m2.OUT / f"{nom}.mp4").exists():
         return m2.OUT / f"{nom}.mp4", txt
     clip = None
@@ -524,10 +532,14 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
     n_short = 0
     for k, (G, prefixe) in enumerate(guides):
         V = RACINE / G["dossier"]; info = json.loads((V / "chapitres.json").read_text())
+        cv = voix_controlee(G, f"{prefixe}.mp4")
+        if not (cv and cv["ok"]):
+            raise SystemExit(f"NON LIVRÉ : {prefixe}.mp4 n'a pas passé le contrôle voix (Sunny = Misha)")
         L += ["---", "", f"## Vidéo {k + 1} : `{prefixe}.mp4` — {jj}/{mm} à {heures[k % len(heures)]}",
               f"Miniature : `{prefixe}_miniature.png` · durée {hms(info['duree'])}"
               + (f" · **{G['test']}** (à comparer dans les stats)" if G.get("test") else ""),
-              *([f"Auto-revue : {G['revue']}"] if G.get("revue") else []), "", "**Titre**", "```", G["titre"], "```",
+              *([f"Auto-revue : {G['revue']}"] if G.get("revue") else []),
+              f"Voix de Sunny contrôlée réplique par réplique : 100 % Misha (min {cv['min_misha']:.2f}, seuil 0,85)", "", "**Titre**", "```", G["titre"], "```",
               "", "**Description**", "```", G["description"].strip(), "", "⏱️ Chapitres"]
         L += [f"{hms(t)} {c}" for t, c in info["chapitres"]]
         L += ["", "Sources (guides consultés) : " + ", ".join(G.get("sources_noms", [])),
@@ -540,8 +552,10 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
               "**Commentaire à épingler**", "```", G.get("commentaire", "Et toi ? Réponds en commentaire, Sunny lit tout 👇"), "```", ""]
         for sh in G.get("shorts", []):
             h = heures_shorts[n_short % len(heures_shorts)]; n_short += 1
-            misha = voix_misha(G, sh["segments"], sh.get("abonne_voix", "sunny"))
-            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h}" + (" — **VOIX MISHA**" if misha else " — ancienne voix"),
+            cv = voix_controlee(G, f"{prefixe}_{sh['nom']}.mp4")
+            if not (cv and cv["ok"]):
+                raise SystemExit(f"NON LIVRÉ : {prefixe}_{sh['nom']}.mp4 n'a pas passé le contrôle voix (Sunny = Misha)")
+            L += [f"### Short : `{prefixe}_{sh['nom']}.mp4` — {jj}/{mm} à {h} — voix de Sunny contrôlée : 100 % Misha (min {cv['min_misha']:.2f})",
                   f"**Vidéo associée à lier dans Studio** : `{prefixe}.mp4` — « {G['titre']} »",
                   "**Titre**", "```", sh["titre_yt"], "```",
                   "**Description**", "```", sh["description"].strip(), f"👉 Le guide complet sur la chaîne : « {G['titre']} »"]
@@ -587,7 +601,15 @@ def main():
     else:
         dest.write_bytes(final.read_bytes())
     miniature(G, LIVRAISON / f"{prefixe}_miniature.png")
-    shorts(G, prefixe)
+    sortis = shorts(G, prefixe)
+    ok, rapport = controle_voix(G, sys.argv[1])       # 16/12 : sinon la vidéo n'est pas livrée
+    print(rapport, flush=True)
+    if not ok:
+        bloques = S / "bloques"; bloques.mkdir(exist_ok=True)
+        res = json.loads((RACINE / G["dossier"] / "controle_voix.json").read_text())["fichiers"]
+        for n, r in res.items():
+            if not r["ok"] and (LIVRAISON / n).exists():
+                (LIVRAISON / n).rename(bloques / n); print("NON LIVRÉ (voix) :", n, "->", bloques / n, flush=True)
     print("fini", prefixe, flush=True)
 
 
