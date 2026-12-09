@@ -1,0 +1,8 @@
+langue=en
+[  0.0-  4.3] What happens if you switch to Lucia right before a train hits Jason in GTA 6?
+[  4.3-  8.6] Surprisingly, the game still lets you switch characters, even in a deadly moment like this.
+[  8.6- 12.3] So while Lucia is just doing her own thing, what's actually happening to Jason?
+[ 12.3- 14.5] I couldn't wait, so I switched right back to him.
+[ 14.5- 18.2] But when I got back, Jason was standing exactly where I left him without a scratch,
+[ 18.2- 21.0] and the train that should have hit him just kept going down the tracks.
+[ 21.0- 23.0] Lucia saved his life without even knowing it.
