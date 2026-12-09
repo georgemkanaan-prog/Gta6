@@ -1,0 +1,1 @@
+Ramasse un type de marchandise jusqu'à obtenir un sac complet. Range-le dans ton coffre, et va chercher le suivant.

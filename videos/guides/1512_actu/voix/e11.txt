@@ -1,0 +1,1 @@
+Et un autre joueur montre une variante avec trois sacs, qui marche toujours après la mise à jour. On l'explique pas à pas dans notre guide pour se faire un million.

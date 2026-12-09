@@ -1,0 +1,1 @@
+Verdict : ni vrai ni faux. Ça dépend de la version du glitch. Teste-le chez toi, et dis-nous en commentaire si ça marche encore.
