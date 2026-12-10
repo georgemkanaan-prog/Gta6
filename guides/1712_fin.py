@@ -20,7 +20,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : ne lance PAS la dernière mission avant ÇA (la vraie fin, sans spoiler)",
-    "revue": "",
+    "revue": "23 planches + 2 fins de Shorts relues : vrais extraits sur chaque réplique (menus Relationship/Criminal Profile/Family Savings, carte Gellhorn, Euroform, livrées Cyberlines, Vitello de nuit), lèvres OK 23/23, un seul appel abonne par Short, voix de Sunny 100 % Misha (min 0,96). Corrigé : filigrane « @mislead » visible en haut des images Tron, extrait recadré (420 px) et 9 répliques refaites.",
     "dossier": "videos/guides/1712_fin",
     "disposition": "grand",
     "miniature": ("PAS LA FIN|AVANT ÇA ?!", "alerte"),
