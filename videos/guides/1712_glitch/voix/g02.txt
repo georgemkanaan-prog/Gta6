@@ -1,0 +1,1 @@
+On a tout vérifié : comment il marchait, ce que disent les tests après le patch, et le plan B pour gagner gros sans tricher. Reste jusqu'au bout, le verdict est à la fin. Enfin, presque.
