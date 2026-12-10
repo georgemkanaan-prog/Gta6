@@ -1,0 +1,1 @@
+Sauf que plusieurs sites l'ont retesté après la mise à jour. Leur verdict : la duplication de sac ne marche plus. Corrigé en silence.

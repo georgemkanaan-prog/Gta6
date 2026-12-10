@@ -1,0 +1,79 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "g01": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g03": {
+   "similarite": 0.966,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g05": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g07": {
+   "similarite": 0.983,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g09": {
+   "similarite": 0.971,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g11": {
+   "similarite": 0.982,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g12b": {
+   "similarite": 0.951,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g13": {
+   "similarite": 0.977,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g15": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g17": {
+   "similarite": 0.965,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "g19": {
+   "similarite": 0.984,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1712_glitch.mp4": {
+   "ok": true,
+   "min_misha": 0.951,
+   "details": []
+  },
+  "1712_glitch_short_vraifaux.mp4": {
+   "ok": true,
+   "min_misha": 0.966,
+   "details": []
+  },
+  "1712_glitch_short_receleur.mp4": {
+   "ok": true,
+   "min_misha": 0.965,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  }
+ }
+}
