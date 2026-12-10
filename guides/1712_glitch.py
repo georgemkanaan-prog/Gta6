@@ -20,7 +20,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : le glitch d'argent ILLIMITÉ marche encore ?! (VRAI ou FAUX après le patch)",
-    "revue": "",
+    "revue": "21 planches + 2 fins de Shorts relues : vrais extraits sur chaque réplique (sac de butin, menu Capacity, variante au sol, camionnettes Apollo, Tyrone), aucun badge ni filigrane (les bandeaux « Tyrone Bucked You » sont des notifications du jeu), lèvres OK 21/21, un seul appel abonne par Short, voix de Sunny 100 % Misha (min 0,95).",
     "dossier": "videos/guides/1712_glitch",
     "disposition": "grand",
     "miniature": ("ARGENT ILLIMITÉ|VRAI OU FAUX ?!", "dollar"),

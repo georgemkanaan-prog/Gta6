@@ -30,7 +30,7 @@ GUIDE = {
         "duo": ("extraits/instagram/1612/ig_DgnmMrCBNXz.mp4", 620, 1460, None, "fahim_clipz"),
         "ban": ("extraits/tiktok/1512/diez.gg_7717028329370471702.mp4", 0, 1920, None, "diez.gg"),
         "fin": (T + "mislead_7710933563843153166.mp4", 240, 1920, None, "mislead"),
-        "tro": (T + "mislead_7716401952883510542.mp4", 240, 1920, None, "mislead"),
+        "tro": (T + "mislead_7716401952883510542.mp4", 420, 1920, None, "mislead"),
         "qb": (T16 + "mislead_7716368991156997389.mp4", 420, 1920, None, "mislead"),
         "tat": (T16 + "mislead_7715950021371333902.mp4", 420, 1920, None, "mislead"),
     },
