@@ -135,6 +135,7 @@ PRONONCIATION = {
     r"\bYasmani\b": "Yasmani",
     r"\bPay'n'Spray\b": "Pé-ine-sprè",
     r"\bGellhorn\b": "Guèl-horne",
+    r"\bRaceway\b": "Réssouèï", r"\bAutomotive\b": "Ôtomotive", r"\bHot Together\b": "Hotte Tougaizeur", r"\bPegassi Vitello\b": "Pégassi Vitello",
     r"\bPfister Comet S2\b": "Pfister Comète S deux",
     r"\bComet S2\b": "Comète S deux",
     r"\bComet\b": "Comète",

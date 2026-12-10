@@ -1,0 +1,21 @@
+langue=en
+[  0.0-  4.6] GTA 6 has unlimited money, and all you do is drive away.
+[  4.6-  9.5] This teddy bear van prints cash again and again and again.
+[  9.5- 12.8] First, register a van and take it to Moses.
+[ 12.8- 16.9] Then drive to Apollo Aggregates, the big red warehouse
+[ 16.9- 18.8] full of sellable loot.
+[ 18.8- 22.0] Inside, you will find the teddy bear vans.
+[ 22.0- 24.0] Grab all the loot from the back.
+[ 24.0- 26.3] It is worth serious money.
+[ 26.3- 27.4] Now, the trick.
+[ 27.4- 30.6] Move the vans out of the way, switch to Lucia,
+[ 30.6- 32.5] then straight back to Jason.
+[ 32.5- 35.4] And look, more vans just appeared.
+[ 35.4- 36.7] That is the glitch.
+[ 36.7- 40.4] Stow a stash bag in your van, switch characters again,
+[ 40.4- 43.8] and you are literally duplicating the vans.
+[ 43.8- 48.2] Keep switching, keep looting until your van is completely full.
+[ 48.2- 51.5] Then call out another van and fill that one too.
+[ 51.5- 53.8] Then sell it all at Tyrone's.
+[ 53.8- 57.4] He paid $78,000 for one van.
+[ 57.4- 61.6] And he unlocks in Chapter 3, Unlimited Money.
