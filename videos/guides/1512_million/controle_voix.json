@@ -1,0 +1,124 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "m01": {
+   "similarite": 0.989,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m03": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m05": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m07": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m09": {
+   "similarite": 0.983,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m11": {
+   "similarite": 0.975,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m13": {
+   "similarite": 0.984,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m15": {
+   "similarite": 0.982,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m17": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m19": {
+   "similarite": 0.979,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m21": {
+   "similarite": 0.975,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m23": {
+   "similarite": 0.982,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m25": {
+   "similarite": 0.977,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m27": {
+   "similarite": 0.967,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m29": {
+   "similarite": 0.955,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m31": {
+   "similarite": 0.969,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m33": {
+   "similarite": 0.965,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m35": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m37": {
+   "similarite": 0.977,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m39": {
+   "similarite": 0.975,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1512_million.mp4": {
+   "ok": true,
+   "min_misha": 0.955,
+   "details": []
+  },
+  "1512_million_short_nounours.mp4": {
+   "ok": true,
+   "min_misha": 0.98,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.98"
+   ]
+  },
+  "1512_million_short_invincible.mp4": {
+   "ok": true,
+   "min_misha": 0.955,
+   "details": []
+  }
+ }
+}
