@@ -92,10 +92,12 @@ GUIDE = {
         {"nom": "short_oeuf", "titre": "L'ŒUF DE PÂQUES|CACHÉ EN HAUT", "segments": ["t01", "t02", "t03", "t04"],
          "titre_yt": "GTA 6 : le VRAI œuf de Pâques caché en haut de l'antenne (comment le trouver) 🥚 #shorts",
          "description": "L'antenne la plus haute de Vice-Dale, 7 minutes d'échelles, et un nid plein d'œufs peints. Enregistre ce guide. L'OVNI dans la vidéo liée.",
+         "insta": {"accroche": "Le VRAI œuf de Pâques caché en haut d'une antenne 🥚", "astuce": "Antenne radio la plus haute du comté de Vice-Dale, 6-7 min d'échelles, un nid plein d'œufs peints. Lance-en un du sommet…", "question": 'Tu as osé ? Raconte (sans spoiler) 👇', "hashtags": '#gta6 #gtavi #gta6fr #easteregg #gta6secrets #gaming'},
          "abonne_voix": "vicky", "boucle": "Et retiens bien :", "guide_lie": "1812_flash3"},
         {"nom": "short_ovni", "titre": "L'OVNI DU|STARLET MOTEL", "segments": ["o01", "o02", "o03", "o04", "o05"],
          "titre_yt": "GTA 6 : l'OVNI qui t'ENLÈVE près du Starlet Motel (comment le trouver) 👽 #shorts",
          "description": "2 h du matin, la voiture qui clignote, le code 4-3-4-3-1 et le lait. Enregistre ce guide. L'œuf de Pâques dans la vidéo liée.",
+         "insta": {"accroche": "L'OVNI qui t'enlève près du Starlet Motel 👽", "astuce": 'Seul, après 2 h du matin, cherche la voiture qui clignote. Dans le vaisseau : boîtier 4-3-4-3-1, pas la porte du milieu, apporte le lait à la machine.', "question": "Tu l'as déjà vu ? 👇", "hashtags": '#gta6 #gtavi #gta6fr #gta6ufo #easteregg #gta6secrets #gaming'},
          "abonne_voix": "sunny", "boucle": "Retiens bien :", "guide_lie": "1812_flash3"},
     ],
 }

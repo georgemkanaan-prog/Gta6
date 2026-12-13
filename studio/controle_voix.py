@@ -121,13 +121,14 @@ def controle(guide, fichiers, hf, signature=SIGNATURE):
         if not ok:
             erreurs_lignes.append(sid)
     if not fichiers:
-        fichiers = [RACINE / "livraison" / f"{prefixe}.mp4"] + [RACINE / "livraison" / f"{prefixe}_{sh['nom']}.mp4"
-                                                                 for sh in G.get("shorts", [])]
+        fichiers = [RACINE / "livraison" / f"{prefixe}.mp4"] + [RACINE / "livraison" / f"{prefixe}_{sh['nom']}{v}.mp4"
+                                                                 for sh in G.get("shorts", []) for v in ("", "_insta")]
     candidats = sorted(ABONNE.glob("*.wav"))
     for f in map(Path, fichiers):                          # 2. chaque fichier livré, réplique par réplique
         if not f.exists():
             continue
-        sh = next((s for s in G.get("shorts", []) if f.stem.endswith("_" + s["nom"])), None)
+        tige = f.stem[:-len("_insta")] if f.stem.endswith("_insta") else f.stem   # Reel Instagram = même Short
+        sh = next((s for s in G.get("shorts", []) if tige.endswith("_" + s["nom"])), None)
         attendues = sh["segments"] if sh else list(voixde)
         ec = Ecoute(f); det = []; mini = 1.0; ok = True
         for sid in attendues:

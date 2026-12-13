@@ -402,14 +402,19 @@ ABONNE_DROLES = [   # consigne du 05/12 : UN appel, à la fin du Short, court et
 ]
 
 
-def fin_abonne_short(G, sh, k):
-    """Fin du Short : UNE phrase drôle d'abonnement (voix générée une fois, gardée dans studio/assets/abonne)."""
+def fin_abonne_short(G, sh, k, insta=False):
+    """Fin du Short : UNE phrase drôle d'abonnement (voix générée une fois, gardée dans studio/assets/abonne).
+    insta=True (13/12, compte Instagram) : variante Reel sans mention YouTube ni « vidéo liée » : « Suis Leonida Live »."""
     # consigne du 06/12 (analyse 28 j) : renvoi vers le guide lié + UNE raison concrète de s'abonner + phrase qui
     # rejoint la 1re réplique (boucle). "fin" = texte complet imposé ; "boucle" = amorce qui mène à la 1re phrase.
     qui = sh.get("abonne_voix", "sunny")
-    texte = sh.get("fin") or ("La suite complète est dans la vidéo liée, juste en dessous. "
-                              "Abonne-toi : chaque jour, un secret GTA 6 que personne ne montre. "
-                              + sh.get("boucle", "Et retiens bien ça :"))
+    if insta:
+        texte = sh.get("fin_insta") or ("Enregistre ce Reel, et suis Leonida Live : chaque jour, un secret GTA 6 "
+                                        "que personne ne montre. " + sh.get("boucle", "Et retiens bien ça :"))
+    else:
+        texte = sh.get("fin") or ("La suite complète est dans la vidéo liée, juste en dessous. "
+                                  "Abonne-toi : chaque jour, un secret GTA 6 que personne ne montre. "
+                                  + sh.get("boucle", "Et retiens bien ça :"))
     # 16/12 : clé = début lisible + empreinte du texte COMPLET (avant : 50 caractères -> la même fin, parfois dans
     # l'ancienne voix, resservait pour des textes différents) ; la signature de voix est dans le nom.
     cle = re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", texte.lower()).encode("ascii", "ignore").decode())[:40]
@@ -427,7 +432,7 @@ def fin_abonne_short(G, sh, k):
                 break
     if not wav.exists():
         return None, None
-    nom = f"zz_abonne_{sh['nom']}_{signature(vq)}_{cle[-8:]}"     # partie en cache liée à la voix et au texte
+    nom = f"zz_{'suis' if insta else 'abonne'}_{sh['nom']}_{signature(vq)}_{cle[-8:]}"  # en cache : voix + texte
     if (m2.OUT / f"{nom}.mp4").exists():
         return m2.OUT / f"{nom}.mp4", txt
     clip = None
@@ -435,20 +440,20 @@ def fin_abonne_short(G, sh, k):
         ext = extraits_choisis(G, set(sh["segments"]), n=8)
         clip = ecran(G, [], (ext[-1:] if ext else extraits_auto(G, 50, n=1)), m2.duree(wav) + 1.4, S / "ecran" / f"abonne_{Path(G['dossier']).name}_{k}.mp4")
     kw = {"clip": clip, "son": 0} if clip else {"cartes": [(0, "fin.png")]}
-    return m2.partie(nom, wav, "Abonne-toi !", gaps=[(99, 0.8)], presentatrice=qui, **kw), txt
+    return m2.partie(nom, wav, "Suis Leonida Live !" if insta else "Abonne-toi !", gaps=[(99, 0.8)], presentatrice=qui, **kw), txt
 
 
 def shorts(G, prefixe):
     V = RACINE / G["dossier"]; sortis = []
-    for k, sh in enumerate(G.get("shorts", [])):
-        out = LIVRAISON / f"{prefixe}_{sh['nom']}.mp4"
+    for k, sh, insta in [(k, sh, i) for k, sh in enumerate(G.get("shorts", [])) for i in (False, True)]:
+        out = LIVRAISON / f"{prefixe}_{sh['nom']}{'_insta' if insta else ''}.mp4"   # _insta : Reel Instagram
         if out.exists():
             sortis.append(out); continue
         args = [S / "venv/bin/python", RACINE / "studio/short.py", "--sortie", out, "--titre", sh["titre"]]
         for sid in sh["segments"]:
             p = V / "parties" / f"{sid}.mp4"
             args += ["--passage", f"{p}:0:{m2.duree(p)}", "--texte", V / "voix" / f"{sid}.txt"]
-        fin, ftxt = fin_abonne_short(G, sh, k + sum(map(ord, G["dossier"])))
+        fin, ftxt = fin_abonne_short(G, sh, k + sum(map(ord, G["dossier"])), insta=insta)
         if fin:                                    # UN seul appel à l'abonnement, à la fin (05/12 et 06/12)
             args += ["--passage", f"{fin}:0:{m2.duree(fin)}", "--texte", ftxt]
         subprocess.run([str(a) for a in args], cwd=RACINE, env={**os.environ, "HF_HOME": str(S / "hf"),
@@ -523,6 +528,30 @@ def credits_complets(G):
     return L + [""]
 
 
+def reel_instagram(G, sh, prefixe, noms):
+    """13/12 (compte Instagram de Michelle) : section « Instagram Reel » de la fiche. Même Short 9:16, fin « Suis Leonida
+    Live » (fichier _insta.mp4, contrôlé comme le Short), légende courte : accroche + prix/astuce + « Enregistre ce Reel »
+    + question ; 5 à 8 hashtags ; aucune mention de YouTube."""
+    f = f"{prefixe}_{sh['nom']}_insta.mp4"
+    if not (LIVRAISON / f).exists():
+        return []
+    cv = voix_controlee(G, f)
+    if not (cv and cv["ok"]):
+        raise SystemExit(f"NON LIVRÉ : {f} n'a pas passé le contrôle voix (Sunny = Misha)")
+    ig = sh.get("insta") or {}
+    accroche = ig.get("accroche") or re.sub(r"\s*#shorts\s*$", "", sh["titre_yt"]).strip()
+    astuce = ig.get("astuce") or re.sub(r"[^.!?]*(vidéo liée|chaîne)[^.!?]*[.!?]?", "", sh["description"]).strip()
+    question = ig.get("question") or "Et toi, tu l'as déjà testé ? Dis-le en commentaire 👇"
+    v = G.get("clips", {})
+    credits = ", ".join(dict.fromkeys(f"@{v[n][4]}" for n in noms if n in v and len(v[n]) > 4 and v[n][4]))
+    tags = ig.get("hashtags") or "#gta6 #gtavi #gta6fr #gta6tips #gaming #jeuxvideo #leonidalive"
+    return [f"#### Instagram Reel : `{f}` — même heure que le Short (ou juste après) — voix de Sunny contrôlée : 100 % Misha (min {cv['min_misha']:.2f})",
+            "Fin « Suis Leonida Live » (aucune mention YouTube). Couverture : 1re image du Reel.",
+            "**Légende**", "```", accroche, astuce, "📌 Enregistre ce Reel pour l'avoir sous la main.", question,
+            (f"🎮 Images : {credits}, merci à eux ! " if credits else "") + "Voix et avatar IA, fan non affilié à Rockstar Games.",
+            "", tags, "```", ""]
+
+
 def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_shorts=("12:00", "16:00", "14:00 (bonus)", "22:00 (bonus)"), lot=None):
     """Écrit livraison/publication_JJMM.md (JJMM = jour de livraison) ; planning proposé pour `jour_pub` (JJMM)."""
     jj, mm = (jour_pub or date)[:2], (jour_pub or date)[2:]
@@ -563,10 +592,12 @@ def publier(date, guides, jour_pub=None, heures=("18:00", "20:00"), heures_short
             noms = [n for sid in sh["segments"] for e in segs[sid].get("extraits", []) for n in [e[0] if isinstance(e, (list, tuple)) else e]]
             if noms:
                 v = G["clips"]
-                L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 and v[n][4] else n}" for n in noms if n in v)) + " (TikTok), merci à eux !"]
+                plates = sorted({"Instagram" if "instagram/" in str(v[n][0]) else "TikTok" for n in noms if n in v})
+                L += ["🎮 Images : " + ", ".join(dict.fromkeys(f"@{v[n][4] if len(v[n]) > 4 and v[n][4] else n}" for n in noms if n in v)) + f" ({'/'.join(plates)}), merci à eux !"]
             L += [PERSOS(G) + " (avatar et voix IA). Vidéo de fan non affiliée à Rockstar Games.",
                   "👍 Abonne-toi si ça t'aide, ça nous motive à continuer !",
                   (G.get("hashtags", "#GTA6") + " #shorts"), "```", ""]
+            L += reel_instagram(G, sh, prefixe, noms)
     nom = f"publication_{date}" + (f"_lot{lot}" if lot else "") + ".md"
     (LIVRAISON / nom).write_text("\n".join(L))
     print(LIVRAISON / nom)
@@ -588,9 +619,12 @@ def main():
     G = charger(sys.argv[1]); prefixe = Path(sys.argv[1]).stem
     LIVRAISON.mkdir(exist_ok=True)
     voix(G)
-    final = montage(G)
     dest = LIVRAISON / f"{prefixe}.mp4"
-    if final.stat().st_size > 95e6:
+    deja = dest.exists()                               # 13/12 : vidéo déjà livrée -> on ne fait que les Shorts/Reels
+    final = dest if deja else montage(G)
+    if deja:
+        pass
+    elif final.stat().st_size > 95e6:
         m2.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
                 "-c:a", "copy", "-movflags", "+faststart", dest])
         if dest.stat().st_size > 95e6:              # grand écran plein d'images : débit cible pour rester < 95 Mo
@@ -600,7 +634,8 @@ def main():
                     "-movflags", "+faststart", dest])
     else:
         dest.write_bytes(final.read_bytes())
-    miniature(G, LIVRAISON / f"{prefixe}_miniature.png")
+    if not deja:
+        miniature(G, LIVRAISON / f"{prefixe}_miniature.png")
     sortis = shorts(G, prefixe)
     ok, rapport = controle_voix(G, sys.argv[1])       # 16/12 : sinon la vidéo n'est pas livrée
     print(rapport, flush=True)
