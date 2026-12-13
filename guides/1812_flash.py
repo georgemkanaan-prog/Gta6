@@ -17,7 +17,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : les 6 moments les plus FOUS de la semaine ?! (caddie, robots, scooter…)",
-    "revue": "",
+    "revue": "34 planches + 6 fins de Shorts/Reels relues : vrais extraits sur chaque réplique (caddie, entrepôt des robots, Jason en scooter, pont des arnaqueurs, panier depuis le toit, BMX sur la supercar), lèvres OK 34/34, un seul appel abonne par Short, fin « Suis Leonida Live » sur les Reels, voix de Sunny 100 % Misha (min 0,95). Corrigé : webcam du streamer et sa légende « UN CADDIE ?? » visibles en i01 et c03 (extrait décalé à 60,8 s, ce qui évite aussi un sous-titre grossier du jeu).",
     "dossier": "videos/guides/1812_flash",
     "disposition": "grand",
     "miniature": ("JASON|AU CADDIE ?!", "alerte"),
