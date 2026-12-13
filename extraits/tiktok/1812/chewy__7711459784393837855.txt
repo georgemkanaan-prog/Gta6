@@ -1,0 +1,66 @@
+langue=en
+[  0.0-  2.9] What the hell is that? UFO!
+[  5.9-  6.6] Uh-oh.
+[  9.6- 10.4] What's happening?
+[ 10.7- 11.6] Are those eggs?
+[ 12.2- 13.2] Okay.
+[ 14.6- 16.2] Oh, what the hell?
+[ 20.1- 20.9] Eggs!
+[ 21.2- 26.0] Oh!
+[ 29.1- 30.0] Oh, oh, oh!
+[ 30.0- 31.3] Okay, don't get close to them.
+[ 33.2- 33.9] Fuck it.
+[ 36.0- 36.7] Whoa!
+[ 37.4- 38.0] Oh!
+[ 43.2- 44.3] Throw into the light!
+[ 46.4- 48.0] What? Another hallway?
+[ 48.3- 49.3] That looks like Earth.
+[ 49.3- 50.3] What the heck?
+[ 50.3- 51.3] Is that Paris?
+[ 51.8- 52.3] No.
+[ 52.6- 53.6] Where is it? Yeah.
+[ 56.5- 57.3] No, it's not.
+[ 57.3- 59.3] Oh my gosh, we probably have to go there.
+[ 59.5- 61.0] Might be where the alien is!
+[ 61.3- 62.4] So, some tower?
+[ 63.2- 64.0] Little puzzle?
+[ 64.0- 65.0] What the?
+[ 65.0- 66.0] What the?
+[ 67.0- 68.0] What the?
+[ 69.7- 70.5] Oh, oh, oh, oh!
+[ 70.5- 71.3] No, no, no, no!
+[ 71.7- 72.8] What is going on?
+[ 73.1- 73.9] Hey guys!
+[ 74.2- 75.9] Um, where are we?
+[ 77.4- 78.0] What?
+[ 79.4- 80.4] What is in the bottle?
+[ 80.7- 81.4] Milk.
+[ 82.6- 85.7] Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, back off!
+[ 85.7- 86.7] This is mine.
+[ 89.7- 91.1] Men in black type shit.
+[ 93.0- 94.0] Oh.
+[ 94.2- 96.1] No fucking way.
+[ 97.3- 98.8] E.T. phone home!
+[ 99.2-100.4] E.T. phone home!
+[100.7-102.1] I think I, uh,
+[103.1-105.5] gotta get you out of here.
+[107.6-108.6] Uh-oh.
+[108.9-109.5] Uh-oh.
+[110.2-111.1] Gas release?
+[111.1-112.1] Oh, we gotta go, we gotta go.
+[112.3-113.3] Gas release!
+[113.6-114.6] Come on!
+[116.9-126.6] Oh, ET phone home, ET phone home.
+[126.6-148.1] Hey buddy, yes, we saved him.
+[148.1-150.1] Max stamina, max focus, increase,
+[150.1-152.2] max health increase, focus buffed, uh-oh.
+[152.2-154.0] Hey, you're not permitted to be here.
+[154.0-164.2] What, what, what the, thank you.
+[164.3-165.8] Is that the man in black?
+[165.8-168.2] What, thank you so much.
+[168.2-169.2] Thank you very much.
+[169.2-172.9] Um, maybe, maybe, maybe, thank you, thank you.
+[172.9-174.6] I'll see you, I'll see you, should I flash me?
+[174.6-178.2] I'll flash mine at them too.
+[178.2-180.7] Beep, beep, beep, beep, beep, beep, beep, beep, beep.
+[180.7-182.1] Thank you so much, thank you.

@@ -1,0 +1,8 @@
+langue=en
+[  0.1-  4.1] Rockstar hid an actual Easter egg in GTA 6.
+[  4.1-  7.1] Climb the tallest radio tower in Vice Dale County.
+[  7.1- 10.1] It's 6 to 7 minutes of ladders.
+[ 10.1- 14.1] At the top, there's a giant nest full of painted eggs.
+[ 14.1- 17.1] Pick one up and throw it off the tower.
+[ 17.1- 19.1] I won't spoil what happens.
+[ 19.1- 21.1] Go try it!
