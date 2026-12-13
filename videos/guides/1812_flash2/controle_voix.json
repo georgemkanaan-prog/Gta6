@@ -1,0 +1,91 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "i01": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "v01": {
+   "similarite": 0.976,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "v03": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "v05": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m02": {
+   "similarite": 0.942,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "m04": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "k02": {
+   "similarite": 0.957,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "k04": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "f01": {
+   "similarite": 0.967,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "f03": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z01": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1812_flash2.mp4": {
+   "ok": true,
+   "min_misha": 0.942,
+   "details": []
+  },
+  "1812_flash2_short_vercetti.mp4": {
+   "ok": true,
+   "min_misha": 0.976,
+   "details": []
+  },
+  "1812_flash2_short_montre.mp4": {
+   "ok": true,
+   "min_misha": 0.942,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.98"
+   ]
+  },
+  "1812_flash2_short_irak.mp4": {
+   "ok": true,
+   "min_misha": 0.957,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  },
+  "1812_flash2_short_fps.mp4": {
+   "ok": true,
+   "min_misha": 0.967,
+   "details": []
+  }
+ }
+}
