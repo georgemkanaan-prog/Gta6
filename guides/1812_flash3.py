@@ -17,7 +17,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : l'OVNI, l'œuf de Pâques et la supercar en OR que Rockstar a CACHÉS ?!",
-    "revue": "",
+    "revue": "16 planches + 3 fins de Shorts/Reels relues : vrais extraits sur chaque réplique (nid d’œufs en haut de l’antenne, OVNI et carte de Kelly County, boîtier 4-3-4-3-1, vaches, supercar dorée sur la rampe de Crimson Palms, SUV Cash Talks), aucun badge ni filigrane (les invites « Aufheben/Steuerung » sont celles du jeu), lèvres OK 16/16, un seul appel abonne par Short, fin « Suis Leonida Live » sur les Reels, voix de Sunny 100 % Misha (min 0,96).",
     "dossier": "videos/guides/1812_flash3",
     "disposition": "grand",
     "miniature": ("L'OVNI|CACHÉ ?!", "alerte"),

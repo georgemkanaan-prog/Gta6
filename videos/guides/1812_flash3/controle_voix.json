@@ -1,0 +1,91 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "i01": {
+   "similarite": 0.961,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "t01": {
+   "similarite": 0.979,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "t03": {
+   "similarite": 0.964,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "a01": {
+   "similarite": 0.98,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "o02": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "o04": {
+   "similarite": 0.968,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "l01": {
+   "similarite": 0.973,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "l03": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z01": {
+   "similarite": 0.977,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1812_flash3.mp4": {
+   "ok": true,
+   "min_misha": 0.961,
+   "details": []
+  },
+  "1812_flash3_short_oeuf.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": []
+  },
+  "1812_flash3_short_oeuf_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": []
+  },
+  "1812_flash3_short_ovni.mp4": {
+   "ok": true,
+   "min_misha": 0.968,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  },
+  "1812_flash3_short_ovni_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.968,
+   "details": [
+    "fin sunny_misha_rapide_enregistre_ce_reel_et_suis : 0.97"
+   ]
+  },
+  "1812_flash3_short_or.mp4": {
+   "ok": true,
+   "min_misha": 0.973,
+   "details": []
+  },
+  "1812_flash3_short_or_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.973,
+   "details": []
+  }
+ }
+}
