@@ -1,0 +1,43 @@
+langue=en
+[  0.0-  4.9] GTA 6 does not have a first-person view option, but in this video I will show you a secret
+[  4.9-  7.3] way of enabling it before it is released.
+[  7.3- 10.6] And yes, you have full visibility in first person, so use wisely.
+[ 10.6- 15.1] GTA 5 was the first game from Rockstar to feature a full first-person view, but for
+[ 15.1- 19.3] some reason they did not include this as standard for GTA 6.
+[ 19.3- 23.3] The gameplay you are watching right now is from GTA 6 using the method I will show
+[ 23.3- 27.6] you today, and so the ability to do this is there, but they have removed the
+[ 27.6- 32.4] default option to enter into this view, likely because it is not quite ready.
+[ 32.4- 37.2] They may also be waiting for the online version to be released so they can showcase this officially.
+[ 37.2- 40.8] However we have a glitch that will bypass this and allow you to use the first-person mode
+[ 40.8- 41.8] right now.
+[ 41.8- 45.5] To do this, you will need to change one setting, so open up the settings then head
+[ 45.5- 46.9] over to controller.
+[ 46.9- 50.3] Find the section called touchpad button and switch this to camera.
+[ 50.3- 53.8] This will let you swap your camera view by pressing the select button on Xbox or
+[ 53.8- 55.9] touchpad button on PlayStation.
+[ 55.9- 59.8] Now you have this setting set up, get into any car as this cannot be done without being
+[ 59.8- 61.2] sad in the car.
+[ 61.2- 64.4] This part is important so make sure you are listening carefully as I don't want any
+[ 64.4- 67.9] haters in the comments saying it isn't working when they are just pushing the wrong
+[ 67.9- 68.9] buttons.
+[ 68.9- 72.7] I will go over the PlayStation method first, then Xbox after.
+[ 72.7- 76.3] Start with bring your phone up by pressing up on the D-pad while in a car.
+[ 76.3- 80.3] For PlayStation, hold the touchpad button and circle at the same time then release
+[ 80.3- 84.5] them both at the same time, then immediately tap the same buttons once.
+[ 84.5- 88.5] So hold both buttons together and then let go and immediately tap them.
+[ 88.5- 93.4] For Xbox, hold the select button and B at the same time then release them both at the same
+[ 93.4- 96.7] time then immediately tap the same buttons once.
+[ 96.7-101.2] So hold both buttons together and then let go and immediately tap them.
+[101.2-104.1] Make sure you are in a car and looking at your phone when doing this and you have
+[104.1-106.5] the setting changed which I went through earlier.
+[106.5-111.1] If done correctly, you will now be in first-person view and can roam around freely.
+[111.1-114.6] If you want to get out of this view, there are a few ways of doing so.
+[114.6-118.8] You can either load game up from a previously saved version, so make sure to save game before
+[118.8-119.8] you enter.
+[119.8-123.7] Or you can go to a fuel station and repair your vehicle, which will restart your view
+[123.7-125.9] or even interact with a mirror.
+[125.9-128.6] As once you come out, it will reset your view.
+[128.6-132.5] You can pretty much get out of this view anyway, that includes interacting with something
+[132.5-135.3] that will change your camera perspective in a cutscene.
+[135.3-138.7] I hope you enjoy this new view of life, please share this with your friends and
+[138.7-142.1] make sure to follow for more GTA 6 glitches and tutorials.

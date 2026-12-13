@@ -121,6 +121,7 @@ PRONONCIATION = {
     r"\bAshore\b": "A-chor",
     r"\bRolex\b": "Rolèx",
     r"\bCatalan Key\b": "Catalane Ki",
+    r"\bCatalanquilla\b": "Catalanne-kiya",
     r"\bPatriot\b": "Pétriote", r"\bSouth Point\b": "Saouth Poïnte", r"\bAmbrosia\b": "Ambrozia", r"\bHog Stars\b": "Hog Starz",
     r"\bSound for Sound\b": "Saound for Saound", r"\bEuroform\b": "Euroforme", r"\bCyberlines\b": "Saïbeur-laïnz", r"\bTron\b": "Trone",
     r"\bHermes\b": "Ermès", r"\bVitello\b": "Vitello",

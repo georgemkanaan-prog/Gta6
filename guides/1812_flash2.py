@@ -1,0 +1,153 @@
+"""FLASH 2 (13/12, croissance) : 4 Shorts sur ce qui est viral maintenant, format « post Lexus » (prix exact en $ dans le
+titre, promesse « comment le trouver », étapes courtes, « enregistre ce guide »).
+1) Portail de Vice City → chemise et moto de Tommy Vercetti ; 2) montre en diamants à plus d'1,1 M$ posée sur un balcon
+(remplace le « trésor à 200 000 $ » : le reel transmis est à accès restreint, non contourné) ; 3) GTA 6 interdit en Irak ;
+4) glitch de la vue à la première personne : VRAI ou FAUX après le patch (verdict : corrigé le 8/12, aucune méthode qui marche
+depuis selon les sites).
+
+Sources : 1deflay (TikTok, portail : tour de Key Lento, 12 sous-stations LPL dans l'ordre, pas de voyage rapide, code
+« Life is Passing Me By », SMS, réacteur 19 h-6 h, Kent Paul) ; weissstudiode (TikTok, la moto) ; diez.gg (TikTok, villa de
+Catalanquilla : montre à 1 174 280 $ sur la table du balcon, coffre code 1976 ≈ 20 000 $) ; mislead et qndzy (TikTok,
+glitch du garage et du téléphone). Web : playstationtrophies, pushsquare, VGC, insider-gaming (portail) ; unn.ua,
+canadianinquirer.net, endgametools, gamebrief (Irak, 9/12, amendes ≈ 20 000 $ ; Jordanie et Égypte envisagent des
+restrictions ; le Tadjikistan bannit toute la série depuis 2024 selon games.gg → « premier pays à interdire GTA 6 » nuancé) ;
+gamesradar, retrobroker, yahoo tech (première personne corrigée le 8/12, correctif non annoncé).
+"""
+
+T = "extraits/tiktok/1812/"
+I = "extraits/instagram/1812/"
+
+ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne montre", "ok", "rose")
+
+GUIDE = {
+    "titre": "GTA 6 : 4 secrets VIRAUX à tester ce week-end ?! (Vercetti, montre à 1 M$…)",
+    "revue": "",
+    "dossier": "videos/guides/1812_flash2",
+    "disposition": "grand_gauche",
+    "miniature": ("MONTRE|À 1 M$ ?!", "dollar"),
+    "miniature_image": ("die", 8.0),
+    "miniature_y": 650,
+    "clips": {
+        "por": (T + "1deflay_7711609165784911118.mp4", 370, 1550, None, "1deflay"),
+        "mot": (T + "weissstudiode_7712224474350898471.mp4", 0, 900, None, "weissstudiode"),
+        "die": (T + "diez.gg_7716666188490673430.mp4", 0, 1920, None, "diez.gg"),
+        "fps": (T + "mislead_7714140794675924238.mp4", 420, 1920, None, "mislead"),
+        "qnd": (T + "qndzy_7710133409850477854.mp4", 800, 1920, None, "qndzy"),
+        "cad": (I + "ig_DgzxBXFoUTu.mp4", 780, 1920, None, "luk_twitch"),
+        "pnj": (I + "ig_DgT0ikJIkUX.mp4", 700, 1920, None, "angelika"),
+    },
+    "masques": {"por": [(430, 570)], "die": [(630, 780)], "fps": [(1460, 1640)], "cad": [(1730, 1830)],
+                "pnj": [(1730, 1810)]},
+    "sources_noms": ["vidéos TikTok de 1deflay, weissstudiode, diez.gg, mislead et qndzy ; reels Instagram de luk_twitch et Angelika",
+                     "playstationtrophies.org, pushsquare.com, videogameschronicle.com, insider-gaming.com (portail de Vice City)",
+                     "unn.ua, canadianinquirer.net, endgametools.com, gamebrief.net, games.gg (interdiction en Irak)",
+                     "gamesradar.com, retrobroker.com, tech.yahoo.com (vue à la première personne)"],
+    "hashtags": "#GTA6 #GTA6Secrets",
+    "commentaire": "Tu testes lequel en premier : le portail de Vice City ou la montre à 1 million ? Team Sunny ou team Vicky ? 👇",
+    "tags": "GTA 6, GTA 6 Tommy Vercetti, GTA 6 Vice City portail, GTA 6 easter egg, GTA 6 montre, GTA 6 montre diamant, "
+            "GTA 6 coffre code, GTA 6 Irak, GTA 6 interdit, GTA 6 première personne, GTA 6 first person, GTA VI, Leonida Live",
+    "segments": [
+        {"id": "i01", "chapitre": "Intro", "pause": 0.5,
+         "extraits": [("por", 61.0, 64.0), ("die", 24.5, 28.5)],
+         "texte": "Le portail vers le Vice City de 2002, une montre à plus d'un million sur un balcon, et deux infos qui font parler. Les secrets viraux de la semaine.",
+         "cartes": [(None, "Viral", "4 SECRETS|À TESTER", "Ce week-end", "alerte", "rose")]},
+        # --- Vercetti (Short 1) ---
+        {"id": "v01", "chapitre": "1. Le portail de Vice City", "pause": 0.5,
+         "extraits": [("por", 61.0, 64.0), ("por", 70.0, 74.0), ("mot", 58.0, 62.0)],
+         "texte": "Tu peux retourner dans le Vice City de 2002. Et en revenir avec la chemise et la moto de Tommy Vercetti.",
+         "cartes": [(None, "Easter egg", "CHEMISE|+ MOTO", "De Tommy Vercetti", "voiture", "rose")]},
+        {"id": "v02", "chapitre": "1. Le portail de Vice City", "pause": 0.5, "voix": "vicky",
+         "extraits": [("por", 6.4, 9.3), ("por", 9.3, 12.5)],
+         "texte": "Étape un : la tour de Key Lento. Monte tout en haut, et rallume le courant.",
+         "cartes": [(None, "Étape 1", "TOUR DE|KEY LENTO", "Rallume le courant", "engrenage", "cyan")]},
+        {"id": "v03", "chapitre": "1. Le portail de Vice City", "pause": 0.5,
+         "extraits": [("por", 22.0, 28.0), ("por", 28.0, 34.0), ("por", 41.0, 46.0)],
+         "texte": "Étape deux : douze sous-stations électriques, partout sur la carte, dans un ordre précis. Et interdit de te téléporter : tu conduis jusqu'à chacune.",
+         "cartes": [(None, "Étape 2", "12 STATIONS|DANS L'ORDRE", "Sans voyage rapide", "alerte", "jaune")]},
+        {"id": "v04", "chapitre": "1. Le portail de Vice City", "pause": 0.5, "voix": "vicky",
+         "extraits": [("por", 34.0, 38.0), ("por", 38.0, 41.0)],
+         "texte": "Pourquoi cet ordre ? Il recrée un vieux code de triche de Vice City : Life is Passing Me By.",
+         "cartes": []},
+        {"id": "v05", "chapitre": "1. Le portail de Vice City", "pause": 1.0,
+         "extraits": [("por", 51.0, 57.0), ("por", 57.0, 61.0), ("por", 61.0, 64.0)],
+         "texte": "Ensuite, un SMS mystère : va au réacteur entre 19 heures et 6 heures. Un portail s'ouvre, tu tires le levier… et te voilà en 2002. Enregistre ce guide, il y a de la route.",
+         "cartes": [(None, "Étape 3", "LE|RÉACTEUR", "Entre 19 h et 6 h", "horloge", "rose")]},
+        # --- montre (Short 2) ---
+        {"id": "m01", "chapitre": "2. La montre à plus d'1 M$", "pause": 0.5, "voix": "vicky",
+         "extraits": [("die", 6.6, 11.0), ("die", 24.5, 29.0)],
+         "texte": "Une montre en diamants à plus d'un million de dollars… posée sur la table d'un balcon.",
+         "cartes": [(None, "Luxe", "1 174 280 $", "Sur un balcon", "dollar", "jaune")]},
+        {"id": "m02", "chapitre": "2. La montre à plus d'1 M$", "pause": 0.5,
+         "extraits": [("die", 11.6, 14.5), ("die", 14.5, 17.2)],
+         "texte": "Comment la trouver : une villa fermée à Catalanquilla. Saute la grille, et neutralise le garde.",
+         "cartes": [(None, "Où", "VILLA DE|CATALANQUILLA", "Saute la grille", "voiture", "cyan")]},
+        {"id": "m03", "chapitre": "2. La montre à plus d'1 M$", "pause": 0.5, "voix": "vicky",
+         "extraits": [("die", 17.2, 20.8), ("die", 20.8, 24.1), ("die", 24.1, 29.0)],
+         "texte": "Derrière le garage, grimpe sur le toit, puis laisse-toi tomber sur le balcon. Elle est là, sur la table.",
+         "cartes": []},
+        {"id": "m04", "chapitre": "2. La montre à plus d'1 M$", "pause": 1.0,
+         "extraits": [("die", 44.9, 50.3), ("die", 50.3, 54.0), ("die", 54.0, 59.0)],
+         "texte": "Et dans la villa d'à côté, un coffre : code un, neuf, sept, six. Vingt mille dollars de plus. Moi, mon coffre, c'est ma tirelire. Enregistre ce guide avant d'y aller.",
+         "cartes": [(None, "Bonus", "CODE 1976", "Environ 20 000 $", "banque", "vert")]},
+        {"id": "a01", "chapitre": "2. La montre à plus d'1 M$", "pause": 1.0, "voix": "vicky",
+         "extraits": [("die", 74.9, 80.0), ("por", 70.0, 73.0)],
+         "texte": "Si ça t'aide, abonne-toi : chaque jour, un secret GTA 6 que personne ne montre. Maintenant, l'info qui fâche.",
+         "cartes": [ABONNE]},
+        # --- Irak (Short 3) ---
+        {"id": "k01", "chapitre": "3. Interdit en Irak", "pause": 0.5, "voix": "vicky",
+         "extraits": [("cad", 77.0, 80.5), ("die", 33.1, 37.2)],
+         "texte": "GTA 6 vient d'être interdit dans un pays. Le premier depuis sa sortie : l'Irak.",
+         "cartes": [(None, "Actu", "INTERDIT|EN IRAK", "Depuis le 9 décembre", "alerte", "rouge")]},
+        {"id": "k02", "chapitre": "3. Interdit en Irak", "pause": 0.5,
+         "extraits": [("cad", 9.0, 12.5), ("die", 44.9, 48.0)],
+         "texte": "Le 9 décembre, le régulateur des médias irakien a interdit sa vente. Raisons : la violence, le crime, et le contenu pour adultes.",
+         "cartes": []},
+        {"id": "k03", "chapitre": "3. Interdit en Irak", "pause": 0.5, "voix": "vicky",
+         "extraits": [("pnj", 26.0, 29.5), ("cad", 58.0, 62.0)],
+         "texte": "Les vendeurs risquent environ vingt mille dollars d'amende. Mais d'après les médias, ceux qui l'ont déjà peuvent encore y jouer.",
+         "cartes": [(None, "Amende", "20 000 $", "Pour les vendeurs", "dollar", "jaune")]},
+        {"id": "k04", "chapitre": "3. Interdit en Irak", "pause": 1.0,
+         "extraits": [("cad", 82.0, 84.0), ("pnj", 30.0, 33.0)],
+         "texte": "Et ce n'est peut-être pas fini : la Jordanie et l'Égypte envisagent aussi des restrictions. Toi, tu trouves ça normal ? Dis-le en commentaire.",
+         "cartes": [(None, "À toi", "NORMAL|OU PAS ?", "Dis-le en commentaire", "alerte", "rose")]},
+        # --- première personne (Short 4) ---
+        {"id": "f01", "chapitre": "4. La vue à la première personne", "pause": 0.5,
+         "extraits": [("fps", 56.0, 60.0), ("qnd", 22.0, 27.0)],
+         "texte": "GTA 6 en vue à la première personne. Le glitch serait revenu après le patch… vrai ou faux ?",
+         "cartes": [(None, "Vrai ou faux", "1RE|PERSONNE ?", "Après le patch", "alerte", "jaune")]},
+        {"id": "f02", "chapitre": "4. La vue à la première personne", "pause": 0.5, "voix": "vicky",
+         "extraits": [("fps", 28.0, 34.0), ("fps", 41.0, 47.0), ("fps", 49.0, 53.0)],
+         "texte": "La méthode : deux véhicules personnels, un garage, et le téléphone au bon moment. La caméra restait bloquée en vue subjective.",
+         "cartes": [(None, "La méthode", "GARAGE|+ TÉLÉPHONE", "Deux véhicules", "voiture", "cyan")]},
+        {"id": "f03", "chapitre": "4. La vue à la première personne", "pause": 0.5,
+         "extraits": [("qnd", 13.0, 17.0), ("fps", 21.0, 27.0)],
+         "texte": "Sauf que la mise à jour du 8 décembre l'a corrigé en silence, d'après plusieurs sites. Et personne ne montre de nouvelle méthode qui marche depuis.",
+         "cartes": [(None, "Mise à jour", "CORRIGÉ|LE 8/12", "En silence", "alerte", "rouge")]},
+        {"id": "f04", "chapitre": "4. La vue à la première personne", "pause": 1.0, "voix": "vicky",
+         "extraits": [("fps", 56.0, 60.0), ("qnd", 0.5, 3.5)],
+         "texte": "Verdict : faux, pour l'instant. Toi, tu voudrais un vrai mode première personne ? Sunny dit non : elle a déjà le mal de mer en voiture.",
+         "cartes": [(None, "Verdict", "FAUX", "Pour l'instant", "alerte", "rouge")]},
+        {"id": "z01", "chapitre": "Le débat", "pause": 1.0,
+         "extraits": [("por", 64.0, 69.0), ("die", 24.5, 28.5)],
+         "texte": "Alors, tu testes quoi en premier : le portail de Vice City, ou la montre à un million ? Team Sunny ou team Vicky ? Dis-le en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
+         "cartes": [(None, "Le débat", "PORTAIL|OU MONTRE ?", "Team Sunny ou team Vicky", "alerte", "rose"), ABONNE]},
+    ],
+    "shorts": [
+        {"nom": "short_vercetti", "titre": "LA MOTO DE|TOMMY VERCETTI", "segments": ["v01", "v02", "v03", "v04", "v05"],
+         "titre_yt": "GTA 6 : comment récupérer la MOTO de Tommy Vercetti (portail Vice City) 🏍️ #shorts",
+         "description": "La tour de Key Lento, les 12 sous-stations dans l'ordre, le réacteur, le portail. Enregistre ce guide. Les 4 secrets viraux dans la vidéo liée.",
+         "abonne_voix": "vicky", "boucle": "Et retiens bien :", "guide_lie": "1812_flash2"},
+        {"nom": "short_montre", "titre": "1 174 280 $|SUR UN BALCON", "segments": ["m01", "m02", "m03", "m04"],
+         "titre_yt": "GTA 6 : la montre à 1 174 280 $ cachée sur un BALCON (comment la trouver) 💎 #shorts",
+         "description": "La villa de Catalanquilla, le toit du garage, le balcon… et le coffre code 1976. Enregistre ce guide. Les 4 secrets viraux dans la vidéo liée.",
+         "abonne_voix": "sunny", "boucle": "Et retiens bien :", "guide_lie": "1812_flash2"},
+        {"nom": "short_irak", "titre": "GTA 6|INTERDIT ?!", "segments": ["k01", "k02", "k03", "k04"],
+         "titre_yt": "GTA 6 INTERDIT dans un premier pays ?! 🚫 #shorts",
+         "description": "L'Irak interdit la vente de GTA 6 depuis le 9 décembre. Ce que dit la décision, et qui pourrait suivre. Les 4 infos virales dans la vidéo liée.",
+         "abonne_voix": "sunny", "boucle": "Retiens bien :", "guide_lie": "1812_flash2"},
+        {"nom": "short_fps", "titre": "1RE PERSONNE|VRAI OU FAUX ?", "segments": ["f01", "f02", "f03", "f04"],
+         "titre_yt": "GTA 6 en PREMIÈRE PERSONNE : le glitch est revenu ?! (vrai ou faux) 👀 #shorts",
+         "description": "Le glitch du garage et du téléphone, et ce qu'a changé la mise à jour du 8 décembre. Les 4 secrets viraux dans la vidéo liée.",
+         "abonne_voix": "vicky", "boucle": "Retiens bien :", "guide_lie": "1812_flash2"},
+    ],
+}

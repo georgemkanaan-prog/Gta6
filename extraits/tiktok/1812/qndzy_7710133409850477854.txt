@@ -1,0 +1,7 @@
+langue=en
+[  0.0-  5.6] Rockstar removed the first person option in GTA 6 but here's the easiest way to get it back.
+[  5.6- 11.0] All you need to do is go into your controller settings and change touchpad from map to camera.
+[ 11.0- 16.4] Now go into a car and pull out your phone. Then the second you press circle to put the phone away,
+[ 16.4- 20.6] spam the touchpad. You're trying to switch to camera and the one frame the phone is
+[ 20.6- 24.8] leaving your hand. Repeat this until you're in first person with the phone away.
+[ 24.8- 27.6] But if you want more GTA tips, watch my next video.

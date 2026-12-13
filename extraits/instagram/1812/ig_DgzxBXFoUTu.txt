@@ -1,0 +1,35 @@
+langue=fr
+[  0.0-  2.0] Oh attends, on peut faire les courses sur moi ?
+[  3.0-  5.0] Attends, mais je suis curé d'un truc. C'est pas méchant, ok ?
+[  6.5-  7.5] Ah ouais, il sort le couteau.
+[  8.0- 10.0] C'est bon ? Oh oh oh oh !
+[ 11.5- 13.5] Non mais le couteau pour ça ! Voyons donc !
+[ 13.5- 16.0] Attends, je me pose une question. Je pense que vous vous posez aussi la même question.
+[ 21.7- 23.7] Et après, je me balade en ville comme si c'était normal.
+[ 25.7- 28.2] Juste, faut pas que les gens me voient, parce qu'après ils vont me dire que je suis spécial.
+[ 28.2- 29.7] Et s'ils posent des questions, je dis que je suis une horatifique.
+[ 29.7- 31.2] J'ai besoin de faire des expériences.
+[ 31.7- 32.7] Putain !
+[ 33.7- 35.7] Là, je pense que c'est le lancer final.
+[ 42.4- 43.4] Il lâche comment ?
+[ 45.4- 46.4] Excusez-moi.
+[ 46.4- 52.7] La photo de Deglingo.
+[ 55.3- 57.3] Chérie, je suis rentré.
+[ 57.3- 58.3] Et pourquoi t'as volé un caddie ?
+[ 58.3- 59.3] Faisons comme si de rien n'était.
+[ 59.3- 61.3] On se balade dans la rue et on voit les réactions.
+[ 63.3- 66.3] En fait, ce qui me régale, c'est la sérénité de Jason.
+[ 66.3- 68.3] Pour lui, il est littéralement à Carrefour.
+[ 69.3- 70.3] Ah, c'est les gens en peur quand même.
+[ 78.8- 79.8] Putain, waouh, il a gagné.
+[ 83.7- 89.0] Putain, mais il chère tout, il fait trop fort.
+[ 89.0- 90.0] Ça va casser les couilles.
+[ 91.0- 92.0] C'est bon, je continue.
+[ 94.0- 95.0] On dirait de l'art.
+[ 95.0- 99.0] Dans le sens où on a quelqu'un complètement déconnecté de la réalité qui est en train de se faire tirer dessus.
+[ 99.0-101.0] Il y a un côté artistique dans cette prestation qu'il est en train de faire.
+[101.0-102.0] Je trouve.
+[102.0-103.0] Regardez ça, regardez ça.
+[103.0-105.0] La photo va être dingue, parce qu'on va voir des tirs suivant partout.
+[105.0-108.0] Mais Jason est toujours concentré sur sa tâche, quoi.
+[108.0-109.0] Toujours.

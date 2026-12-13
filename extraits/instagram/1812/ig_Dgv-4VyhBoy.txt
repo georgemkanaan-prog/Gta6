@@ -1,0 +1,12 @@
+langue=en
+[  0.0-  4.2] In GTA 6, if you bring Jason to this warehouse after 10pm, there's a warehouse full of robots
+[  4.2-  5.6] that want to give you the Diddy treatment.
+[  5.6-  8.0] It's on the north side of Vice City, just set a waypoint right about here.
+[  8.0- 10.6] You'll know you're at the right place because the garage is half closed, and when you walk
+[ 10.6- 14.1] in, the robots try to seduce you, and the garage door shuts behind you so there's no
+[ 14.1- 15.1] turning back.
+[ 15.1- 17.4] You could pick up this hammer to try and fight them off, fight your way to the
+[ 17.4- 20.5] back of the room to get a rare collectible card worth thousands of dollars, and just
+[ 20.5- 21.9] make sure you make it out alive.
+[ 21.9- 24.8] Because right when you get the back door open, they grab you one last time.
+[ 24.8- 25.7] Follow former GTA 6.
