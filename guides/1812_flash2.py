@@ -21,7 +21,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : 4 secrets VIRAUX à tester ce week-end ?! (Vercetti, montre à 1 M$…)",
-    "revue": "",
+    "revue": "21 planches + 4 fins de Shorts/Reels relues : vrais extraits sur chaque réplique (portail et moto Vercetti, villa de Catalanquilla, prix en jeu de la montre, garage + téléphone), lèvres OK 21/21, un seul appel abonne par Short, fin « Suis Leonida Live » sur les Reels, voix de Sunny 100 % Misha (min 0,94). Corrigé : titre de créateur « Rockstar removed the 1st person » visible en f04 (extrait remplacé) ; le prix de la montre varie en jeu (1 097 908 $ à l’écran) donc carte et titres passés à « + d’1 million $ ».",
     "dossier": "videos/guides/1812_flash2",
     "disposition": "grand_gauche",
     "miniature": ("MONTRE|À 1 M$ ?!", "dollar"),
@@ -46,6 +46,9 @@ GUIDE = {
     "commentaire": "Tu testes lequel en premier : le portail de Vice City ou la montre à 1 million ? Team Sunny ou team Vicky ? 👇",
     "tags": "GTA 6, GTA 6 Tommy Vercetti, GTA 6 Vice City portail, GTA 6 easter egg, GTA 6 montre, GTA 6 montre diamant, "
             "GTA 6 coffre code, GTA 6 Irak, GTA 6 interdit, GTA 6 première personne, GTA 6 first person, GTA VI, Leonida Live",
+    "description": """4 secrets viraux de GTA 6 à tester ce week-end : le portail vers le Vice City de 2002 (chemise et moto de Tommy Vercetti), la montre en diamants à plus d'1 million $ posée sur un balcon de Catalanquilla, GTA 6 interdit en Irak, et le glitch de la vue à la première personne : vrai ou faux après le patch ?
+
+Astuces trouvées par des joueurs : Rockstar peut les corriger à tout moment. Teste toujours sur une sauvegarde de secours.""",
     "segments": [
         {"id": "i01", "chapitre": "Intro", "pause": 0.5,
          "extraits": [("por", 61.0, 64.0), ("die", 24.5, 28.5)],

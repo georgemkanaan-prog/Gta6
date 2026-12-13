@@ -37,6 +37,9 @@ GUIDE = {
     "commentaire": "Tu as lancé l'œuf du haut de l'antenne ? Et l'OVNI, tu l'as vu ? Raconte (sans spoiler) 👽🥚👇",
     "tags": "GTA 6, GTA 6 OVNI, GTA 6 UFO, GTA 6 alien, GTA 6 Starlet Motel, GTA 6 easter egg, GTA 6 œuf de Pâques, "
             "GTA 6 antenne, GTA 6 Vice-Dale, GTA 6 secrets, GTA VI, Leonida Live",
+    "description": """Les secrets cachés de GTA 6 qui font le buzz : l'œuf de Pâques au sommet de la plus haute tour, l'OVNI près du Starlet Motel et la supercar en or sur la rampe de Crimson Palms. Comment les trouver, étape par étape.
+
+Secrets trouvés par des joueurs : certains dépendent de l'heure ou d'un événement aléatoire.""",
     "segments": [
         {"id": "i01", "chapitre": "Intro", "pause": 0.5,
          "extraits": [("cho", 155.0, 159.0), ("fie", 10.6, 13.5)],

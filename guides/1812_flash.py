@@ -38,6 +38,9 @@ GUIDE = {
     "commentaire": "Le plus fou des 6 : le caddie, les robots, le scooter, le pont, le panier ou le BMX ? Team Sunny ou team Vicky ? 😂👇",
     "tags": "GTA 6, GTA 6 drôle, GTA 6 fun, GTA 6 caddie, GTA 6 robots, GTA 6 entrepôt, GTA 6 Jason, GTA 6 scooter, "
             "GTA 6 PNJ, GTA 6 basket, GTA 6 BMX, GTA 6 cascade, GTA VI, Leonida Live",
+    "description": """Les 6 moments les plus fous de GTA 6 cette semaine : Jason et son caddie, l'entrepôt des robots après 22 h, Jason (140 kg) en scooter avec Lucia, les passants arnaqueurs du pont, le panier de basket lancé depuis un toit et le BMX qui s'envole d'une supercar.
+
+Moments partagés par des joueurs : certains dépendent d'événements aléatoires.""",
     "segments": [
         {"id": "i01", "chapitre": "Intro", "pause": 0.5,
          "extraits": [("cad", 60.8, 63.8), ("rob", 0.5, 3.0), ("sco", 9.0, 12.0)],
