@@ -40,7 +40,7 @@ GUIDE = {
             "GTA 6 PNJ, GTA 6 basket, GTA 6 BMX, GTA 6 cascade, GTA VI, Leonida Live",
     "segments": [
         {"id": "i01", "chapitre": "Intro", "pause": 0.5,
-         "extraits": [("cad", 58.0, 61.0), ("rob", 0.5, 3.0), ("sco", 9.0, 12.0)],
+         "extraits": [("cad", 60.8, 63.8), ("rob", 0.5, 3.0), ("sco", 9.0, 12.0)],
          "texte": "Un caddie, des robots, un scooter, un pont, un panier et un BMX. Les six moments les plus fous de GTA 6 cette semaine.",
          "cartes": [(None, "Cette semaine", "6 MOMENTS|FOUS", "GTA 6", "alerte", "rose")]},
         # --- caddie (Short 1) ---
@@ -53,7 +53,7 @@ GUIDE = {
          "texte": "Il la soulève, et hop : direction le caddie. Comme un pack d'eau.",
          "cartes": []},
         {"id": "c03", "chapitre": "1. Le caddie de Jason", "pause": 0.5,
-         "extraits": [("cad", 58.0, 64.0), ("cad", 65.0, 70.0), ("cad", 51.0, 55.0)],
+         "extraits": [("cad", 60.8, 64.0), ("cad", 65.0, 70.0), ("cad", 51.0, 55.0)],
          "texte": "Et le plus drôle, c'est son calme. Il pousse son caddie en ville comme s'il faisait ses courses du samedi. Moi, au supermarché, je perds déjà la pièce du caddie.",
          "cartes": [(None, "Jason", "ZÉRO|STRESS", "Courses du samedi", "ok", "vert")]},
         {"id": "c04", "chapitre": "1. Le caddie de Jason", "pause": 1.0, "voix": "vicky",

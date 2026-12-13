@@ -1,13 +1,13 @@
 """FLASH 2 (13/12, croissance) : 4 Shorts sur ce qui est viral maintenant, format « post Lexus » (prix exact en $ dans le
 titre, promesse « comment le trouver », étapes courtes, « enregistre ce guide »).
-1) Portail de Vice City → chemise et moto de Tommy Vercetti ; 2) montre en diamants à plus d'1,1 M$ posée sur un balcon
+1) Portail de Vice City → chemise et moto de Tommy Vercetti ; 2) montre en diamants à plus d'1 M$ posée sur un balcon
 (remplace le « trésor à 200 000 $ » : le reel transmis est à accès restreint, non contourné) ; 3) GTA 6 interdit en Irak ;
 4) glitch de la vue à la première personne : VRAI ou FAUX après le patch (verdict : corrigé le 8/12, aucune méthode qui marche
 depuis selon les sites).
 
 Sources : 1deflay (TikTok, portail : tour de Key Lento, 12 sous-stations LPL dans l'ordre, pas de voyage rapide, code
 « Life is Passing Me By », SMS, réacteur 19 h-6 h, Kent Paul) ; weissstudiode (TikTok, la moto) ; diez.gg (TikTok, villa de
-Catalanquilla : montre à 1 174 280 $ sur la table du balcon, coffre code 1976 ≈ 20 000 $) ; mislead et qndzy (TikTok,
+Catalanquilla : montre à plus d'1 M$ (prix variable, ≈ 1,1-1,2 M$) sur la table du balcon, coffre code 1976 ≈ 20 000 $) ; mislead et qndzy (TikTok,
 glitch du garage et du téléphone). Web : playstationtrophies, pushsquare, VGC, insider-gaming (portail) ; unn.ua,
 canadianinquirer.net, endgametools, gamebrief (Irak, 9/12, amendes ≈ 20 000 $ ; Jordanie et Égypte envisagent des
 restrictions ; le Tadjikistan bannit toute la série depuis 2024 selon games.gg → « premier pays à interdire GTA 6 » nuancé) ;
@@ -76,7 +76,7 @@ GUIDE = {
         {"id": "m01", "chapitre": "2. La montre à plus d'1 M$", "pause": 0.5, "voix": "vicky",
          "extraits": [("die", 6.6, 11.0), ("die", 24.5, 29.0)],
          "texte": "Une montre en diamants à plus d'un million de dollars… posée sur la table d'un balcon.",
-         "cartes": [(None, "Luxe", "1 174 280 $", "Sur un balcon", "dollar", "jaune")]},
+         "cartes": [(None, "Luxe", "+ D'1 MILLION $", "Sur un balcon", "dollar", "jaune")]},
         {"id": "m02", "chapitre": "2. La montre à plus d'1 M$", "pause": 0.5,
          "extraits": [("die", 11.6, 14.5), ("die", 14.5, 17.2)],
          "texte": "Comment la trouver : une villa fermée à Catalanquilla. Saute la grille, et neutralise le garde.",
@@ -124,7 +124,7 @@ GUIDE = {
          "texte": "Sauf que la mise à jour du 8 décembre l'a corrigé en silence, d'après plusieurs sites. Et personne ne montre de nouvelle méthode qui marche depuis.",
          "cartes": [(None, "Mise à jour", "CORRIGÉ|LE 8/12", "En silence", "alerte", "rouge")]},
         {"id": "f04", "chapitre": "4. La vue à la première personne", "pause": 1.0, "voix": "vicky",
-         "extraits": [("fps", 56.0, 60.0), ("qnd", 0.5, 3.5)],
+         "extraits": [("qnd", 22.0, 27.0), ("fps", 56.0, 60.0)],
          "texte": "Verdict : faux, pour l'instant. Toi, tu voudrais un vrai mode première personne ? Sunny dit non : elle a déjà le mal de mer en voiture.",
          "cartes": [(None, "Verdict", "FAUX", "Pour l'instant", "alerte", "rouge")]},
         {"id": "z01", "chapitre": "Le débat", "pause": 1.0,
@@ -138,10 +138,10 @@ GUIDE = {
          "description": "La tour de Key Lento, les 12 sous-stations dans l'ordre, le réacteur, le portail. Enregistre ce guide. Les 4 secrets viraux dans la vidéo liée.",
          "insta": {"accroche": 'La moto et la chemise de Tommy Vercetti dans GTA 6 🏍️', "astuce": "Tour de Key Lento → 12 sous-stations LPL dans l'ordre (sans voyage rapide) → réacteur entre 19 h et 6 h → portail vers le Vice City de 2002.", "question": 'Tu te souviens du Vice City de 2002 ? 👇', "hashtags": '#gta6 #gtavi #gta6fr #tommyvercetti #vicecity #easteregg #gta6tips'},
          "abonne_voix": "vicky", "boucle": "Et retiens bien :", "guide_lie": "1812_flash2"},
-        {"nom": "short_montre", "titre": "1 174 280 $|SUR UN BALCON", "segments": ["m01", "m02", "m03", "m04"],
-         "titre_yt": "GTA 6 : la montre à 1 174 280 $ cachée sur un BALCON (comment la trouver) 💎 #shorts",
+        {"nom": "short_montre", "titre": "+ D'1 MILLION $|SUR UN BALCON", "segments": ["m01", "m02", "m03", "m04"],
+         "titre_yt": "GTA 6 : la montre à PLUS D'1 MILLION $ cachée sur un BALCON (comment la trouver) 💎 #shorts",
          "description": "La villa de Catalanquilla, le toit du garage, le balcon… et le coffre code 1976. Enregistre ce guide. Les 4 secrets viraux dans la vidéo liée.",
-         "insta": {"accroche": 'Une montre à 1 174 280 $ posée sur un BALCON 💎', "astuce": 'Villa de Catalanquilla : saute la grille, toit du garage, balcon, la montre est sur la table. Bonus : coffre de la villa voisine, code 1976 (≈ 20 000 $).', "question": 'Tu la vends ou tu la gardes ? 👇', "hashtags": '#gta6 #gtavi #gta6fr #gta6money #gta6tips #luxe #gaming'},
+         "insta": {"accroche": "Une montre à plus d'1 million de $ posée sur un BALCON 💎", "astuce": 'Villa de Catalanquilla : saute la grille, toit du garage, balcon, la montre est sur la table. Bonus : coffre de la villa voisine, code 1976 (≈ 20 000 $).', "question": 'Tu la vends ou tu la gardes ? 👇', "hashtags": '#gta6 #gtavi #gta6fr #gta6money #gta6tips #luxe #gaming'},
          "abonne_voix": "sunny", "boucle": "Et retiens bien :", "guide_lie": "1812_flash2"},
         {"nom": "short_irak", "titre": "GTA 6|INTERDIT ?!", "segments": ["k01", "k02", "k03", "k04"],
          "titre_yt": "GTA 6 INTERDIT dans un premier pays ?! 🚫 #shorts",
