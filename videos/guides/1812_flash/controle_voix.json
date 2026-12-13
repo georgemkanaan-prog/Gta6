@@ -1,0 +1,123 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "i01": {
+   "similarite": 0.964,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "c01": {
+   "similarite": 0.954,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "c03": {
+   "similarite": 0.964,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "r02": {
+   "similarite": 0.976,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "r04": {
+   "similarite": 0.983,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "j01": {
+   "similarite": 0.965,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "j03": {
+   "similarite": 0.946,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "j05": {
+   "similarite": 0.973,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "p02": {
+   "similarite": 0.949,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "p04": {
+   "similarite": 0.981,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b01": {
+   "similarite": 0.96,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b03": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "x01": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "x03": {
+   "similarite": 0.962,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z01": {
+   "similarite": 0.979,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1812_flash.mp4": {
+   "ok": true,
+   "min_misha": 0.946,
+   "details": []
+  },
+  "1812_flash_short_caddie.mp4": {
+   "ok": true,
+   "min_misha": 0.954,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  },
+  "1812_flash_short_robots.mp4": {
+   "ok": true,
+   "min_misha": 0.976,
+   "details": []
+  },
+  "1812_flash_short_scooter.mp4": {
+   "ok": true,
+   "min_misha": 0.946,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  },
+  "1812_flash_short_pont.mp4": {
+   "ok": true,
+   "min_misha": 0.949,
+   "details": []
+  },
+  "1812_flash_short_panier.mp4": {
+   "ok": true,
+   "min_misha": 0.96,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.97"
+   ]
+  },
+  "1812_flash_short_bmx.mp4": {
+   "ok": true,
+   "min_misha": 0.962,
+   "details": []
+  }
+ }
+}
