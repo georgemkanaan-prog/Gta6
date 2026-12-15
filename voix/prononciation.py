@@ -2,6 +2,20 @@
 import re
 
 PRONONCIATION = {
+    r"\bPresidential Memorial\b": "Présidenchiale Mémorial",
+    r"\bPro Build\b": "Pro Bilde",
+    r"\bHot Rod\b": "Hotte Rodde",
+    r"\bSpeed Shop\b": "Spide Chop",
+    r"\bFathom\b": "Fazome",
+    r"\bZorusso\b": "Zorousso",
+    r"\bGiorgio\b": "Djiorgio",
+    r"\bStallion\b": "Stalliône",
+    r"\bPeacock Estate\b": "Pikok Estéïte",
+    r"\bCamacho\b": "Camatcho",
+    r"\bStockyard\b": "Stoc-yarde",
+    r"\bCarter Mining\b": "Carteur Maïning",
+    r"\bRoval\b": "Roval",
+    r"\bMile Zero\b": "Maïle Ziro",
     r"\bCasanova Island\b": "Casanova Aïlannde",
     r"\bVice Beach\b": "Vaïce Biiche",
     r"\bCrowex\b": "Crowex",

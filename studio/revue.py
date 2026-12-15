@@ -10,6 +10,7 @@ Hook livré avant 20 s ? Vicky présente si prévue ?
 Lèvres (consigne du 05/12) : mesurées automatiquement, la bouche doit rester fermée quand la présentatrice ne parle pas.
 """
 import argparse
+import os
 import importlib.util
 import subprocess
 import textwrap
@@ -18,7 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 RACINE = Path(__file__).resolve().parent.parent
-S = Path("/tmp/claude-0/-home-user-Gta6/1d6fe0b7-ff66-55d7-be7b-3af9893b033d/scratchpad")
+S = Path(os.environ.get("LEONIDA_S", "/tmp/claude-0/s/333729692153/scratchpad"))  # scratchpad de la session
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 
 

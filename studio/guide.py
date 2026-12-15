@@ -624,11 +624,11 @@ def main():
     final = dest if deja else montage(G)
     if deja:
         pass
-    elif final.stat().st_size > 95e6:
+    elif final.stat().st_size > 55e6:                # 15/12 : guides < 60 Mo (téléchargement lent chez Michelle)
         m2.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
                 "-c:a", "copy", "-movflags", "+faststart", dest])
-        if dest.stat().st_size > 95e6:              # grand écran plein d'images : débit cible pour rester < 95 Mo
-            kbps = int(88e6 * 8 / m2.duree(final) / 1000) - 170
+        if dest.stat().st_size > 58e6:              # grand écran plein d'images : débit cible pour rester < 60 Mo
+            kbps = int(52e6 * 8 / m2.duree(final) / 1000) - 170
             m2.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:v", "libx264", "-b:v", f"{kbps}k", "-maxrate",
                     f"{int(kbps * 1.4)}k", "-bufsize", f"{kbps * 2}k", "-preset", "medium", "-c:a", "copy",
                     "-movflags", "+faststart", dest])

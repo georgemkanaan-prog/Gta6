@@ -1,0 +1,24 @@
+langue=en
+[  0.0-  4.5] This is how you can get modded outfits and cars in GTA 6, if that's what you want to
+[  4.5-  8.2] do since a ton of people have been asking and it's completely free.
+[  8.2- 10.2] You can do this on PlayStation or Xbox.
+[ 10.2- 14.8] And obviously this is for story mode, so firstly in-game, make a bunch of extra manual
+[ 14.8- 17.7] saves so you don't have to worry about this messing up your main save.
+[ 17.7- 21.0] And then you want to Google save garage and make sure to download it for whatever
+[ 21.0- 23.4] platform you're on from its official website.
+[ 23.4- 27.1] On PS5, all you have to do is put your console and computer on the same network,
+[ 27.1- 32.2] select your PS5 save in save garage, sign in to garlic saves and follow the pairing prompts.
+[ 32.2- 36.6] On your console, go to settings, systems, system software, then data transfer, pair with save
+[ 36.6- 38.8] garage then download your save through the app.
+[ 38.8- 42.8] On Xbox it's a ton easier, make sure you download it for Windows, save your game obviously
+[ 42.8- 45.0] and make sure GTA isn't open.
+[ 45.0- 48.6] Sign in to the Xbox app on your computer with the same account, in save garage select
+[ 48.6- 52.7] your Xbox, download your cloud saves and now you're at the same step.
+[ 52.7- 55.6] Select whatever save you want, use any of the settings you want to build modded
+[ 55.6- 60.0] outfits, use the garage to edit your cars and then just save your changes.
+[ 60.0- 64.3] On PS5, follow the apps replacement and data transfer instructions, only remove the console
+[ 64.3- 68.4] copy after checking your backup and keep cloud auto sync off while testing.
+[ 68.4- 73.4] On Xbox simply click send to Xbox then reopen GTA and it'll sync your saves and
+[ 73.4- 77.8] now just choose the save you just modified and voila you can do whatever you want
+[ 77.8- 81.8] and save this video, be sure to follow for more GTA 6 guides and videos you can
+[ 81.8- 83.2] always unfollow later.

@@ -1,0 +1,28 @@
+langue=en
+[  1.4-  6.4] Oh wow, she won the voice actor of the year.
+[  9.5- 12.2] My goodness, you know, I had this whole speech planned
+[ 12.2- 13.9] and everything, but you know,
+[ 13.9- 16.0] I feel like I'm gonna wing it, sorry rock star.
+[ 16.0- 18.3] Honestly, I'm truly humbled to be up here
+[ 18.3- 19.9] and I wanna say thank you to the nominees
+[ 19.9- 21.1] that were also in this category.
+[ 21.1- 23.7] You guys are amazing and to everyone in this room.
+[ 23.7- 27.1] Seeing how great of like this cultural phenomenon
+[ 27.1- 30.1] GTS become, I truly believe that it's a testament
+[ 30.1- 32.9] of what happens when actual artists,
+[ 32.9- 35.6] real people, real creatives come together
+[ 35.6- 38.2] and collaborate on something,
+[ 38.2- 41.2] not just systems, not just AI, but people.
+[ 41.2- 43.4] And rock star has 5,000 plus employees
+[ 43.4- 44.7] that I've got to work with.
+[ 44.7- 46.7] The privilege of working with them and I've seen
+[ 46.7- 49.5] these people work tirelessly day in and day out
+[ 49.5- 51.8] to make sure that this game was done eight years.
+[ 51.8- 54.8] So I wanna say thank you to them
+[ 54.8- 57.7] because watching their, you know,
+[ 57.7- 60.5] their love for video games and passion
+[ 60.5- 62.4] made me come to work every day.
+[ 62.4- 64.9] So without them, I would not be up here.
+[ 64.9- 66.4] Thank you to everyone who voted
+[ 66.4- 69.4] and the whole GTA fandom that welcomed me with open arms.
+[ 69.4- 72.5] I love y'all, I love you and thank you.

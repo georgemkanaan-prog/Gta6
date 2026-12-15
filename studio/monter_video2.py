@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 RACINE = Path(__file__).resolve().parent.parent
 V = RACINE / "videos/002-jour-de-sortie"
 X = V / "extraits"; C = V / "cartes"; OUT = V / "parties"
-S = Path("/tmp/claude-0/-home-user-Gta6/1d6fe0b7-ff66-55d7-be7b-3af9893b033d/scratchpad")
+S = Path(os.environ.get("LEONIDA_S", "/tmp/claude-0/s/333729692153/scratchpad"))  # scratchpad de la session
 PY_IMG, PY_CB = S / "venv/bin/python", S / "venv_cb/bin/python"
 FPS, SR = 25, 44100
 BUGS, INTRO, PUB = X / "streams_jour1_compilation.mp4", X / "intro_nz_gtasix.mp4", X / "youtube_pub_lancement.mp4"

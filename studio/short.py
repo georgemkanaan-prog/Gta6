@@ -130,8 +130,8 @@ def main():
           + f"drawtext=fontfile={font}:text='LEONIDA LIVE':fontsize=36:fontcolor=0xFF3E9A:x=(w-tw)/2:y=30,"
           f"ass={tmp / 'st.ass'}[v]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(brut), "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
-                    "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                    "-b:a", "192k", "-movflags", "+faststart", a.sortie], check=True)
+                    "-c:v", "libx264", "-crf", "24", "-maxrate", "2000k", "-bufsize", "4000k",   # 15/12 : Shorts < 15 Mo
+                    "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", a.sortie], check=True)
     print(a.sortie)
 
 
