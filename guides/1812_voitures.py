@@ -75,6 +75,10 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "extraits": [("dfs", 34.5, 38.5), ("dfs", 40.0, 44.0), ("dfs", 45.5, 49.0)],
          "texte": "Aucun traceur, nitro de série : tu pars, tu l'enregistres pour dix mille six cent cinquante dollars. Mais n'installe pas le kit Pro Build : tu perds le blindage. Enregistre ce guide.",
          "cartes": [(None, "Attention", "PAS DE|PRO BUILD", "Sinon plus de blindage", "alerte", "rouge")]},
+        {"id": "a1", "chapitre": "2. La Stallion 1968 blindée", "pause": 1.0, "voix": "vicky",
+         "extraits": [("dfs", 50.5, 54.5)],
+         "texte": "Et elle reste blindée même avec les jantes classiques. Si ça t'aide, abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
+         "cartes": [ABONNE]},
         # --- hypercar (Short 3) ---
         {"id": "h1", "chapitre": "3. L'hypercar blindée", "pause": 0.5, "voix": "vicky",
          "extraits": [("olh", 0.5, 4.5), ("olh", 50.5, 54.0)],

@@ -2,6 +2,16 @@
 import re
 
 PRONONCIATION = {
+    r"\bGorgiana Keys\b": "Gorgiana Kiz",
+    r"\bKarin Contender\b": "Karine Contèndeur",
+    r"\bShifter\b": "Chifteur",
+    r"\bGame Awards\b": "Guéïme Awardz",
+    r"\bWasteland Off-Road\b": "Ouéste-lande Off-Rode",
+    r"\bWhistler Motorsport\b": "Ouisleur Motor-sporte",
+    r"\bGauntlet\b": "Gaunt-lette",
+    r"\bOff-Road Elite\b": "Off-Rode Élite",
+    r"\bPeacock Bay\b": "Pikok Bé",
+    r"\bCottonmouth Lake\b": "Cotonmaouce Léïke",
     r"\bPresidential Memorial\b": "Présidenchiale Mémorial",
     r"\bPro Build\b": "Pro Bilde",
     r"\bHot Rod\b": "Hotte Rodde",

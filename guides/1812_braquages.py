@@ -3,10 +3,10 @@
    sans étoile (viral le 13/12, montré par 1deflay, oll_ms et mislead ; résultat variable selon les sites).
 2) Six banques en solo : 1 040 000 $ sans qu'un flic voie son visage (camions devant les portes, toilettes = seule pièce
    sans caméra, changer de tenue au coffre de la voiture) ; un coffre de la Lombank du centre jusqu'à 205 000 $.
-3) Le défi du pack de bières : la plus grosse banque braquée avec six bouteilles comme seules armes (diez.gg).
+3) Bonus : amener le tracteur en ville en taxi (Lucia en taxi, Jason « suis-moi », passer le trajet) (weissstudiode).
+(Le défi du pack de bières est écarté : même trajet Lombank/Fleeca que le guide du 15/12.)
 
-Sources : TikTok 1deflay, oll_ms, mislead (fumier) ; fieldreportgta (six banques, 1 040 000 $) ; diez.gg (coffre de la
-banque, pack de bières). Web : playday.one (14/12, « manure spreader robbery »), dexerto (« overpowered poop »).
+Sources : TikTok 1deflay, oll_ms, mislead (fumier) ; fieldreportgta (six banques, 1 040 000 $) ; weissstudiode (taxi) ; diez.gg (images du coffre). Web : playday.one (14/12, « manure spreader robbery »), dexerto (« overpowered poop »).
 """
 
 T = "extraits/tiktok/1812/"
@@ -28,17 +28,17 @@ GUIDE = {
         "fra": (T + "fieldreportgta_7719549833215806750.mp4", 0, 1920, None, "fieldreportgta"),
         "frb": (T + "fieldreportgta_7718899275618438413.mp4", 0, 1920, None, "fieldreportgta"),
         "dzb": (T + "diez.gg_7718010402587659542.mp4", 0, 1920, None, "diez.gg"),
-        "dzk": (T + "diez.gg_7718860898080673046.mp4", 0, 1920, None, "diez.gg"),
+        "wei": ("extraits/tiktok/1912/weissstudiode_7719065862950440231.mp4", 0, 880, None, "weissstudiode"),
     },
     "masques": {"dfm": [(440, 575)], "mis": [(330, 410), (1340, 1480)], "fra": [(300, 820), (1180, 1360)],
-                "frb": [(1240, 1420), (1800, 1880)], "dzb": [(640, 770)], "dzk": [(640, 770)]},
-    "sources_noms": ["vidéos TikTok de 1deflay, oll_ms, mislead, fieldreportgta et diez.gg",
+                "frb": [(1240, 1420), (1800, 1880)], "dzb": [(640, 770)]},
+    "sources_noms": ["vidéos TikTok de 1deflay, oll_ms, mislead, fieldreportgta, weissstudiode et diez.gg",
                      "playday.one et dexerto.com (braquage au fumier, 13-14/12)"],
     "hashtags": "#GTA6 #GTA6Braquage",
-    "commentaire": "Tu testes lequel : le fumier, les toilettes de la banque ou le pack de bières ? Team Sunny ou team Vicky ? 💩🏦👇",
+    "commentaire": "Tu testes lequel : le fumier, les toilettes de la banque ou le cerf ? Team Sunny ou team Vicky ? 💩🏦👇",
     "tags": "GTA 6, GTA 6 braquage, GTA 6 fumier, GTA 6 bijouterie, GTA 6 banque, GTA 6 braquer une banque, "
-            "GTA 6 argent, GTA 6 astuce, GTA 6 sans étoile, GTA 6 Lombank, GTA VI, Leonida Live",
-    "description": """Tu te fais toujours attraper pendant tes braquages dans GTA 6 ? Les 3 méthodes virales de la semaine : la bijouterie vidée avec un épandeur à fumier (tout le monde sort, même les gardes), les six banques braquées en solo pour 1 040 000 $ sans qu'un seul policier voie ton visage, et le défi de la plus grosse banque braquée avec un pack de bières.
+            "GTA 6 argent, GTA 6 astuce, GTA 6 sans étoile, GTA 6 Lombank, GTA 6 tracteur, GTA VI, Leonida Live",
+    "description": """Tu te fais toujours attraper pendant tes braquages dans GTA 6 ? Les 3 méthodes virales de la semaine : la bijouterie vidée avec un épandeur à fumier (tout le monde sort, même les gardes), les six banques braquées en solo pour 1 040 000 $ sans qu'un seul policier voie ton visage, et l'astuce pour amener le tracteur en ville en un clin d'œil.
 
 Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut les corriger à tout moment.""",
     "segments": [
@@ -88,26 +88,18 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "extraits": [("dzb", 45.0, 49.0), ("dzb", 55.0, 58.5), ("frb", 50.0, 54.0)],
          "texte": "Moi, je me cacherais aux toilettes même sans braquage. Toi, tu oserais le faire six fois de suite ? Dis-le en commentaire, et enregistre ce guide.",
          "cartes": [(None, "À toi", "6 FOIS|DE SUITE ?", "Dis-le en commentaire", "alerte", "rose")]},
-        # --- pack de bières (Short 3) ---
-        {"id": "k01", "chapitre": "3. Le défi du pack de bières", "pause": 0.5, "voix": "vicky",
-         "extraits": [("dzk", 25.0, 29.0), ("dzk", 75.0, 78.0)],
-         "texte": "Le défi le plus absurde de la semaine : braquer la plus grosse banque du jeu avec, pour seule arme… un pack de six bières.",
-         "cartes": [(None, "Défi", "6 BIÈRES|1 BANQUE", "Aucune autre arme", "alerte", "jaune")]},
-        {"id": "k02", "chapitre": "3. Le défi du pack de bières", "pause": 0.5,
-         "extraits": [("dzk", 19.0, 23.0), ("dzk", 30.0, 34.0)],
-         "texte": "Par la ruelle derrière la Lombank du centre : porte de droite, masque sur le visage, et une bouteille pour chaque garde. Bonne nuit.",
-         "cartes": [(None, "Comment", "UNE BOUTEILLE|PAR GARDE", "Par la ruelle", "alerte", "rouge")]},
-        {"id": "k03", "chapitre": "3. Le défi du pack de bières", "pause": 0.5, "voix": "vicky",
-         "extraits": [("dzk", 34.5, 38.0), ("dzk", 45.0, 49.0)],
-         "texte": "Le code du coffre est dans la pièce de gauche : vingt mille dollars en liquide. Puis il recommence dans la banque d'en face, soixante-quinze mille de plus. Plus de cent mille en cinq minutes.",
-         "cartes": [(None, "Butin", "+ 100 000 $", "En 5 minutes", "dollar", "vert")]},
-        {"id": "k04", "chapitre": "3. Le défi du pack de bières", "pause": 1.0,
-         "extraits": [("dzk", 60.0, 64.0), ("dzk", 95.0, 99.0)],
-         "texte": "Et entre les deux, un détour par le carrossier pour repeindre la voiture : plus personne ne la reconnaît. Moi, avec six bières, je ne braque rien du tout : je fais une sieste.",
+        # --- bonus : le tracteur en taxi ---
+        {"id": "t01", "chapitre": "3. Bonus : le tracteur en taxi", "pause": 0.5, "voix": "vicky",
+         "extraits": [("wei", 15.5, 19.5), ("wei", 40.5, 44.5)],
+         "texte": "Le problème du fumier : traverser la ville en tracteur, c'est long. L'astuce : laisse Jason au tracteur, passe sur Lucia, et appelle un taxi vers la bijouterie.",
+         "cartes": [(None, "Astuce", "LE TRACTEUR|EN TAXI", "Jason te suit", "horloge", "cyan")]},
+        {"id": "t02", "chapitre": "3. Bonus : le tracteur en taxi", "pause": 1.0,
+         "extraits": [("wei", 46.0, 50.0), ("wei", 51.0, 55.0), ("wei", 61.0, 65.0)],
+         "texte": "Dans le taxi, dis à Jason de te suivre, et passe le trajet. Le tracteur et l'épandeur arrivent avec toi, garés devant la boutique. Moi, j'aurais pris le taxi sans le fumier.",
          "cartes": []},
         {"id": "z01", "chapitre": "Le débat", "pause": 1.0,
-         "extraits": [("olm", 51.0, 56.0), ("frb", 45.0, 49.0), ("dzk", 25.0, 29.0)],
-         "texte": "Alors, le plus fort : le fumier, les toilettes, ou les bières ? Moi c'est le fumier, Vicky dit les toilettes. Team Sunny ou team Vicky ? Dis-le en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
+         "extraits": [("olm", 51.0, 56.0), ("frb", 45.0, 49.0), ("mis", 55.0, 58.0)],
+         "texte": "Alors, le plus fort : le fumier, les toilettes, ou le cerf ? Moi c'est le fumier, Vicky dit les toilettes. Team Sunny ou team Vicky ? Dis-le en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
          "cartes": [(None, "Le débat", "FUMIER OU|TOILETTES ?", "Team Sunny ou team Vicky", "alerte", "rose"), ABONNE]},
     ],
     "shorts": [
@@ -121,10 +113,5 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "description": "Camions devant les portes, cachette aux toilettes, changement de tenue : la méthode des six banques. Enregistre ce guide.",
          "insta": {"accroche": "1 040 000 $ en braquant 6 banques… sans être vu 🏦", "astuce": "Bloque les portes avec des camions → à l'alarme, cache-toi aux toilettes (zéro caméra) → change de tenue au coffre de ta voiture. Un coffre de la Lombank du centre paie jusqu'à 205 000 $.", "question": "Tu le ferais 6 fois de suite ? 👇", "hashtags": "#gta6 #gtavi #gta6fr #gta6money #braquage #gaming #leonidalive"},
          "abonne_voix": "vicky", "boucle": "Retiens bien :", "guide_lie": "1812_braquages"},
-        {"nom": "short_bieres", "titre": "6 BIÈRES|1 BANQUE ?!", "segments": ["k01", "k02", "k03", "k04"],
-         "titre_yt": "GTA 6 : braquer la plus grosse BANQUE avec un pack de BIÈRES ?! 🍺 #shorts",
-         "description": "Une bouteille par garde, le code du coffre dans la pièce de gauche : plus de 100 000 $ en 5 minutes. Les 3 braquages viraux dans la vidéo liée.",
-         "insta": {"accroche": "La plus grosse banque de GTA 6 braquée avec… 6 bières 🍺", "astuce": "Ruelle derrière la Lombank du centre → porte de droite, masque → une bouteille par garde → code du coffre dans la pièce de gauche → 20 000 $, puis 75 000 $ dans la banque d'en face.", "question": "Ta pire arme dans GTA 6 ? 👇", "hashtags": "#gta6 #gtavi #gta6fr #gta6funny #braquage #gaming"},
-         "abonne_voix": "sunny", "boucle": "Retiens bien :", "guide_lie": "1812_braquages"},
     ],
 }
