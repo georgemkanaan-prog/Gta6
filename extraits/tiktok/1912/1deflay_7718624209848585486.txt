@@ -1,0 +1,30 @@
+langue=en
+[  0.0-  4.5] This is the best getaway car you can build in GTA VI both on and off the road.
+[  4.5-  8.5] This already insane fat supercar has been turned into an absolute off road monster allowing
+[  8.5- 10.0] you to escape the cops with ease.
+[ 10.0- 14.7] I had three cop cars on me and I literally lost all three within 15 seconds just by going
+[ 14.7- 15.7] off road.
+[ 15.7- 19.1] This supercar also keeps its bulletproof tires even after tuning and comes with
+[ 19.1- 20.7] a bullet resistant windshield.
+[ 20.7- 23.6] And on top of that it's already the strongest supercar in the game completely
+[ 23.6- 26.1] stock and it even has two storage compartments.
+[ 26.1- 29.2] So to start this build off you want to head over to Capri Classic, go to
+[ 29.2- 31.6] the wheel kits and throw on the classic muscle setup.
+[ 31.6- 35.5] This will increase literally every stat on the car and even bump your asphalt handling
+[ 35.5- 36.5] up by 0.5.
+[ 36.5- 40.0] You then want to make your way over to Wasteland Offroad in Port Gellhorn.
+[ 40.0- 43.7] Head to wheels, then tire style and throw on any of the extreme tires.
+[ 43.7- 47.6] This alone will increase your off road handling by a crazy 2.7.
+[ 47.6- 50.6] Then head over to Euroform Automotive and install a roll cake.
+[ 50.6- 54.7] Now this car already has a strength rating of 4.0 making it the strongest stock supercar
+[ 54.7- 55.7] in the game.
+[ 55.7- 57.8] But this will bump it up all the way to 4.7.
+[ 57.8- 62.2] Lastly head to spoiler and throw on the sportswing which will give you an additional 0.1 in both
+[ 62.2- 63.9] asphalt and off road handling.
+[ 63.9- 66.0] And just look at the difference before and after tuning.
+[ 66.0- 70.5] We went from an off road rating of 302 all the way up to 717.
+[ 70.5- 75.4] That's nearly 2.4 times the original rating while barely sacrificing any on road performance
+[ 75.4- 77.6] dropping from 810 to just 807.
+[ 77.6- 81.0] And we still managed to increase our speed acceleration and even bump our strength from
+[ 81.0- 82.8] a 4.0 to 4.7.
+[ 82.8- 85.9] You can find this supercar at this mansion inside of the garage.

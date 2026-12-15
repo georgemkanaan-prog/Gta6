@@ -1,0 +1,24 @@
+langue=en
+[  0.0-  4.2] Here are the 4 most useful vehicles in GTA 6 and I'll show you where to find them and
+[  4.2-  5.5] why they are useful.
+[  5.5-  7.1] First up, the Cairne Contender.
+[  7.1- 10.1] It's in a secret garage on this island in Goriana Keys.
+[ 10.1- 11.4] Just open it and hop in.
+[ 11.4- 15.7] It only has a standard tracker so register it at any pain spray, then take it to Wasteland
+[ 15.7- 18.4] off road and throw on a snorkel and a winch.
+[ 18.4- 22.2] Now it can drive underwater and it can rip ATMs right out of the wall.
+[ 22.2- 24.0] Number 2 is the Vapid Shifter.
+[ 24.0- 26.1] This van is literally everywhere in Vice City.
+[ 26.1- 29.0] I found this one parked on the side of the road as a mail van.
+[ 29.0- 33.1] It's got 10 storage slots so you can fit 10 stash bags inside which is insane.
+[ 33.1- 35.0] Number 3 is the Tsunami Zeruso.
+[ 35.0- 39.4] An insane supercar with a bullet resistant windshield and fully bulletproof tires.
+[ 39.4- 40.6] It's in this garage.
+[ 40.6- 44.5] It has an advanced tracker but if your partner hop in and follow you so it doesn't go off
+[ 44.5- 46.4] then register it at any pain spray.
+[ 46.4- 49.4] It's fully tuned with nitrous and has 2 storage slots so it's probably one of the
+[ 49.4- 51.2] best getaway cars in the game.
+[ 51.2- 53.1] And last, the Burnished Alvino.
+[ 53.1- 57.1] This motorcycle is super fast, cuts through traffic easily and is way easier to drive
+[ 57.1- 58.4] than a normal car.
+[ 58.4- 60.4] You'll find it inside the garage of this mansion.
