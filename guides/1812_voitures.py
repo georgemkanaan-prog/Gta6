@@ -59,7 +59,7 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "texte": "Comme tu es entré par le balcon et pas par l'ascenseur, le jeu te laisse cloner la clé. Elle est à toi.",
          "cartes": [(None, "Étape 2", "CLONE|LA CLÉ", "Entrée par le balcon", "ok", "vert")]},
         {"id": "z4", "chapitre": "1. La Zorusso de Giorgio", "pause": 1.0,
-         "extraits": [("dzz", 44.5, 48.5), ("dzz", 55.0, 58.0), ("dzz", 49.0, 52.5)],
+         "extraits": [("dzz", 44.5, 48.5), ("dzz", 55.0, 58.0), ("dzz", 60.0, 62.5)],
          "texte": "Chez le carrossier le plus proche, enregistre-la pour quatre-vingt-sept mille dollars. Et chez Euroform, sa vitesse passe de huit à neuf et demi. Enregistre ce guide.",
          "cartes": [(None, "Prix", "87 000 $", "Vitesse 8 → 9,5", "dollar", "jaune")]},
         # --- Stallion (Short 2) ---

@@ -80,7 +80,7 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "cartes": [ABONNE]},
         # --- Gauntlet sans traceur (Short 3) ---
         {"id": "g1", "chapitre": "3. La Gauntlet blindée sans traceur", "pause": 0.5,
-         "extraits": [("dft", 25.5, 29.5), ("dft", 30.5, 34.5)],
+         "extraits": [("dft", 24.0, 27.0), ("dft", 30.5, 34.5)],
          "texte": "Et si tu veux une voiture de fuite gratuite : la Gauntlet de Bravado. Vitres pare-balles, nitro, et aucun traceur.",
          "cartes": [(None, "Gratuite", "ZÉRO|TRACEUR", "Vitres pare-balles", "voiture", "rose")]},
         {"id": "g2", "chapitre": "3. La Gauntlet blindée sans traceur", "pause": 1.0, "voix": "vicky",
@@ -88,7 +88,7 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "texte": "Elle est dans un garage d'Ambrosia. Neutralise les gens à l'intérieur, monte, et pars : pas d'alarme. Huit mille cinq cents dollars pour l'enregistrer à ton nom. Enregistre ce guide.",
          "cartes": [(None, "Prix", "8 500 $", "Garage d'Ambrosia", "dollar", "jaune")]},
         {"id": "z1", "chapitre": "Le débat", "pause": 1.0,
-         "extraits": [("dzo", 60.5, 64.5), ("msp", 55.5, 59.0), ("dft", 25.5, 29.5)],
+         "extraits": [("dzo", 60.5, 64.5), ("msp", 55.5, 59.0), ("dft", 24.0, 27.0)],
          "texte": "Alors, pour fuir la police : la supercar tout-terrain, la Comet monstre, ou la Gauntlet ? Moi la supercar, Vicky dit la Gauntlet parce qu'elle est gratuite. Team Sunny ou team Vicky ? Dis-le en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
          "cartes": [(None, "Le débat", "SUPERCAR OU|GAUNTLET ?", "Team Sunny ou team Vicky", "alerte", "rose"), ABONNE]},
     ],

@@ -102,7 +102,7 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
          "cartes": [(None, "Total", "20 SACS", "400 000 $", "dollar", "vert")]},
         {"id": "z01", "chapitre": "Le débat", "pause": 1.0,
          "extraits": [("olw", 10.0, 14.0), ("ol2", 40.0, 43.0), ("dzp", 36.0, 39.0)],
-         "texte": "Alors, tu y vas en premier : l'armurerie, le repaire, ou l'épave ? Moi c'est l'épave, Vicky dit le quad. Team Sunny ou team Vicky ? Dis-le en commentaire, et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
+         "texte": "Alors, tu commences par quoi : l'armurerie, le repaire ou l'épave ? Moi, je fonce sur l'épave, mais Vicky préfère l'armurerie. Team Sunny ou team Vicky, dis-le en commentaire. Et abonne-toi : chaque jour, un secret GTA 6 que personne ne montre.",
          "cartes": [(None, "Le débat", "ARMES OU|400 000 $ ?", "Team Sunny ou team Vicky", "alerte", "rose"), ABONNE]},
     ],
     "shorts": [
