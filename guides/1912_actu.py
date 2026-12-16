@@ -18,7 +18,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : 300 000 $ de cartes dans UNE boîte ?! (l'actu du 19.12)",
-    "revue": "",
+    "revue": "13 planches + 2 fins de Shorts relues : vrais extraits sur chaque réplique (boîte à cartes de la Fleeca, Contender sous l’eau, Shifter de la poste), lèvres OK 13/13, voix de Sunny 100 % Misha (min 0,95). Corrigé : classement « 1 CONTENDER / 3 ZORRUSSO » incrusté par le créateur (bande masquée), cartes en n02 et c02, plan sombre en c01, mauvaise voiture en s01.",
     "dossier": "videos/guides/1912_actu",
     "disposition": "grand",
     "miniature": ("300 000 $|UNE BOÎTE", "dollar"),

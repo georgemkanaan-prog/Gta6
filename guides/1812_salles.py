@@ -19,7 +19,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : la porte « impossible » à ouvrir cache une ARMURERIE (+ 400 000 $ dans une épave)",
-    "revue": "",
+    "revue": "18 planches + 3 fins de Shorts relues : vrais extraits sur chaque réplique (portes bleues, armurerie, repaire, épave de Cottonmouth Lake), lèvres OK 18/18, voix de Sunny 100 % Misha (min 0,94). Corrigé : titres et légendes du créateur en haut des deux clips oll_ms (bande masquée partout), carte en p02, légende « EAGLE » sur la miniature (recadrée), voix z01 non générée (réplique reformulée).",
     "dossier": "videos/guides/1812_salles",
     "disposition": "grand",
     "miniature": ("LA PORTE|IMPOSSIBLE", "cadenas"),

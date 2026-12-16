@@ -19,7 +19,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : ne fais PAS de course-poursuite avant d'avoir vu ça (supercar TOUT-TERRAIN)",
-    "revue": "",
+    "revue": "12 planches + 3 fins de Shorts relues : vrais extraits sur chaque réplique (supercar tout-terrain, Wasteland Off-Road, Comet S2, Gauntlet d’Ambrosia), lèvres OK 12/12, voix de Sunny 100 % Misha (min 0,94). Corrigé : carte du jeu en g1 et z1 (extrait raccourci).",
     "dossier": "videos/guides/1912_toutterrain",
     "disposition": "grand_gauche",
     "miniature": ("SUPERCAR|TOUT-TERRAIN", "voiture"),

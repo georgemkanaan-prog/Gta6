@@ -15,7 +15,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : braquer une bijouterie avec du FUMIER ?! (et 1 040 000 $ sans être vu)",
-    "revue": "",
+    "revue": "14 planches + 2 fins de Shorts relues : vrais extraits sur chaque réplique (Roval au fumier, tracteur, banques, camions, toilettes, taxi), lèvres OK 14/14, voix de Sunny 100 % Misha (min 0,94). Corrigé : légende « WITH MANURE » (recadrage), plans trop sombres en b02/b03, gros montants incrustés par le créateur en b03 (extrait raccourci).",
     "dossier": "videos/guides/1812_braquages",
     "disposition": "grand",
     "miniature": ("BRAQUAGE|AU FUMIER ?!", "alerte"),
@@ -104,12 +104,12 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
     ],
     "shorts": [
         {"nom": "short_fumier", "titre": "BRAQUAGE|AU FUMIER ?!", "segments": ["f01", "f02", "f03", "f04"],
-         "titre_yt": "GTA 6 : braquer une bijouterie avec du FUMIER (zéro étoile) 💩 #shorts",
+         "titre_yt": "GTA 6 : ne braque PAS de bijouterie avant d'avoir vu ça (le FUMIER) 💩 #shorts",
          "description": "Tracteur + épandeur au nord de Belleville, on arrose la porte, tout le monde sort. Enregistre ce guide. Les 3 braquages viraux dans la vidéo liée.",
          "insta": {"accroche": "Braquer une bijouterie GTA 6 avec du FUMIER 💩", "astuce": "Ferme au nord de Belleville → tracteur + épandeur → arrose la porte (roue des armes) → tout le monde sort, même les gardes → coupe les caméras et vide tout.", "question": "Tu oserais ? 👇", "hashtags": "#gta6 #gtavi #gta6fr #gta6tips #braquage #gaming #jeuxvideo"},
          "abonne_voix": "sunny", "boucle": "Et retiens bien :", "guide_lie": "1812_braquages"},
         {"nom": "short_banques", "titre": "1 040 000 $|SANS ÊTRE VU", "segments": ["b01", "b02", "b03", "b04", "b05"],
-         "titre_yt": "GTA 6 : 1 040 000 $ en braquant 6 BANQUES sans être vu (la méthode) 🏦 #shorts",
+         "titre_yt": "GTA 6 : ne braque PAS de banque avant d'avoir vu ça (1 040 000 $) 🏦 #shorts",
          "description": "Camions devant les portes, cachette aux toilettes, changement de tenue : la méthode des six banques. Enregistre ce guide.",
          "insta": {"accroche": "1 040 000 $ en braquant 6 banques… sans être vu 🏦", "astuce": "Bloque les portes avec des camions → à l'alarme, cache-toi aux toilettes (zéro caméra) → change de tenue au coffre de ta voiture. Un coffre de la Lombank du centre paie jusqu'à 205 000 $.", "question": "Tu le ferais 6 fois de suite ? 👇", "hashtags": "#gta6 #gtavi #gta6fr #gta6money #braquage #gaming #leonidalive"},
          "abonne_voix": "vicky", "boucle": "Retiens bien :", "guide_lie": "1812_braquages"},

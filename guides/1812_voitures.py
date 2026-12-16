@@ -18,7 +18,7 @@ ABONNE = ("abonne", "Leonida Live", "ABONNE-TOI|1 SECRET/JOUR", "Que personne ne
 
 GUIDE = {
     "titre": "GTA 6 : la voiture UNIQUE de Giorgio (et 3 autres à garder gratuitement)",
-    "revue": "",
+    "revue": "17 planches + 4 fins de Shorts relues : vrais extraits sur chaque réplique (Zorusso chromée de Giorgio, héliport et piste du 17e, Stallion, Camacho à treuil, Fathom), aucun texte de source visible, lèvres OK 17/17, voix de Sunny 100 % Misha (min 0,96). Corrigé : lèvres hors parole en z2 (réplique reformulée), webcam du créateur et carte en z4, cartes en r1 et h2.",
     "dossier": "videos/guides/1812_voitures",
     "disposition": "grand",
     "miniature": ("LA SEULE|DU JEU", "voiture"),
@@ -116,7 +116,7 @@ Méthodes trouvées par des joueurs : le résultat peut varier, et Rockstar peut
     ],
     "shorts": [
         {"nom": "short_zorusso", "titre": "LA SEULE|DU JEU", "segments": ["z1", "z2", "z3", "z4"],
-         "titre_yt": "GTA 6 : voler la Zorusso UNIQUE de Giorgio (87 000 $) 🚗 #shorts",
+         "titre_yt": "GTA 6 : ne vole PAS de supercar avant d'avoir vu ça (Zorusso 87 000 $) 🚗 #shorts",
          "description": "Héliport, parachute sur la piste du 17e étage, entrée par le balcon : la clé se clone. Enregistre ce guide.",
          "insta": {"accroche": "Il n'en existe qu'UNE dans GTA 6 🚗", "astuce": "Ascenseur → héliport → parachute → atterris sur la piste du 17e étage → entre par le balcon → clone la clé → enregistre-la pour 87 000 $.", "question": "Tu la peins comment ? 👇", "hashtags": "#gta6 #gtavi #gta6fr #gta6cars #gta6tips #gaming #leonidalive"},
          "abonne_voix": "sunny", "boucle": "Retiens bien :", "guide_lie": "1812_voitures"},
