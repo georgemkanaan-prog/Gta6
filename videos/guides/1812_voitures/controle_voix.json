@@ -1,0 +1,105 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "i01": {
+   "similarite": 0.964,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z2": {
+   "similarite": 0.978,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z4": {
+   "similarite": 0.971,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "s1": {
+   "similarite": 0.972,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "s3": {
+   "similarite": 0.973,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "h2": {
+   "similarite": 0.967,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "h4": {
+   "similarite": 0.969,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "r2": {
+   "similarite": 0.966,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "y1": {
+   "similarite": 0.971,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1812_voitures.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": []
+  },
+  "1812_voitures_short_zorusso.mp4": {
+   "ok": true,
+   "min_misha": 0.962,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.96"
+   ]
+  },
+  "1812_voitures_short_zorusso_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": [
+    "fin sunny_misha_rapide_enregistre_ce_reel_et_suis : 0.96"
+   ]
+  },
+  "1812_voitures_short_stallion.mp4": {
+   "ok": true,
+   "min_misha": 0.972,
+   "details": []
+  },
+  "1812_voitures_short_stallion_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.972,
+   "details": []
+  },
+  "1812_voitures_short_hypercar.mp4": {
+   "ok": true,
+   "min_misha": 0.962,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.96"
+   ]
+  },
+  "1812_voitures_short_hypercar_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.964,
+   "details": [
+    "fin sunny_misha_rapide_enregistre_ce_reel_et_suis : 0.96"
+   ]
+  },
+  "1812_voitures_short_rapide.mp4": {
+   "ok": true,
+   "min_misha": 0.966,
+   "details": []
+  },
+  "1812_voitures_short_rapide_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.966,
+   "details": []
+  }
+ }
+}
