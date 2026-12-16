@@ -40,3 +40,4 @@ extraits/**/*.mp4
 extraits/**/*.wav
 studio/assets/musiques_drive/
 !voix/references/misha/*.wav
+!studio/assets/jingle_synthwave.wav
