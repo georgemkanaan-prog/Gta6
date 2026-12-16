@@ -1,0 +1,71 @@
+{
+ "seuil": 0.85,
+ "repliques": {
+  "i01": {
+   "similarite": 0.963,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "n02": {
+   "similarite": 0.953,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b02": {
+   "similarite": 0.961,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "b04": {
+   "similarite": 0.959,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "c01": {
+   "similarite": 0.955,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "c03": {
+   "similarite": 0.967,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  },
+  "z01": {
+   "similarite": 0.976,
+   "marque": "sunny_misha_rapide",
+   "ok": true
+  }
+ },
+ "fichiers": {
+  "1912_actu.mp4": {
+   "ok": true,
+   "min_misha": 0.953,
+   "details": []
+  },
+  "1912_actu_short_boite.mp4": {
+   "ok": true,
+   "min_misha": 0.959,
+   "details": [
+    "fin sunny_misha_rapide_la_suite_complete_est_dans : 0.96"
+   ]
+  },
+  "1912_actu_short_boite_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.959,
+   "details": [
+    "fin sunny_misha_rapide_enregistre_ce_reel_et_suis : 0.96"
+   ]
+  },
+  "1912_actu_short_contender.mp4": {
+   "ok": true,
+   "min_misha": 0.955,
+   "details": []
+  },
+  "1912_actu_short_contender_insta.mp4": {
+   "ok": true,
+   "min_misha": 0.955,
+   "details": []
+  }
+ }
+}
