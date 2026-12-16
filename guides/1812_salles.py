@@ -24,7 +24,7 @@ GUIDE = {
     "disposition": "grand",
     "miniature": ("LA PORTE|IMPOSSIBLE", "cadenas"),
     "miniature_image": ("olw", 10.5),
-    "miniature_y": 650,
+    "miniature_y": 940,
     "clips": {
         "olw": (T + "oll_ms_7718161228970888470.mp4", 760, 1740, None, "oll_ms"),
         "wei": (T + "weissstudiode_7718505144152804641.mp4", 0, 920, None, "weissstudiode"),
